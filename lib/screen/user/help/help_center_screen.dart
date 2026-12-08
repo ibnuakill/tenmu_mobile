@@ -17,7 +17,7 @@ class HelpCenterScreen extends StatelessWidget {
       q: 'Apa itu TenMu?',
       a:
           'TenMu adalah aplikasi untuk menemukan UMKM di sekitar kamu — kuliner, '
-          'wisata, oleh-oleh, hotel, pertokoan, sampai jasa. Semua data tempat '
+          'kerajinan, perdagangan, agribisnis, sampai jasa. Semua data usaha '
           'dikurasi dari pemilik usaha yang terverifikasi.',
     ),
     (

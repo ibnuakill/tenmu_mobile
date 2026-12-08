@@ -169,7 +169,7 @@ class _AnimatedSplashScreenState extends State<AnimatedSplashScreen>
                 child: FadeTransition(
                   opacity: _taglineFade,
                   child: const Text(
-                    'Temukan tempat belanja dan destinasi menarik di sekitarmu',
+                    'Temukan UMKM dan produk lokal di sekitarmu',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Color(0xB3EAF5F7),

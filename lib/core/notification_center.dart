@@ -269,10 +269,14 @@ Future<int> sendNotifications({
       .toList();
 
   try {
-    await verifiedInsert(
-      Supabase.instance.client.from('notifications').insert(rows),
-      label: 'sendNotifications:${userIds.length}',
-    );
+    // JANGAN pakai verifiedInsert (insert + RETURNING id).
+    // Policy SELECT `notifications_select_own` hanya mengizinkan user membaca
+    // barisnya sendiri, jadi `insert(...).select('id')` untuk penerima lain
+    // gagal total: Postgres melempar 42501 "new row violates row-level security
+    // policy" dan transaksi dibatalkan → notifikasi tidak pernah tersimpan.
+    // Insert tanpa RETURNING sudah cukup: kalau RLS menolak, PostgREST balas
+    // error dan exception tetap tertangkap di bawah.
+    await Supabase.instance.client.from('notifications').insert(rows);
   } catch (e) {
     debugPrint('[NotificationCenter] send error: $e');
     return 0;

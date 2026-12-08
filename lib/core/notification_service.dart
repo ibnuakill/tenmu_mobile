@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'app_update_service.dart';
+import 'notification_center.dart' show sendNotifications;
 
 /// Service for OneSignal push notifications.
 ///
@@ -185,14 +186,15 @@ class NotificationService {
 
   /// Notify all admin/superadmin users that a new place needs verification.
   ///
-  /// Fetches admin user IDs from the `profiles` table, then calls the
-  /// Edge Function with targeted push to those users only.
+  /// Wajib DUA jalur: baris di tabel `notifications` (biar tampil di daftar
+  /// notifikasi in-app) + push OneSignal (biar muncul pop-up). Dulu hanya push
+  /// yang dikirim, jadi pop-up muncul tapi daftar notifikasi admin tetap kosong.
   static Future<bool> notifyAdminsNewSubmission({
     required int placeId,
     required String placeName,
   }) async {
     try {
-      // Fetch all admin & superadmin OneSignal user IDs
+      // Fetch all admin & superadmin user IDs
       final adminProfiles = await Supabase.instance.client
           .from('profiles')
           .select('id')
@@ -207,17 +209,14 @@ class NotificationService {
         return false;
       }
 
-      final res = await Supabase.instance.client.functions.invoke(
-        'send-notification',
-        body: {
-          'placeId': placeId,
-          'placeName': placeName,
-          'targetUserIds': adminIds,
-          'type': 'new_submission',
-        },
+      final sent = await sendNotifications(
+        userIds: adminIds,
+        title: 'Pengajuan UMKM baru',
+        body: '"$placeName" menunggu verifikasi.',
+        type: 'info',
       );
-      debugPrint('[NotificationService] admin notified OK: ${res.data}');
-      return true;
+      debugPrint('[NotificationService] admin notified: $sent baris (id=$placeId)');
+      return sent > 0;
     } catch (e) {
       debugPrint('[NotificationService] notify admins error: $e');
       return false;

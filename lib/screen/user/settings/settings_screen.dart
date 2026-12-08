@@ -311,17 +311,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
   List<Widget> _buildLainnya(ThemeProvider theme, User? user) {
     final children = <Widget>[];
 
-    if (_userRole == UserRole.owner || _userRole == UserRole.superadmin) {
+    // Owner: "Tambah Tempat" & "Kelola Tempat Saya" TIDAK lagi di sini.
+    // Pintunya satu — tab "Tempat Saya" di bottom nav beranda
+    // (lihat HomeScreen._onNavTap case 2). Menu dobel = owner bingung.
+    if (_userRole == UserRole.superadmin) {
       children.addAll([
         SettingsNavTile(
           icon: 'store',
           iconColor: theme.textPrimary,
-          title: _userRole == UserRole.owner
-              ? 'Tambah Tempat'
-              : 'Tambah Tempat (Testing)',
-          subtitle: _userRole == UserRole.owner
-              ? 'Buat data tempat baru'
-              : 'Testing tambah data UMKM',
+          title: 'Tambah Tempat (Testing)',
+          subtitle: 'Testing tambah data UMKM',
           theme: theme,
           onTap: () => Navigator.push(
             context,
@@ -332,19 +331,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
         SettingsNavTile(
           icon: 'map-pin-pen',
           iconColor: theme.textPrimary,
-          title: _userRole == UserRole.owner
-              ? 'Kelola Tempat Saya'
-              : 'Kelola Semua Tempat (Testing)',
-          subtitle: _userRole == UserRole.owner
-              ? 'Edit & kelola tempat milikmu'
-              : 'Testing fitur edit & hapus UMKM',
+          title: 'Kelola Semua Tempat (Testing)',
+          subtitle: 'Testing fitur edit & hapus UMKM',
           theme: theme,
           onTap: () => Navigator.push(
             context,
-            MaterialPageRoute(
-              builder: (_) =>
-                  ManagePlaceScreen(isOwnerView: _userRole == UserRole.owner),
-            ),
+            MaterialPageRoute(builder: (_) => const ManagePlaceScreen()),
           ),
         ),
         Divider(color: theme.border, height: 1, indent: 56),
@@ -399,7 +391,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         icon: 'notebook-text',
         iconColor: theme.textPrimary,
         title: 'Artikel UMKM',
-        subtitle: 'Berita, kuliner & wisata Cirebon',
+        subtitle: 'Berita, kuliner & UMKM Cirebon',
         theme: theme,
         onTap: () => Navigator.push(
           context,

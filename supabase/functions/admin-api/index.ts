@@ -37,7 +37,7 @@ serve(async (req) => {
     return jsonError("Forbidden: admin access required", 403);
   }
 
-  const actorId = user.id; // admin yang melakukan aksi (dicatat di request_handled_by)
+  const actorId = user.id; // admin yang melakukan aksi
 
   // Parse body
   const body = await req.json().catch(() => null) as { action: string; [key: string]: unknown } | null;
@@ -136,25 +136,24 @@ async function handleOwnerReject(userId: string, reason: string, actorId: string
     .eq("user_id", userId);
 }
 
-async function handleSetRole(userId: string, role: string, actorId: string) {
-  if (!["user", "owner", "admin", "superadmin"].includes(role)) {
+// Catatan: kolom audit `request_handled_by`/`request_handled_at` sudah DIHAPUS
+// dari `profiles` (migrasi 20261029170000_owner_requests_table.sql). Jangan
+// ditulis lagi di sini — PostgREST akan menolak dengan "column does not exist"
+// dan seluruh aksi set_role/set_status gagal (500). Jejak approve/reject owner
+// ada di `owner_requests.handled_by` / `handled_at`.
+async function handleSetRole(userId: string, role: string, _actorId: string) {
+  if (!["user", "owner", "superadmin"].includes(role)) {
     throw new Error(`Role tidak valid: ${role}`);
   }
-  const { error } = await client
-    .from("profiles")
-    .update({ role, request_handled_at: new Date().toISOString(), request_handled_by: actorId })
-    .eq("id", userId);
+  const { error } = await client.from("profiles").update({ role }).eq("id", userId);
   if (error) throw error;
 }
 
-async function handleSetStatus(userId: string, status: string, actorId: string) {
+async function handleSetStatus(userId: string, status: string, _actorId: string) {
   if (!["active", "banned"].includes(status)) {
     throw new Error(`Status tidak valid: ${status}`);
   }
-  const { error } = await client
-    .from("profiles")
-    .update({ status, request_handled_at: new Date().toISOString(), request_handled_by: actorId })
-    .eq("id", userId);
+  const { error } = await client.from("profiles").update({ status }).eq("id", userId);
   if (error) throw error;
 }
 

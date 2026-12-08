@@ -1,37 +1,41 @@
 import 'package:flutter/material.dart';
-import '../../../core/app_colors.dart';
+import 'package:provider/provider.dart';
+import '../../../core/theme_provider.dart';
 
-/// Palet & komponen form tempat yang disamakan dengan halaman Login/Register.
+/// Palet & komponen form tempat (tambah/edit).
 ///
-/// Login/Register memakai `AuthPalette` (dark, AppColors) — class ini memakai
-/// sumber warna yang sama supaya form tambah/edit tempat terlihat seragam:
-/// background gelap, field abu gelap, tombol hijau, dan header tanpa AppBar
-/// berjudul.
+/// Semua warna diambil dari [ThemeProvider] aktif, jadi form ikut tema:
+/// gelap saat dark mode, terang saat light mode. Jangan tulis `AppColors.*`
+/// langsung di sini — itu mengunci form ke palet gelap.
 class PlaceFormStyle {
-  const PlaceFormStyle();
+  final ThemeProvider _t;
+  const PlaceFormStyle._(this._t);
 
-  Color get bgBase => AppColors.bgBase;
-  Color get bgSurface => AppColors.bgSurface;
-  Color get bgElevated => AppColors.bgElevated;
-  Color get border => AppColors.border;
-  Color get borderFocus => AppColors.textPrimary;
-  Color get textPrimary => AppColors.textPrimary;
-  Color get textSecondary => AppColors.textSecondary;
-  Color get textHint => AppColors.textHint;
-  Color get iconColor => AppColors.textSecondary;
-  Color get btnPrimary => AppColors.btnPrimary;
-  Color get btnLabel => AppColors.btnLabel;
-  Color get snackError => AppColors.snackError;
-  Color get snackErrorBorder => AppColors.snackErrorBorder;
-  Color get snackSuccess => AppColors.snackSuccess;
-  Color get snackSuccessBorder => AppColors.snackSuccessBorder;
+  /// Palet sesuai tema aktif (ikut rebuild saat tema di-toggle).
+  static PlaceFormStyle of(BuildContext context) =>
+      PlaceFormStyle._(context.watch<ThemeProvider>());
 
-  static const Color _bg = AppColors.bgBase;
+  Color get bgBase => _t.bgBase;
+  Color get bgSurface => _t.bgSurface;
+  Color get bgElevated => _t.bgElevated;
+  Color get border => _t.border;
+  Color get borderFocus => _t.borderFocus;
+  Color get textPrimary => _t.textPrimary;
+  Color get textSecondary => _t.textSecondary;
+  Color get textHint => _t.textHint;
+  Color get iconColor => _t.iconColor;
+  Color get btnPrimary => _t.btnPrimary;
+  Color get btnLabel => _t.btnLabel;
+  Color get snackError => _t.snackError;
+  Color get snackErrorBorder => _t.snackErrorBorder;
+  Color get snackSuccess => _t.snackSuccess;
+  Color get snackSuccessBorder => _t.snackSuccessBorder;
 
   /// AppBar transparan dengan tombol back bulat — sama seperti Login/Register.
   static PreferredSizeWidget appBar(BuildContext context) {
+    final s = of(context);
     return AppBar(
-      backgroundColor: _bg,
+      backgroundColor: s.bgBase,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       scrolledUnderElevation: 0,
@@ -47,14 +51,14 @@ class PlaceFormStyle {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: AppColors.bgElevated,
+                color: s.bgElevated,
                 shape: BoxShape.circle,
-                border: Border.all(color: AppColors.border),
+                border: Border.all(color: s.border),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.arrow_back_rounded,
                 size: 20,
-                color: AppColors.textPrimary,
+                color: s.textPrimary,
               ),
             ),
           ),
@@ -77,13 +81,14 @@ class PlaceFormHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = PlaceFormStyle.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           title,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
+          style: TextStyle(
+            color: s.textPrimary,
             fontSize: 26,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.4,
@@ -92,8 +97,8 @@ class PlaceFormHeader extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           subtitle,
-          style: const TextStyle(
-            color: AppColors.textSecondary,
+          style: TextStyle(
+            color: s.textSecondary,
             fontSize: 13.5,
             height: 1.45,
           ),
@@ -118,25 +123,26 @@ class PlaceSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = PlaceFormStyle.of(context);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.bgSurface,
+        color: s.bgSurface,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: s.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, size: 16, color: AppColors.textSecondary),
+              Icon(icon, size: 16, color: s.textSecondary),
               const SizedBox(width: 8),
               Text(
                 title,
-                style: const TextStyle(
-                  color: AppColors.textPrimary,
+                style: TextStyle(
+                  color: s.textPrimary,
                   fontSize: 13.5,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.1,
@@ -169,6 +175,7 @@ class PlacePrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = PlaceFormStyle.of(context);
     final enabled = onPressed != null && !loading;
     return SizedBox(
       width: double.infinity,
@@ -176,37 +183,37 @@ class PlacePrimaryButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: enabled ? onPressed : null,
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.btnPrimary,
-          disabledBackgroundColor: AppColors.btnPrimary.withValues(alpha: 0.35),
-          foregroundColor: AppColors.btnLabel,
-          disabledForegroundColor: AppColors.btnLabel.withValues(alpha: 0.6),
+          backgroundColor: s.btnPrimary,
+          disabledBackgroundColor: s.btnPrimary.withValues(alpha: 0.35),
+          foregroundColor: s.btnLabel,
+          disabledForegroundColor: s.btnLabel.withValues(alpha: 0.6),
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
         ),
         child: loading
-            ? const SizedBox(
+            ? SizedBox(
                 width: 20,
                 height: 20,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: AppColors.btnLabel,
+                  color: s.btnLabel,
                 ),
               )
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   if (icon != null) ...[
-                    Icon(icon, size: 19, color: AppColors.btnLabel),
+                    Icon(icon, size: 19, color: s.btnLabel),
                     const SizedBox(width: 8),
                   ],
                   Text(
                     label,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 15.5,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.btnLabel,
+                      color: s.btnLabel,
                     ),
                   ),
                 ],
@@ -233,39 +240,40 @@ class PlaceSecondaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = PlaceFormStyle.of(context);
     return SizedBox(
       width: double.infinity,
       height: 46,
       child: OutlinedButton(
         onPressed: loading ? null : onPressed,
         style: OutlinedButton.styleFrom(
-          side: const BorderSide(color: AppColors.border),
-          backgroundColor: AppColors.bgElevated,
+          side: BorderSide(color: s.border),
+          backgroundColor: s.bgElevated,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
         ),
         child: loading
-            ? const SizedBox(
+            ? SizedBox(
                 width: 18,
                 height: 18,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: AppColors.textSecondary,
+                  color: s.textSecondary,
                 ),
               )
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(icon, size: 18, color: AppColors.textSecondary),
+                  Icon(icon, size: 18, color: s.textSecondary),
                   const SizedBox(width: 8),
                   Flexible(
                     child: Text(
                       label,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: AppColors.textPrimary,
+                      style: TextStyle(
+                        color: s.textPrimary,
                         fontSize: 13.5,
                         fontWeight: FontWeight.w600,
                       ),

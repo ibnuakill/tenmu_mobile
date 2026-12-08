@@ -14,6 +14,7 @@ import '../../core/auth_rate_limit.dart';
 import '../../core/oauth_desktop.dart';
 import '../../core/email_validator.dart';
 import '../../core/lucide_icons.dart';
+import '../../core/terms_acceptance.dart';
 import 'email_otp_screen.dart';
 import 'forgot_password_screen.dart';
 import 'register_screen.dart';
@@ -41,10 +42,24 @@ class _LoginScreenState extends State<LoginScreen>
 
   bool _obscurePassword = true;
   bool _agreedToTerms = false;
+
+  /// Checkbox T&C hanya tampil saat aplikasi baru dipasang (lihat
+  /// [TermsAcceptance]). Setelah disetujui sekali, login berikutnya bebas.
+  bool _showTerms = true;
+
   bool _isLoadingPassword = false;
   bool _isLoadingGoogle = false;
   String? _emailError;
   String? _passwordError;
+
+  Future<void> _loadTermsState() async {
+    final accepted = await TermsAcceptance.isAccepted();
+    if (!mounted) return;
+    setState(() {
+      _agreedToTerms = accepted;
+      _showTerms = !accepted;
+    });
+  }
 
   late AnimationController _animCtrl;
   late Animation<double> _fadeAnim;
@@ -53,6 +68,7 @@ class _LoginScreenState extends State<LoginScreen>
   @override
   void initState() {
     super.initState();
+    _loadTermsState();
     SystemChrome.setSystemUIOverlayStyle(
       const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -384,14 +400,22 @@ class _LoginScreenState extends State<LoginScreen>
                                 ],
                               ),
                               const SizedBox(height: 18),
-                              AuthTermsCheckbox(
-                                value: _agreedToTerms,
-                                onChanged: busy
-                                    ? null
-                                    : (v) => setState(
-                                        () => _agreedToTerms = v ?? false,
-                                      ),
-                              ),
+                              if (_showTerms) ...[
+                                AuthTermsCheckbox(
+                                  value: _agreedToTerms,
+                                  onChanged: busy
+                                      ? null
+                                      : (v) {
+                                          setState(
+                                            () => _agreedToTerms = v ?? false,
+                                          );
+                                          if (v == true) {
+                                            TermsAcceptance.accept();
+                                          }
+                                        },
+                                ),
+                                const SizedBox(height: 8),
+                              ],
                               const SizedBox(height: 8),
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.center,

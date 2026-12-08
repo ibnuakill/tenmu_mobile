@@ -4,6 +4,7 @@ import '../../core/theme_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/email_validator.dart';
+import '../../core/terms_acceptance.dart';
 import 'widgets/auth_common.dart';
 
 /// Layar Daftar akun baru TenMu (email + password).
@@ -26,12 +27,31 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _obscurePassword = true;
   bool _obscureConfirm = true;
   bool _agreedToTerms = false;
+
+  /// Checkbox T&C hanya tampil saat aplikasi baru dipasang (lihat
+  /// [TermsAcceptance]).
+  bool _showTerms = true;
   bool _isLoading = false;
 
   String? _nameError;
   String? _emailError;
   String? _passwordError;
   String? _confirmError;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadTermsState();
+  }
+
+  Future<void> _loadTermsState() async {
+    final accepted = await TermsAcceptance.isAccepted();
+    if (!mounted) return;
+    setState(() {
+      _agreedToTerms = accepted;
+      _showTerms = !accepted;
+    });
+  }
 
   @override
   void dispose() {
@@ -256,13 +276,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                   ),
                   const SizedBox(height: 18),
-                  AuthTermsCheckbox(
-                    value: _agreedToTerms,
-                    onChanged: _isLoading
-                        ? null
-                        : (v) => setState(() => _agreedToTerms = v ?? false),
-                  ),
-                  const SizedBox(height: 18),
+                  if (_showTerms) ...[
+                    AuthTermsCheckbox(
+                      value: _agreedToTerms,
+                      onChanged: _isLoading
+                          ? null
+                          : (v) {
+                              setState(() => _agreedToTerms = v ?? false);
+                              if (v == true) {
+                                TermsAcceptance.accept();
+                              }
+                            },
+                    ),
+                    const SizedBox(height: 18),
+                  ],
                   AuthPrimaryButton(
                     label: 'Daftar',
                     loadingLabel: 'Mendaftar...',

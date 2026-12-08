@@ -7,7 +7,7 @@ import '../../../core/theme_provider.dart';
 import '../../../core/places_provider.dart';
 import '../../../core/notification_center.dart';
 import '../../../widgets/notification_popup.dart';
-import '../../owner/add_place_screen.dart';
+import '../../owner/manage_place_screen.dart';
 import '../map/route_map_screen.dart';
 import '../user_notification_screen.dart';
 import '../chat/chat_bot_sheet.dart';
@@ -15,7 +15,6 @@ import '../article_list_screen.dart';
 import '../article_detail_screen.dart';
 import '../../../core/articles_provider.dart';
 import '../../../core/article_models.dart';
-import '../../../core/lucide_icons.dart';
 import '../widgets/sort_filter_widget.dart';
 import '../settings/settings_screen.dart';
 import 'home_controller.dart';
@@ -235,7 +234,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                 SliverToBoxAdapter(
                   child: HomeSectionTitle(
                     theme: theme,
-                    title: 'Pilih destinasimu',
+                    title: 'Pilih UMKM favoritmu',
                   ),
                 ),
                 SliverToBoxAdapter(
@@ -247,32 +246,21 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                     featured,
                   ),
                 ),
-                // Ruang ekstra agar item terakhir tidak tertutup FAB.
-                const SliverToBoxAdapter(child: SizedBox(height: 96)),
+                // Ruang ekstra agar item terakhir tidak mepet bottom nav.
+                const SliverToBoxAdapter(child: SizedBox(height: 24)),
               ],
             ),
           ),
         ),
       ),
-      // FAB pengganti item "Tambah" di bottom nav: hanya untuk owner.
-      floatingActionButton: _ctrl.isOwner
-          ? Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: FloatingActionButton(
-                onPressed: _openAddPlace,
-                backgroundColor: accent,
-                foregroundColor: Colors.white,
-                elevation: 3,
-                tooltip: 'Tambah tempat',
-                child: const LucideIcon('circle-plus', size: 24),
-              ),
-            )
-          : null,
+      // Tab "Tempat Saya" (index 2) hanya muncul untuk owner; tombol tambah
+      // tempat ada di dalam layar itu — tidak ada FAB kedua di beranda.
       bottomNavigationBar: HomePillBottomNav(
         theme: theme,
         accent: accent,
         currentIndex: _ctrl.currentNavIndex,
         onTap: _onNavTap,
+        isOwner: _ctrl.isOwner,
       ),
     );
   }
@@ -481,6 +469,17 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         ).then((_) {
           if (mounted) _ctrl.setNavIndex(0);
         });
+      case 2:
+        // Tempat Saya: pintu tunggal owner untuk lihat, tambah, dan edit
+        // tempatnya. Beranda tidak lagi punya FAB tambah tempat.
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const ManagePlaceScreen(isOwnerView: true),
+          ),
+        ).then((_) {
+          if (mounted) _ctrl.setNavIndex(0);
+        });
       case 4:
         Navigator.push(
           context,
@@ -489,15 +488,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           if (mounted) _ctrl.setNavIndex(0);
         });
     }
-  }
-
-  /// FAB owner: buka form tambah tempat.
-  Future<void> _openAddPlace() async {
-    await Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => const AddPlaceScreen()),
-    );
-    if (mounted) _ctrl.setNavIndex(0);
   }
 
   /// "Lihat semua" → layar daftar artikel penuh. Sekembalinya, segarkan strip.

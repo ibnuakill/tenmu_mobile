@@ -20,6 +20,14 @@ class ManagePlaceScreen extends StatefulWidget {
 class _ManagePlaceScreenState extends State<ManagePlaceScreen> {
   late final Stream<List<Map<String, dynamic>>> _umkmStream;
 
+  // Ringkasan usaha (hanya owner): rating rata-rata & jumlah ulasan seluruh
+  // tempat milik owner. Diambil dari view `places_with_ratings` supaya
+  // penghitungan tidak dilakukan di client (O(N) review per fetch).
+  double _avgRating = 0;
+  int _reviewCount = 0;
+  bool _statsLoading = false;
+  String _statsKey = '';
+
   @override
   void initState() {
     super.initState();
@@ -35,6 +43,43 @@ class _ManagePlaceScreenState extends State<ManagePlaceScreen> {
     } else {
       _umkmStream = baseQuery.order('created_at', ascending: false);
     }
+  }
+
+  /// Ambil rating & jumlah ulasan agregat untuk semua tempat milik owner.
+  /// Dipanggil dari build lewat post-frame callback, dan di-cache per set id
+  /// supaya tidak query berulang tiap rebuild.
+  void _maybeLoadStats(List<Map<String, dynamic>> places) {
+    if (!widget.isOwnerView) return;
+    final ids = places.map((p) => p['id']).toList();
+    final key = ids.map((e) => e.toString()).join(',');
+    if (ids.isEmpty || key == _statsKey || _statsLoading) return;
+    _statsKey = key;
+    _statsLoading = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      try {
+        final rows = await Supabase.instance.client
+            .from('places_with_ratings')
+            .select('avg_rating, review_count')
+            .inFilter('id', ids);
+        double weighted = 0;
+        int total = 0;
+        for (final row in rows as List) {
+          final count = (row['review_count'] as num?)?.toInt() ?? 0;
+          final avg = (row['avg_rating'] as num?)?.toDouble() ?? 0;
+          weighted += avg * count;
+          total += count;
+        }
+        if (!mounted) return;
+        setState(() {
+          _avgRating = total == 0 ? 0 : weighted / total;
+          _reviewCount = total;
+          _statsLoading = false;
+        });
+      } catch (_) {
+        if (!mounted) return;
+        setState(() => _statsLoading = false);
+      }
+    });
   }
 
   Future<void> _hapusData(int id, String nama) async {
@@ -165,7 +210,7 @@ class _ManagePlaceScreenState extends State<ManagePlaceScreen> {
           ),
         ),
         title: Text(
-          widget.isOwnerView ? 'UMKM Milik Saya' : 'Kelola Data UMKM',
+          widget.isOwnerView ? 'Tempat Saya' : 'Kelola Data UMKM',
           style: TextStyle(
             color: theme.textPrimary,
             fontWeight: FontWeight.w700,
@@ -193,7 +238,10 @@ class _ManagePlaceScreenState extends State<ManagePlaceScreen> {
 
           final umkmList = snapshot.data ?? [];
 
-          if (umkmList.isEmpty) {
+          if (widget.isOwnerView) _maybeLoadStats(umkmList);
+
+          // Tanpa header (mode admin): perilaku lama, layar kosong penuh.
+          if (umkmList.isEmpty && !widget.isOwnerView) {
             return Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -209,11 +257,50 @@ class _ManagePlaceScreenState extends State<ManagePlaceScreen> {
             );
           }
 
+          // Mode owner: header ringkasan selalu tampil, walau belum ada tempat.
+          final header = widget.isOwnerView
+              ? _ownerHeader(theme, umkmList)
+              : null;
+
+          if (umkmList.isEmpty) {
+            return ListView(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
+              children: [
+                header!,
+                const SizedBox(height: 48),
+                Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.inbox_outlined,
+                        size: 56,
+                        color: theme.textHint,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        'Belum ada tempat.\nTekan tombol Tambah Tempat untuk mulai.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: theme.textSecondary,
+                          height: 1.5,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            );
+          }
+
+          final extra = header == null ? 0 : 1;
+
           return ListView.builder(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
-            itemCount: umkmList.length,
+            itemCount: umkmList.length + extra,
             itemBuilder: (context, index) {
-              final place = umkmList[index];
+              if (header != null && index == 0) return header;
+              final place = umkmList[index - extra];
               final imageUrl = PoiImageHelper.primaryImageUrl(place);
               return Container(
                 margin: const EdgeInsets.only(bottom: 12),
@@ -313,6 +400,136 @@ class _ManagePlaceScreenState extends State<ManagePlaceScreen> {
             },
           );
         },
+      ),
+    );
+  }
+
+  /// Ringkasan usaha owner: jumlah tempat, status verifikasi, dan rating
+  /// gabungan. Dua baris x dua kartu supaya tetap nyaman di layar sempit.
+  Widget _ownerHeader(ThemeProvider theme, List<Map<String, dynamic>> places) {
+    final verified = places
+        .where((p) => p['verification_status'] == 'verified')
+        .length;
+    final pending = places
+        .where((p) => (p['verification_status'] ?? 'pending') == 'pending')
+        .length;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: _statCard(
+                theme: theme,
+                label: 'Tempat',
+                value: '${places.length}',
+                icon: Icons.storefront_outlined,
+                color: theme.iconColor,
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: _statCard(
+                theme: theme,
+                label: 'Rating',
+                value: _statsLoading
+                    ? '…'
+                    : (_reviewCount == 0 ? '-' : _avgRating.toStringAsFixed(1)),
+                icon: Icons.star_outline_rounded,
+                color: const Color(0xFFF59E0B),
+                sub: _reviewCount == 0 ? null : '$_reviewCount ulasan',
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(
+              child: _statCard(
+                theme: theme,
+                label: 'Terverifikasi',
+                value: '$verified',
+                icon: Icons.verified_outlined,
+                color: const Color(0xFF28A745),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: _statCard(
+                theme: theme,
+                label: 'Menunggu Review',
+                value: '$pending',
+                icon: Icons.schedule_outlined,
+                color: const Color(0xFFFFB800),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 20),
+        Text(
+          'Daftar Tempat',
+          style: TextStyle(
+            color: theme.textPrimary,
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 10),
+      ],
+    );
+  }
+
+  Widget _statCard({
+    required ThemeProvider theme,
+    required String label,
+    required String value,
+    required IconData icon,
+    required Color color,
+    String? sub,
+  }) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      decoration: BoxDecoration(
+        color: theme.bgSurface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: theme.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 15, color: color),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: theme.textSecondary,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            value,
+            style: TextStyle(
+              color: theme.textPrimary,
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
+              height: 1.1,
+            ),
+          ),
+          if (sub != null)
+            Text(sub, style: TextStyle(color: theme.textHint, fontSize: 10.5)),
+        ],
       ),
     );
   }

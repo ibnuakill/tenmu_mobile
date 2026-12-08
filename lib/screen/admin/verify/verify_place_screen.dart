@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/admin_api.dart';
-import '../../../core/notification_service.dart';
 import '../../../core/notification_center.dart';
 import 'widgets/verify_place_widgets.dart';
 
@@ -110,12 +109,10 @@ class _VerifyPlaceScreenState extends State<VerifyPlaceScreen>
       _snack('Tempat "${place['nama_tempat']}" berhasil diverifikasi!', isError: false);
 
       if (ownerId != null && ownerId.toString().isNotEmpty) {
-        NotificationService.sendNewPlaceNotification(
-          placeId: placeId is int ? placeId : int.tryParse(placeId.toString()) ?? 0,
-          placeName: place['nama_tempat'] ?? '',
-        );
-        // Notifikasi in-app → muncul di lonceng + pop-up milik owner.
-        sendNotifications(
+              // sendNotifications = insert baris `notifications` + push OneSignal.
+              // Jangan tambah sendNewPlaceNotification() lagi: push-nya broadcast ke
+              // semua user dan bikin notifikasi dobel untuk owner.
+              sendNotifications(
           userIds: [ownerId.toString()],
           title: 'UMKM kamu sudah terverifikasi',
           body:

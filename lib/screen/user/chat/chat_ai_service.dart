@@ -283,7 +283,7 @@ class ChatAIService {
         reply:
             'AI-ku lagi offline, coba lagi sebentar ya 🙏\n'
             'Sementara, aku tetap bisa bantu cari tempat — coba tanya '
-            '"cafe dekat sini" atau "rekomendasi wisata"!',
+            '"umkm dekat sini" atau "rekomendasi kuliner"!',
         results: const [],
       );
     }

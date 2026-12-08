@@ -266,7 +266,7 @@ class _SearchFieldState extends State<_SearchField> {
           cursorColor: widget.accent,
           textAlignVertical: TextAlignVertical.center,
           decoration: InputDecoration(
-            hintText: 'Cari tempat wisata, kuliner...',
+            hintText: 'Cari UMKM, kuliner...',
             hintStyle: TextStyle(color: widget.theme.textHint, fontSize: 13),
             prefixIcon: LucideIcon('search',
               color: _ctrl.text.isNotEmpty

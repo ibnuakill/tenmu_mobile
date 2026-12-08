@@ -176,10 +176,17 @@ class _RouteMapScreenState extends State<RouteMapScreen> {
     debugPrint('[MAP] Marker registration done — drawing overlays');
     await _drawAllOverlays();
     if (_ctrl.isShowingRoute) {
-      await _ctrl.fitRouteToCamera();
-    } else if (_ctrl.currentPosition != null) {
-      _ctrl.recenterMap();
-    }
+          await _ctrl.fitRouteToCamera();
+        } else {
+          // Tanpa rute: utamakan sebaran UMKM supaya marker benar-benar terlihat.
+          // recenterMap() hanya fallback saat tidak ada tempat berkoordinat —
+          // kalau tidak, kamera selalu di GPS user dan marker di kota lain
+          // tak pernah tampil sehingga tak bisa ditap (temuan EP-13/EP-14).
+          final fitted = await _ctrl.fitPlacesToCamera();
+          if (!fitted && _ctrl.currentPosition != null) {
+            _ctrl.recenterMap();
+          }
+        }
     debugPrint('[MAP] _drawAllOverlays from onStyleLoaded done');
   }
 

@@ -82,10 +82,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   children: [
                     _buildPage(
                       icon: Icons.explore_outlined,
-                      title: 'Temukan Tempat Nongkrong',
+                      title: 'Temukan UMKM Sekitarmu',
                       description:
-                          'Jelajahi berbagai tempat keren di sekitarmu. '
-                          'Dari kafe cozy hingga tempat wisata seru — '
+                          'Jelajahi berbagai UMKM di sekitarmu. '
+                          'Dari kuliner, kerajinan, sampai jasa — '
                           'semua ada di sini.',
                     ),
                     _buildPage(

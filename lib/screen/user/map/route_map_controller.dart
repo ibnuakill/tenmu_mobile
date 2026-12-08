@@ -643,6 +643,69 @@ class RouteMapController extends ChangeNotifier {
     }
   }
 
+  /// Geser kamera supaya seluruh UMKM yang punya koordinat terlihat.
+  ///
+  /// Tanpa ini peta selalu dibuka di posisi GPS user (zoom 16), sehingga
+  /// marker tempat yang jauh dari user (mis. beda kota) tidak pernah tampil
+  /// dan tidak bisa ditap. Return `false` kalau tidak ada koordinat valid,
+  /// supaya pemanggil bisa fallback ke `recenterMap()`.
+  Future<bool> fitPlacesToCamera() async {
+    if (mapController == null) return false;
+    final pts = <LatLng>[];
+    for (final p in placesList ?? const <Map<String, dynamic>>[]) {
+      final la = p['latitude'];
+      final ln = p['longitude'];
+      if (la is num && ln is num) {
+        pts.add(LatLng(la.toDouble(), ln.toDouble()));
+      }
+    }
+    if (pts.isEmpty) return false;
+
+    var minLat = pts.first.latitude;
+    var maxLat = minLat;
+    var minLng = pts.first.longitude;
+    var maxLng = minLng;
+    for (final p in pts) {
+      if (p.latitude < minLat) minLat = p.latitude;
+      if (p.latitude > maxLat) maxLat = p.latitude;
+      if (p.longitude < minLng) minLng = p.longitude;
+      if (p.longitude > maxLng) maxLng = p.longitude;
+    }
+
+    // Bounds nol luas (semua tempat praktis di titik yang sama) bikin zoom
+    // tak terhingga, jadi cukup geser kamera dengan zoom tetap.
+    if ((maxLat - minLat).abs() < 1e-6 && (maxLng - minLng).abs() < 1e-6) {
+      try {
+        await mapController!.animateCamera(
+          CameraUpdate.newLatLngZoom(pts.first, 15),
+        );
+      } catch (_) {
+        // peta mungkin belum siap
+      }
+      return true;
+    }
+
+    try {
+      const padding = EdgeInsets.fromLTRB(48, 96, 48, 220);
+      await mapController!.animateCamera(
+        CameraUpdate.newLatLngBounds(
+          LatLngBounds(
+            southwest: LatLng(minLat, minLng),
+            northeast: LatLng(maxLat, maxLng),
+          ),
+          left: padding.left,
+          top: padding.top,
+          right: padding.right,
+          bottom: padding.bottom,
+        ),
+      );
+      return true;
+    } catch (e, s) {
+      ErrorReporter.reportCaught(e, s, 'route_map_controller:fitPlacesToCamera');
+      return false;
+    }
+  }
+
   void recenterMap() {
     if (currentPosition == null || mapController == null) return;
     mapController!.animateCamera(

@@ -90,8 +90,11 @@ class _EditPlaceScreenState extends State<EditPlaceScreen> {
         final bytes = await picked.readAsBytes();
         await Supabase.instance.client.storage
             .from('umkm_images')
-            .uploadBinary(fileName, bytes,
-                fileOptions: FileOptions(contentType: picked.mimeType));
+            .uploadBinary(
+              fileName,
+              bytes,
+              fileOptions: FileOptions(contentType: picked.mimeType),
+            );
 
         uploadedUrls.add(
           Supabase.instance.client.storage
@@ -167,33 +170,33 @@ class _EditPlaceScreenState extends State<EditPlaceScreen> {
   }
 
   Map<String, dynamic> _buildUpdatePayload() {
-      return {
-        // owner_id DIHAPUS dari update — ownership tidak berubah lewat edit.
-        // (Proteksi tambahan: trigger DB `protect_place_columns` memblokir
-        // perubahan owner_id kecuali service_role.)
-        'nama_tempat': _namaController.text.trim(),
-        'alamat': _alamatController.text.trim(),
-        'deskripsi': _deskripsiController.text.trim(),
-        'nomor_telepon': _nomorTeleponController.text.trim().isNotEmpty
-            ? _nomorTeleponController.text.trim()
-            : null,
-        'jam_buka': _jamBukaController.text.trim().isNotEmpty
-            ? _jamBukaController.text.trim()
-            : null,
-        'jam_tutup': _jamTutupController.text.trim().isNotEmpty
-                    ? _jamTutupController.text.trim()
-                    : null,
-        'latitude': double.tryParse(_latController.text.trim()),
-        'longitude': double.tryParse(_lngController.text.trim()),
-        'gambar_url': _imageUrls.isNotEmpty ? _imageUrls.first : null,
-        'image_urls': _imageUrls,
-        'category': _selectedCategory,
-        'fasilitas': _selectedFacilities.toList(),
-      };
-    }
+    return {
+      // owner_id DIHAPUS dari update — ownership tidak berubah lewat edit.
+      // (Proteksi tambahan: trigger DB `protect_place_columns` memblokir
+      // perubahan owner_id kecuali service_role.)
+      'nama_tempat': _namaController.text.trim(),
+      'alamat': _alamatController.text.trim(),
+      'deskripsi': _deskripsiController.text.trim(),
+      'nomor_telepon': _nomorTeleponController.text.trim().isNotEmpty
+          ? _nomorTeleponController.text.trim()
+          : null,
+      'jam_buka': _jamBukaController.text.trim().isNotEmpty
+          ? _jamBukaController.text.trim()
+          : null,
+      'jam_tutup': _jamTutupController.text.trim().isNotEmpty
+          ? _jamTutupController.text.trim()
+          : null,
+      'latitude': double.tryParse(_latController.text.trim()),
+      'longitude': double.tryParse(_lngController.text.trim()),
+      'gambar_url': _imageUrls.isNotEmpty ? _imageUrls.first : null,
+      'image_urls': _imageUrls,
+      'category': _selectedCategory,
+      'fasilitas': _selectedFacilities.toList(),
+    };
+  }
 
   void _toast(String message, {bool isError = false}) {
-    final theme = const PlaceFormStyle();
+    final theme = PlaceFormStyle.of(context);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message, style: TextStyle(color: theme.textPrimary)),
@@ -211,7 +214,7 @@ class _EditPlaceScreenState extends State<EditPlaceScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = const PlaceFormStyle();
+    final theme = PlaceFormStyle.of(context);
     return Scaffold(
       backgroundColor: theme.bgBase,
       appBar: PlaceFormStyle.appBar(context),
@@ -220,234 +223,242 @@ class _EditPlaceScreenState extends State<EditPlaceScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
             child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const PlaceFormHeader(
-              title: 'Edit Tempat',
-              subtitle: 'Perbarui data tempat kamu, lalu simpan perubahannya.',
-            ),
-            const SizedBox(height: 22),
-            _buildImageSection(theme),
-            const SizedBox(height: 14),
-
-            PlaceSection(
-              title: 'Informasi Tempat',
-              icon: Icons.storefront_outlined,
-              child: Column(
-                children: [
-                  _label('Nama Tempat', theme),
-                  const SizedBox(height: 8),
-                  _field(
-                    controller: _namaController,
-                    hint: 'Nama tempat nongkrong',
-                    icon: Icons.storefront_outlined,
-                    theme: theme,
-                  ),
-                  const SizedBox(height: 16),
-                  _label('Alamat Lengkap', theme),
-                  const SizedBox(height: 8),
-                  _field(
-                    controller: _alamatController,
-                    hint: 'Contoh: Jl. Merdeka No. 12, Bandung',
-                    icon: Icons.location_on_outlined,
-                    maxLines: 2,
-                    theme: theme,
-                  ),
-                  const SizedBox(height: 16),
-                  _label('Deskripsi', theme),
-                  const SizedBox(height: 8),
-                  _field(
-                    controller: _deskripsiController,
-                    hint: 'Deskripsikan tempat ini...',
-                    icon: Icons.description_outlined,
-                    maxLines: 3,
-                    theme: theme,
-                  ),
-                  const SizedBox(height: 16),
-                  _label('Nomor Telepon / WhatsApp', theme),
-                  const SizedBox(height: 8),
-                  _field(
-                    controller: _nomorTeleponController,
-                    hint: 'Contoh: 081234567890',
-                    icon: Icons.phone_outlined,
-                    keyboardType: TextInputType.phone,
-                    theme: theme,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 14),
-
-            PlaceSection(
-              title: 'Jam Operasional',
-              icon: Icons.access_time,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: _field(
-                      controller: _jamBukaController,
-                      hint: 'Jam buka (08:00)',
-                      icon: Icons.schedule_outlined,
-                      theme: theme,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: _field(
-                      controller: _jamTutupController,
-                      hint: 'Jam tutup (22:00)',
-                      icon: Icons.schedule,
-                      theme: theme,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 14),
-
-            PlaceSection(
-              title: 'Kategori & Fasilitas',
-              icon: Icons.category_outlined,
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  DropdownButtonFormField<String>(
-                    initialValue: PoiCategory.allCategories
-                            .contains(_selectedCategory)
-                        ? _selectedCategory
-                        : PoiCategory.ritel,
-                    dropdownColor: theme.bgSurface,
-                    style: TextStyle(color: theme.textPrimary, fontSize: 14.5),
-                    decoration: _inputDecoration(
-                      hint: 'Pilih kategori',
-                      icon: Icons.category_outlined,
-                      theme: theme,
-                    ),
-                    items: PoiCategory.allCategories.map((category) {
-                      return DropdownMenuItem(
-                        value: category,
-                        child: Text(
-                          '${PoiCategory.getCategoryEmoji(category)} $category',
-                        ),
-                      );
-                    }).toList(),
-                    onChanged: (value) {
-                      if (value != null) {
-                        setState(() {
-                          _selectedCategory = value;
-                        });
-                      }
-                    },
+                  const PlaceFormHeader(
+                    title: 'Edit Tempat',
+                    subtitle:
+                        'Perbarui data tempat kamu, lalu simpan perubahannya.',
                   ),
-                  _label('Fasilitas', theme),
-                  const SizedBox(height: 10),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: PoiFacility.all.map((f) {
-                      final selected = _selectedFacilities.contains(f.id);
-                      return GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            if (selected) {
-                              _selectedFacilities.remove(f.id);
-                            } else {
-                              _selectedFacilities.add(f.id);
-                            }
-                          });
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 13,
-                            vertical: 8,
+                  const SizedBox(height: 22),
+                  _buildImageSection(theme),
+                  const SizedBox(height: 14),
+
+                  PlaceSection(
+                    title: 'Informasi Tempat',
+                    icon: Icons.storefront_outlined,
+                    child: Column(
+                      children: [
+                        _label('Nama Tempat', theme),
+                        const SizedBox(height: 8),
+                        _field(
+                          controller: _namaController,
+                          hint: 'Nama tempat nongkrong',
+                          icon: Icons.storefront_outlined,
+                          theme: theme,
+                        ),
+                        const SizedBox(height: 16),
+                        _label('Alamat Lengkap', theme),
+                        const SizedBox(height: 8),
+                        _field(
+                          controller: _alamatController,
+                          hint: 'Contoh: Jl. Merdeka No. 12, Bandung',
+                          icon: Icons.location_on_outlined,
+                          maxLines: 2,
+                          theme: theme,
+                        ),
+                        const SizedBox(height: 16),
+                        _label('Deskripsi', theme),
+                        const SizedBox(height: 8),
+                        _field(
+                          controller: _deskripsiController,
+                          hint: 'Deskripsikan tempat ini...',
+                          icon: Icons.description_outlined,
+                          maxLines: 3,
+                          theme: theme,
+                        ),
+                        const SizedBox(height: 16),
+                        _label('Nomor Telepon / WhatsApp', theme),
+                        const SizedBox(height: 8),
+                        _field(
+                          controller: _nomorTeleponController,
+                          hint: 'Contoh: 081234567890',
+                          icon: Icons.phone_outlined,
+                          keyboardType: TextInputType.phone,
+                          theme: theme,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+
+                  PlaceSection(
+                    title: 'Jam Operasional',
+                    icon: Icons.access_time,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: _field(
+                            controller: _jamBukaController,
+                            hint: 'Jam buka (08:00)',
+                            icon: Icons.schedule_outlined,
+                            theme: theme,
                           ),
-                          decoration: BoxDecoration(
-                            color: selected
-                                ? theme.btnPrimary
-                                : theme.bgBase,
-                            borderRadius: BorderRadius.circular(999),
-                            border: Border.all(
-                              color: selected ? theme.btnPrimary : theme.border,
-                            ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _field(
+                            controller: _jamTutupController,
+                            hint: 'Jam tutup (22:00)',
+                            icon: Icons.schedule,
+                            theme: theme,
                           ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                f.icon,
-                                size: 15,
-                                color: selected
-                                    ? theme.btnLabel
-                                    : theme.iconColor,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+
+                  PlaceSection(
+                    title: 'Kategori & Fasilitas',
+                    icon: Icons.category_outlined,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        DropdownButtonFormField<String>(
+                          initialValue:
+                              PoiCategory.allCategories.contains(
+                                _selectedCategory,
+                              )
+                              ? _selectedCategory
+                              : PoiCategory.ritel,
+                          dropdownColor: theme.bgSurface,
+                          style: TextStyle(
+                            color: theme.textPrimary,
+                            fontSize: 14.5,
+                          ),
+                          decoration: _inputDecoration(
+                            hint: 'Pilih kategori',
+                            icon: Icons.category_outlined,
+                            theme: theme,
+                          ),
+                          items: PoiCategory.allCategories.map((category) {
+                            return DropdownMenuItem(
+                              value: category,
+                              child: Text(
+                                '${PoiCategory.getCategoryEmoji(category)} $category',
                               ),
-                              const SizedBox(width: 6),
-                              Text(
-                                f.label,
-                                style: TextStyle(
-                                  fontSize: 12.5,
-                                  fontWeight: FontWeight.w600,
+                            );
+                          }).toList(),
+                          onChanged: (value) {
+                            if (value != null) {
+                              setState(() {
+                                _selectedCategory = value;
+                              });
+                            }
+                          },
+                        ),
+                        _label('Fasilitas', theme),
+                        const SizedBox(height: 10),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: PoiFacility.all.map((f) {
+                            final selected = _selectedFacilities.contains(f.id);
+                            return GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  if (selected) {
+                                    _selectedFacilities.remove(f.id);
+                                  } else {
+                                    _selectedFacilities.add(f.id);
+                                  }
+                                });
+                              },
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 13,
+                                  vertical: 8,
+                                ),
+                                decoration: BoxDecoration(
                                   color: selected
-                                      ? theme.btnLabel
-                                      : theme.textPrimary,
+                                      ? theme.btnPrimary
+                                      : theme.bgBase,
+                                  borderRadius: BorderRadius.circular(999),
+                                  border: Border.all(
+                                    color: selected
+                                        ? theme.btnPrimary
+                                        : theme.border,
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      f.icon,
+                                      size: 15,
+                                      color: selected
+                                          ? theme.btnLabel
+                                          : theme.iconColor,
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      f.label,
+                                      style: TextStyle(
+                                        fontSize: 12.5,
+                                        fontWeight: FontWeight.w600,
+                                        color: selected
+                                            ? theme.btnLabel
+                                            : theme.textPrimary,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
-                            ],
+                            );
+                          }).toList(),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+
+                  PlaceSection(
+                    title: 'Koordinat',
+                    icon: Icons.my_location_outlined,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: _field(
+                            controller: _latController,
+                            hint: 'Latitude',
+                            icon: Icons.my_location_outlined,
+                            keyboardType: const TextInputType.numberWithOptions(
+                              decimal: true,
+                              signed: true,
+                            ),
+                            theme: theme,
                           ),
                         ),
-                      );
-                    }).toList(),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _field(
+                            controller: _lngController,
+                            hint: 'Longitude',
+                            icon: Icons.place_outlined,
+                            keyboardType: const TextInputType.numberWithOptions(
+                              decimal: true,
+                              signed: true,
+                            ),
+                            theme: theme,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  PlacePrimaryButton(
+                    label: 'Simpan Perubahan',
+                    icon: Icons.check_rounded,
+                    loading: _isLoading,
+                    onPressed: _updateData,
                   ),
                 ],
               ),
-            ),
-            const SizedBox(height: 14),
-
-            PlaceSection(
-              title: 'Koordinat',
-              icon: Icons.my_location_outlined,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: _field(
-                      controller: _latController,
-                      hint: 'Latitude',
-                      icon: Icons.my_location_outlined,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
-                        signed: true,
-                      ),
-                      theme: theme,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: _field(
-                      controller: _lngController,
-                      hint: 'Longitude',
-                      icon: Icons.place_outlined,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
-                        signed: true,
-                      ),
-                      theme: theme,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            PlacePrimaryButton(
-              label: 'Simpan Perubahan',
-              icon: Icons.check_rounded,
-              loading: _isLoading,
-              onPressed: _updateData,
-            ),
-          ],
             ),
           ),
         ),
-      ),
       ),
     );
   }

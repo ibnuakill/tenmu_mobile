@@ -208,7 +208,7 @@ class HomeSearchBar extends StatelessWidget {
                     Expanded(
                       child: Text(
                         searchQuery.isEmpty
-                            ? 'Cari tempat, cafe, wisata...'
+                            ? 'Cari UMKM, kuliner, jasa...'
                             : searchQuery,
                         style: TextStyle(
                           color: searchQuery.isEmpty
@@ -238,9 +238,11 @@ class HomeSearchBar extends StatelessWidget {
               width: 52,
               height: 52,
               decoration: BoxDecoration(
+                // Non-aktif: hitam (pakai token btnPrimary light = #1A1A1A),
+                // bukan accent — accent ikut Material You jadi bisa biru.
                 color: hasActiveFilter
                     ? accent
-                    : (theme.isDarkMode ? theme.bgSurface : accent),
+                    : (theme.isDarkMode ? theme.bgSurface : theme.btnPrimary),
                 borderRadius: BorderRadius.circular(16),
                 border: theme.isDarkMode && !hasActiveFilter
                     ? Border.all(color: theme.border, width: 1)
@@ -1177,12 +1179,17 @@ class HomePillBottomNav extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
 
+  /// Owner dapat satu tab tambahan "Tempat Saya" (index 2) sebagai pintu
+  /// tunggal ke pengelolaan tempat miliknya. User biasa tidak melihatnya.
+  final bool isOwner;
+
   const HomePillBottomNav({
     super.key,
     required this.theme,
     required this.accent,
     required this.currentIndex,
     required this.onTap,
+    this.isOwner = false,
   });
 
   @override
@@ -1193,12 +1200,14 @@ class HomePillBottomNav extends StatelessWidget {
         ? Colors.white.withValues(alpha: 0.07)
         : const Color(0xFFE5E7EB);
 
-    // 4 item: Beranda, Peta, AI, Profil.
-    // "Tambah tempat" (owner) dipindah ke FAB, "Postingan" dibuka dari strip
-    // di beranda + tombol "Lihat semua" — supaya nav tidak lebih dari 5 item.
+    // User: Beranda, Peta, AI, Profil. Owner: + "Tempat Saya" (index 2).
+    // "Tambah tempat" jadi FAB di dalam "Tempat Saya", "Postingan" dibuka dari
+    // strip di beranda + tombol "Lihat semua" — nav tidak lebih dari 5 item.
     final items = <_NavItem>[
       const _NavItem(icon: 'house', label: 'Beranda', index: 0),
       const _NavItem(icon: 'map', label: 'Peta', index: 1),
+      if (isOwner)
+        const _NavItem(icon: 'store', label: 'Tempat Saya', index: 2),
       const _NavItem(icon: 'sparkles', label: 'AI', index: 3),
       const _NavItem(icon: 'user', label: 'Profil', index: 4),
     ];

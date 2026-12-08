@@ -15,7 +15,6 @@ import '../../core/notification_service.dart';
 import '../../core/poi_category.dart';
 import '../../core/poi_facility.dart';
 import '../../core/poi_image_helper.dart';
-import '../../core/app_colors.dart';
 import '../../core/geocoding_service.dart';
 import 'widgets/place_form_style.dart';
 import '../../core/error_reporter.dart';
@@ -681,6 +680,7 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
     Widget? suffixIcon,
     ValueChanged<String>? onSubmitted,
   }) {
+    final theme = PlaceFormStyle.of(context);
     OutlineInputBorder b(Color c, [double w = 1]) => OutlineInputBorder(
       borderRadius: BorderRadius.circular(14),
       borderSide: BorderSide(color: c, width: w),
@@ -690,29 +690,26 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
       keyboardType: keyboardType,
       maxLines: maxLines,
       onSubmitted: onSubmitted,
-      style: const TextStyle(color: AppColors.textPrimary, fontSize: 14.5),
-      cursorColor: AppColors.btnPrimary,
+      style: TextStyle(color: theme.textPrimary, fontSize: 14.5),
+      cursorColor: theme.btnPrimary,
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: const TextStyle(
-          color: AppColors.textSecondary,
-          fontSize: 13.5,
-        ),
+        labelStyle: TextStyle(color: theme.textSecondary, fontSize: 13.5),
         hintText: hint,
-        hintStyle: const TextStyle(color: AppColors.textHint, fontSize: 13.5),
+        hintStyle: TextStyle(color: theme.textHint, fontSize: 13.5),
         prefixIcon: maxLines == 1
-            ? Icon(icon, color: AppColors.textSecondary, size: 20)
+            ? Icon(icon, color: theme.textSecondary, size: 20)
             : null,
         suffixIcon: suffixIcon,
         filled: true,
-        fillColor: AppColors.bgElevated,
+        fillColor: theme.bgElevated,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 14,
         ),
-        border: b(AppColors.border),
-        enabledBorder: b(AppColors.border),
-        focusedBorder: b(AppColors.textPrimary, 1.5),
+        border: b(theme.border),
+        enabledBorder: b(theme.border),
+        focusedBorder: b(theme.textPrimary, 1.5),
       ),
     );
   }
@@ -873,7 +870,7 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const theme = PlaceFormStyle();
+    final theme = PlaceFormStyle.of(context);
     return Scaffold(
       backgroundColor: theme.bgBase,
       appBar: PlaceFormStyle.appBar(context),
@@ -946,9 +943,9 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
                           hint: 'Contoh: Alun-alun Bandung',
                           icon: Icons.search,
                           suffixIcon: IconButton(
-                            icon: const Icon(
+                            icon: Icon(
                               Icons.search,
-                              color: AppColors.textSecondary,
+                              color: theme.textSecondary,
                             ),
                             onPressed: _searchLocationOSM,
                             tooltip: 'Cari Lokasi',
@@ -965,21 +962,21 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
                                   onPressed: _isLoading
                                       ? null
                                       : _getCurrentLocation,
-                                  icon: const Icon(
+                                  icon: Icon(
                                     Icons.my_location,
                                     size: 17,
-                                    color: AppColors.btnLabel,
+                                    color: theme.btnLabel,
                                   ),
-                                  label: const Text(
+                                  label: Text(
                                     'Pakai GPS',
                                     style: TextStyle(
-                                      color: AppColors.btnLabel,
+                                      color: theme.btnLabel,
                                       fontSize: 13,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: AppColors.btnPrimary,
+                                    backgroundColor: theme.btnPrimary,
                                     elevation: 0,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(12),
@@ -996,24 +993,22 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
                                   onPressed: _isLoading
                                       ? null
                                       : _bukaPetaPilihLokasi,
-                                  icon: const Icon(
+                                  icon: Icon(
                                     Icons.map_outlined,
                                     size: 17,
-                                    color: AppColors.textSecondary,
+                                    color: theme.textSecondary,
                                   ),
-                                  label: const Text(
+                                  label: Text(
                                     'Peta Manual',
                                     style: TextStyle(
-                                      color: AppColors.textPrimary,
+                                      color: theme.textPrimary,
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
                                   style: OutlinedButton.styleFrom(
-                                    backgroundColor: AppColors.bgElevated,
-                                    side: const BorderSide(
-                                      color: AppColors.border,
-                                    ),
+                                    backgroundColor: theme.bgElevated,
+                                    side: BorderSide(color: theme.border),
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(12),
                                     ),
@@ -1073,9 +1068,9 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
                             hint: '08:00',
                             icon: Icons.access_time,
                             suffixIcon: IconButton(
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.schedule,
-                                color: AppColors.textSecondary,
+                                color: theme.textSecondary,
                                 size: 20,
                               ),
                               onPressed: () async {
@@ -1101,9 +1096,9 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
                             hint: '22:00',
                             icon: Icons.access_time_filled,
                             suffixIcon: IconButton(
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.schedule,
-                                color: AppColors.textSecondary,
+                                color: theme.textSecondary,
                                 size: 20,
                               ),
                               onPressed: () async {
@@ -1161,38 +1156,36 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
                               )
                               ? _selectedCategory
                               : PoiCategory.ritel,
-                          dropdownColor: AppColors.bgElevated,
-                          style: const TextStyle(
-                            color: AppColors.textPrimary,
+                          dropdownColor: theme.bgElevated,
+                          style: TextStyle(
+                            color: theme.textPrimary,
                             fontSize: 14.5,
                           ),
                           decoration: InputDecoration(
                             labelText: 'Kategori Tempat',
-                            labelStyle: const TextStyle(
-                              color: AppColors.textSecondary,
+                            labelStyle: TextStyle(
+                              color: theme.textSecondary,
                               fontSize: 13.5,
                             ),
-                            prefixIcon: const Icon(
+                            prefixIcon: Icon(
                               Icons.category_outlined,
-                              color: AppColors.textSecondary,
+                              color: theme.textSecondary,
                               size: 20,
                             ),
                             filled: true,
-                            fillColor: AppColors.bgElevated,
+                            fillColor: theme.bgElevated,
                             contentPadding: const EdgeInsets.symmetric(
                               horizontal: 16,
                               vertical: 14,
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(14),
-                              borderSide: const BorderSide(
-                                color: AppColors.border,
-                              ),
+                              borderSide: BorderSide(color: theme.border),
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(14),
-                              borderSide: const BorderSide(
-                                color: AppColors.textPrimary,
+                              borderSide: BorderSide(
+                                color: theme.textPrimary,
                                 width: 1.5,
                               ),
                             ),
@@ -1218,12 +1211,12 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
                           },
                         ),
                         const SizedBox(height: 16),
-                        const Text(
+                        Text(
                           'Fasilitas',
                           style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.textSecondary,
+                            color: theme.textSecondary,
                           ),
                         ),
                         const SizedBox(height: 10),
@@ -1249,13 +1242,13 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
                                 ),
                                 decoration: BoxDecoration(
                                   color: selected
-                                      ? AppColors.btnPrimary
-                                      : AppColors.bgBase,
+                                      ? theme.btnPrimary
+                                      : theme.bgBase,
                                   borderRadius: BorderRadius.circular(999),
                                   border: Border.all(
                                     color: selected
-                                        ? AppColors.btnPrimary
-                                        : AppColors.border,
+                                        ? theme.btnPrimary
+                                        : theme.border,
                                   ),
                                 ),
                                 child: Row(
@@ -1265,8 +1258,8 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
                                       f.icon,
                                       size: 15,
                                       color: selected
-                                          ? AppColors.btnLabel
-                                          : AppColors.textSecondary,
+                                          ? theme.btnLabel
+                                          : theme.textSecondary,
                                     ),
                                     const SizedBox(width: 6),
                                     Text(
@@ -1275,8 +1268,8 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
                                         fontSize: 12.5,
                                         fontWeight: FontWeight.w600,
                                         color: selected
-                                            ? AppColors.btnLabel
-                                            : AppColors.textPrimary,
+                                            ? theme.btnLabel
+                                            : theme.textPrimary,
                                       ),
                                     ),
                                   ],
