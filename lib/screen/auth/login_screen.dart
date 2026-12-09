@@ -1,20 +1,20 @@
 import 'dart:io' show Platform;
+
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-
-import '../../core/theme_provider.dart';
-import '../../core/widgets/theme_mode_tile.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lottie/lottie.dart';
+import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/auth_rate_limit.dart';
-import '../../core/oauth_desktop.dart';
 import '../../core/email_validator.dart';
 import '../../core/lucide_icons.dart';
+import '../../core/oauth_desktop.dart';
 import '../../core/terms_acceptance.dart';
+import '../../core/theme_provider.dart';
+import '../../core/widgets/theme_mode_tile.dart';
 import 'email_otp_screen.dart';
 import 'forgot_password_screen.dart';
 import 'register_screen.dart';
@@ -167,8 +167,9 @@ class _LoginScreenState extends State<LoginScreen>
         showAuthSnack(context, e.message);
       }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         showAuthSnack(context, 'Gagal masuk. Periksa koneksi lalu coba lagi.');
+      }
     } finally {
       if (mounted) setState(() => _isLoadingPassword = false);
     }
@@ -197,12 +198,13 @@ class _LoginScreenState extends State<LoginScreen>
       );
     } on AuthException catch (e) {
       if (isDesktop) await DesktopOAuthService().stop();
-      if (mounted)
+      if (mounted) {
         showAuthErrorDialog(
           context,
           title: 'Login Google Gagal',
           message: e.message,
         );
+      }
     } catch (_) {
       if (isDesktop) await DesktopOAuthService().stop();
       if (mounted) {
@@ -260,7 +262,7 @@ class _LoginScreenState extends State<LoginScreen>
               top: 8,
               right: 14,
               child: Consumer<ThemeProvider>(
-                builder: (_, theme, __) => ThemeModeTile(theme: theme),
+                builder: (_, theme, _) => ThemeModeTile(theme: theme),
               ),
             ),
             Center(
@@ -317,8 +319,9 @@ class _LoginScreenState extends State<LoginScreen>
                                 errorText: _emailError,
                                 enabled: !busy,
                                 onChanged: (_) {
-                                  if (_emailError != null)
+                                  if (_emailError != null) {
                                     setState(() => _emailError = null);
+                                  }
                                 },
                               ),
                               const SizedBox(height: 14),
@@ -333,8 +336,9 @@ class _LoginScreenState extends State<LoginScreen>
                                 errorText: _passwordError,
                                 enabled: !busy,
                                 onChanged: (_) {
-                                  if (_passwordError != null)
+                                  if (_passwordError != null) {
                                     setState(() => _passwordError = null);
+                                  }
                                 },
                                 onSubmitted: (_) => _signInWithPassword(),
                                 suffixIcon: IconButton(

@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import '../../../../core/theme_provider.dart';
-import '../../../../core/lucide_icons.dart';
+import 'package:flutter/material.dart';
+
 import '../../../../core/article_models.dart';
 import '../../../../core/articles_provider.dart';
+import '../../../../core/lucide_icons.dart';
+import '../../../../core/theme_provider.dart';
 
 /// Strip "Artikel terbaru" di beranda.
 ///
@@ -86,7 +87,7 @@ class HomeArticlesStrip extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             itemCount: shown.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 10),
+            separatorBuilder: (_, _) => const SizedBox(width: 10),
             itemBuilder: (context, i) => _ArticleThumb(
               article: shown[i],
               theme: theme,
@@ -132,8 +133,8 @@ class _ArticleThumb extends StatelessWidget {
                   imageUrl: url,
                   fit: BoxFit.cover,
                   fadeInDuration: const Duration(milliseconds: 200),
-                  placeholder: (_, __) => Container(color: theme.bgSurface),
-                  errorWidget: (_, __, ___) => Container(
+                  placeholder: (_, _) => Container(color: theme.bgSurface),
+                  errorWidget: (_, _, _) => Container(
                     color: theme.bgSurface,
                     child: Center(
                       child: LucideIcon(

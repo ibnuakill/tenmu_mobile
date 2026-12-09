@@ -52,7 +52,7 @@ Map<String, dynamic> _row(int id, {double? rating}) => {
   'created_at': '2026-11-15T10:${id.toString().padLeft(2, '0')}:00Z',
   'latitude': -6.7,
   'longitude': 108.5,
-  if (rating != null) 'avg_rating': rating,
+  'avg_rating': ?rating,
 };
 
 void main() {

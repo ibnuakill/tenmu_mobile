@@ -1,17 +1,19 @@
 import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:maplibre_gl/maplibre_gl.dart' as mgl;
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:geolocator/geolocator.dart';
+
+import '../../../core/error_reporter.dart';
+import '../../../core/location_permission_helper.dart';
 import '../../../core/maptiler_style.dart';
 import '../../../core/poi_category.dart';
-import '../../../core/location_permission_helper.dart';
 import '../../user/map/widgets/map_marker_painter.dart';
-import '../../../core/error_reporter.dart';
 
 // Quixotic Palette
 const _kPrimary = Color(0xFF1E7A52);

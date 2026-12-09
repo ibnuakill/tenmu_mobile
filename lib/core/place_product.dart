@@ -47,7 +47,7 @@ class PlaceProduct {
   Map<String, dynamic> toPayload({int? overridePlaceId}) {
     final pid = overridePlaceId ?? placeId;
     return {
-      if (pid != null) 'place_id': pid,
+      'place_id': ?pid,
       'name': name.trim(),
       'price': price,
       'description':

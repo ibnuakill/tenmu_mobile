@@ -1,5 +1,3 @@
-library tenmu.core.oauth_desktop;
-
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';

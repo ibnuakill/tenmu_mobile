@@ -1,12 +1,13 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'login_screen.dart';
-import 'role_checker.dart';
-import 'onboarding_screen.dart';
-import 'widgets/auth_common.dart';
+
 import '../../core/notification_service.dart';
 import '../../core/session_timeout_service.dart';
+import 'login_screen.dart';
+import 'onboarding_screen.dart';
+import 'role_checker.dart';
+import 'widgets/auth_common.dart';
 
 class AuthGate extends StatefulWidget {
   const AuthGate({super.key});

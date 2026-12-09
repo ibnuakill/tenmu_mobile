@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../../../../core/theme_provider.dart';
+
 import '../../../../core/lucide_icons.dart';
+import '../../../../core/theme_provider.dart';
 import '../chat_ai_service.dart';
 
 /// Input bar chat: text field + tombol kirim (loading state).

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../../../core/theme_provider.dart';
+
 import '../../../../core/lucide_icons.dart';
+import '../../../../core/theme_provider.dart';
 
 /// Floating appbar yang fade-in saat scroll.
 /// Ditampilkan oleh parent hanya kalau opacity > 0.

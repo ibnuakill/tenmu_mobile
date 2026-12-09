@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'detail_helpers.dart';
+import 'package:flutter/material.dart';
+
 import '../../../../core/lucide_icons.dart';
+import 'detail_helpers.dart';
 
 /// Full-screen image preview dialog with zoom + swipe + dot indicator.
 class DetailImagePreview {

@@ -327,7 +327,7 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
         return;
       }
 
-      Position position = await Geolocator.getCurrentPosition(
+      final position = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
           accuracy: LocationAccuracy.high,
         ),

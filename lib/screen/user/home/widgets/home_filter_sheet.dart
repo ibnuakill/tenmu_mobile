@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/theme_provider.dart';
-import '../../widgets/sort_filter_widget.dart';
+
 import '../../../../core/lucide_icons.dart';
 import '../../../../core/poi_category.dart';
+import '../../../../core/theme_provider.dart';
+import '../../widgets/sort_filter_widget.dart';
 
 /// Modal sheet "Cari & Filter" yang dipakai home_screen.
 /// State lokal (query, kategori, sort) → di-push ke parent via callback.
@@ -286,7 +287,7 @@ class _SearchFieldState extends State<_SearchField> {
                 : null,
             border: InputBorder.none,
             isDense: true,
-            contentPadding: const EdgeInsets.symmetric(),
+            contentPadding: EdgeInsets.zero,
           ),
         ),
       ),

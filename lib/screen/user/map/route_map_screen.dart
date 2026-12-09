@@ -1,16 +1,18 @@
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:provider/provider.dart';
-import '../../../core/theme_provider.dart';
+
+import '../../../core/error_reporter.dart';
+import '../../../core/lucide_icons.dart';
 import '../../../core/maptiler_style.dart';
 import '../../../core/poi_category.dart';
+import '../../../core/theme_provider.dart';
 import 'route_map_controller.dart';
 import 'widgets/map_marker_painter.dart';
 import 'widgets/map_navigation_sheet.dart';
-import '../../../core/lucide_icons.dart';
-import '../../../core/error_reporter.dart';
 
 class RouteMapScreen extends StatefulWidget {
   const RouteMapScreen({

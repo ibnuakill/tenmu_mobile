@@ -1,10 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:provider/provider.dart';
-import '../../data/places_repository.dart';
-import '../../core/theme_provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
 import '../../core/poi_image_helper.dart';
+import '../../core/theme_provider.dart';
+import '../../data/places_repository.dart';
 import 'add_place_screen.dart';
 import 'edit_place_screen.dart';
 

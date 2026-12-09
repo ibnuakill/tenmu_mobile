@@ -1,13 +1,15 @@
 import 'dart:async';
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:flutter_compass/flutter_compass.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:maplibre_gl/maplibre_gl.dart';
+
+import '../../../core/error_reporter.dart';
 import '../../../core/location_permission_helper.dart';
 import '../../../core/poi_category.dart';
-import '../../../core/error_reporter.dart';
 
 enum TravelMode {
   walking,

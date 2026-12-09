@@ -1,26 +1,26 @@
 import 'dart:async';
 
+import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:tenmu/core/theme_provider.dart';
 import 'package:tenmu/core/app_colors.dart';
 import 'package:tenmu/core/app_colors_light.dart';
-import 'package:tenmu/core/places_provider.dart';
-import 'package:tenmu/core/articles_provider.dart';
-import 'package:tenmu/core/notification_service.dart';
-import 'package:tenmu/core/notification_center.dart';
-import 'package:tenmu/core/app_update_provider.dart';
 import 'package:tenmu/core/app_info.dart';
+import 'package:tenmu/core/app_update_provider.dart';
+import 'package:tenmu/core/articles_provider.dart';
 import 'package:tenmu/core/error_reporter.dart';
+import 'package:tenmu/core/notification_center.dart';
+import 'package:tenmu/core/notification_service.dart';
+import 'package:tenmu/core/places_provider.dart';
+import 'package:tenmu/core/theme_provider.dart';
 import 'package:tenmu/core/widgets/update_gate.dart';
 import 'package:tenmu/screen/auth/auth_gate.dart';
 import 'package:tenmu/screen/auth/forgot_password_screen.dart';
 import 'package:tenmu/screen/splash/animated_splash_screen.dart';
-import 'package:app_links/app_links.dart';
-import 'package:intl/date_symbol_data_local.dart';
 
 import 'platform/desktop.dart' if (dart.library.js_interop) 'platform/web.dart';
 

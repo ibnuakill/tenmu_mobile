@@ -361,7 +361,7 @@ class AuthPrimaryButton extends StatelessWidget {
 
 /// Garis pemisah "atau".
 class AuthOrDivider extends StatelessWidget {
-  AuthOrDivider({super.key});
+  const AuthOrDivider({super.key});
 
   @override
   Widget build(BuildContext context) {

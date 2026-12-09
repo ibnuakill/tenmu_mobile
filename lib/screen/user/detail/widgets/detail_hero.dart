@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+
+import '../../../../core/lucide_icons.dart';
 import '../../../../core/theme_provider.dart';
 import 'detail_helpers.dart';
-import '../../../../core/lucide_icons.dart';
 
 /// Full-bleed hero image block: photo carousel + gradient + back/fav buttons
 /// + featured badge + place name overlay + dot indicators.
@@ -67,34 +68,35 @@ class _DetailHeroState extends State<DetailHero> {
         fit: StackFit.expand,
         children: [
           // Photo carousel
-          widget.imageUrls.isNotEmpty
-              ? PageView.builder(
-                  controller: _pageCtrl,
-                  itemCount: widget.imageUrls.length,
-                  onPageChanged: (i) => setState(() => _imageIndex = i),
-                  itemBuilder: (_, index) => CachedNetworkImage(
-                    imageUrl: widget.imageUrls[index],
-                    fit: BoxFit.cover,
-                    errorWidget: (_, _, _) => Container(
-                      color: theme.bgSurface,
-                      child: Center(
-                        child: LucideIcon('image-off',
-                          color: theme.textHint,
-                          size: 42,
-                        ),
-                      ),
-                    ),
-                  ),
-                )
-              : Container(
+          if (widget.imageUrls.isNotEmpty)
+            PageView.builder(
+              controller: _pageCtrl,
+              itemCount: widget.imageUrls.length,
+              onPageChanged: (i) => setState(() => _imageIndex = i),
+              itemBuilder: (_, index) => CachedNetworkImage(
+                imageUrl: widget.imageUrls[index],
+                fit: BoxFit.cover,
+                errorWidget: (_, _, _) => Container(
                   color: theme.bgSurface,
                   child: Center(
-                    child: LucideIcon('store',
-                      size: 72,
+                    child: LucideIcon('image-off',
                       color: theme.textHint,
+                      size: 42,
                     ),
                   ),
                 ),
+              ),
+            )
+          else
+            Container(
+              color: theme.bgSurface,
+              child: Center(
+                child: LucideIcon('store',
+                  size: 72,
+                  color: theme.textHint,
+                ),
+              ),
+            ),
 
           // Bottom gradient overlay
           Positioned.fill(

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../core/theme_provider.dart';
-import '../../../core/poi_category.dart';
+
 import '../../../core/lucide_icons.dart';
+import '../../../core/poi_category.dart';
+import '../../../core/theme_provider.dart';
 
 /// CategoryFilterWidget - Menampilkan chip kategori yang bisa di-toggle
 /// User bisa select multiple categories untuk filter

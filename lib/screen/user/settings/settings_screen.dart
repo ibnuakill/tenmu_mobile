@@ -3,26 +3,27 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../../../core/theme_provider.dart';
-import '../../../core/widgets/app_dialog.dart';
-import '../../../core/app_update_provider.dart';
+
 import '../../../core/app_info.dart';
+import '../../../core/app_update_provider.dart';
+import '../../../core/lucide_icons.dart';
 import '../../../core/places_provider.dart';
-import '../../../core/user_role.dart';
 import '../../../core/session_timeout_service.dart';
+import '../../../core/theme_provider.dart';
+import '../../../core/user_role.dart';
+import '../../../core/widgets/app_dialog.dart';
+import '../../../core/widgets/theme_mode_tile.dart';
 import '../../admin/profile/admin_profile_screen.dart';
-import '../../owner/manage_place_screen.dart';
 import '../../owner/add_place_screen.dart';
+import '../../owner/manage_place_screen.dart';
 import '../../owner/owner_profile_screen.dart';
 import '../about_screen.dart';
-import '../favorite_screen.dart';
 import '../article_list_screen.dart';
+import '../favorite_screen.dart';
+import '../help/help_center_screen.dart';
 import '../profile_settings_screen.dart';
 import 'owner_request_screen.dart';
-import '../help/help_center_screen.dart';
 import 'widgets/settings_tile.dart';
-import '../../../core/widgets/theme_mode_tile.dart';
-import '../../../core/lucide_icons.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});

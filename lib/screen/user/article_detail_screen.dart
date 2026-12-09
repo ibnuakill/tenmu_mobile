@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../../core/articles_provider.dart';
+
 import '../../core/article_models.dart';
-import '../../core/theme_provider.dart';
+import '../../core/articles_provider.dart';
 import '../../core/lucide_icons.dart';
+import '../../core/theme_provider.dart';
 
 /// Screen detail artikel Portal UMKM.
 class ArticleDetailScreen extends StatefulWidget {
@@ -75,7 +76,7 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
                         Image.network(
                           coverUrl,
                           fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) =>
+                          errorBuilder: (_, _, _) =>
                               Container(color: theme.bgSurface),
                         ),
                         // Gradient overlay
@@ -263,7 +264,7 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                         ),
-                    imageBuilder: (uri, title, alt) => Container(
+                    sizedImageBuilder: (config) => Container(
                       margin: const EdgeInsets.symmetric(vertical: 12),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12),
@@ -272,9 +273,11 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(12),
                         child: Image.network(
-                          uri.toString(),
+                          config.uri.toString(),
+                          width: config.width,
+                          height: config.height,
                           fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => Container(
+                          errorBuilder: (_, _, _) => Container(
                             height: 200,
                             color: theme.bgSurface,
                             child: Center(
@@ -399,7 +402,7 @@ class _RelatedArticles extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: 3,
-        separatorBuilder: (_, __) => const SizedBox(width: 12),
+        separatorBuilder: (_, _) => const SizedBox(width: 12),
         itemBuilder: (ctx, i) => Container(
           width: 200,
           decoration: BoxDecoration(

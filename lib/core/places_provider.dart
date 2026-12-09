@@ -3,12 +3,11 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'haversine.dart';
-import 'places_cache.dart';
-
 /// Mode urutan / sort tempat.
 import '../data/places_repository.dart';
 import '../data/places_sort.dart';
+import 'haversine.dart';
+import 'places_cache.dart';
 
 export '../data/places_sort.dart' show SortMode;
 

@@ -1,10 +1,12 @@
+import 'dart:io';
+
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'dart:io';
 import 'package:path_provider/path_provider.dart';
+
+import '../../../../core/app_info.dart';
 import 'admin_design.dart';
 import 'admin_shell.dart';
-import '../../../../core/app_info.dart';
 
 class DashboardPage extends StatelessWidget {
   const DashboardPage({
@@ -518,6 +520,7 @@ class DashboardPage extends StatelessWidget {
       lastDate: DateTime(2030),
     );
     if (start == null) return null;
+    if (!context.mounted) return null;
     final end = await showDatePicker(
       context: context,
       initialDate: dateRange?.end ?? start,
@@ -1621,7 +1624,7 @@ class DashboardPage extends StatelessWidget {
         final kategori = (p['category']?.toString() ?? '-')
             .replaceAll(';', ',')
             .replaceAll('\n', ' ');
-        final status = (p['verification_status']?.toString() ?? '-');
+        final status = p['verification_status']?.toString() ?? '-';
         final createdAt = DateTime.tryParse(p['created_at']?.toString() ?? '');
         final tgl = _formatDate(createdAt);
         buf.writeln('$nama;$kategori;$status;$tgl');

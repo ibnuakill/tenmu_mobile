@@ -1,10 +1,12 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:image_picker/image_picker.dart';
-import 'dart:typed_data';
-import '../../core/theme_provider.dart';
+
 import '../../core/lucide_icons.dart';
+import '../../core/theme_provider.dart';
 import 'settings/widgets/delete_account_section.dart';
 
 class ProfileSettingsScreen extends StatefulWidget {
@@ -122,6 +124,21 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
   }
 
   Future<void> _updateProfile() async {
+    final password = _passwordController.text.trim();
+
+    // Validasi sebelum mutate state. Dulu di sini ada `throw 'Password min 6
+    // karakter'` — melempar String (bukan Exception/Error), jadi kalau lolos ke
+    // catch, snackbar menampilkan "Gagal: Exception: ...".
+    if (password.isNotEmpty && password.length < 6) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Gagal: password minimal 6 karakter'),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
     setState(() => _isLoading = true);
 
     try {
@@ -132,13 +149,10 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
       UserAttributes attributes = UserAttributes(data: updates);
 
-      if (_passwordController.text.isNotEmpty) {
-        if (_passwordController.text.length < 6) {
-          throw 'Password min 6 karakter';
-        }
+      if (password.isNotEmpty) {
         attributes = UserAttributes(
           data: updates,
-          password: _passwordController.text.trim(),
+          password: password,
         );
       }
 

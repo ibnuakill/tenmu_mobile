@@ -1,14 +1,16 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../../core/error_reporter.dart';
 import '../../../core/geocoding_service.dart';
 import '../../../core/location_permission_helper.dart';
 import '../../../core/places_provider.dart';
 import '../../../core/poi_category.dart';
 import '../../../core/user_role.dart';
 import '../widgets/sort_filter_widget.dart';
-import '../../../core/error_reporter.dart';
 
 /// State UI home (search, filter, sort, kategori, profil) + aksi-aksi
 /// (load profile, load role, GPS, location update). Side-effect ke

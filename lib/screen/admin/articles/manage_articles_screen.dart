@@ -229,7 +229,7 @@ class _ManageArticlesScreenState extends State<ManageArticlesScreen> {
                                 24,
                               ),
                               itemCount: _articles.length,
-                              separatorBuilder: (_, __) =>
+                              separatorBuilder: (_, _) =>
                                   const SizedBox(height: 6),
                               itemBuilder: (ctx, i) => _ArticleAdminTile(
                                 article: _articles[i],
@@ -297,7 +297,7 @@ class _ArticleAdminTile extends StatelessWidget {
                   : Image.network(
                       coverUrl,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Container(
+                      errorBuilder: (_, _, _) => Container(
                         color: theme.bgElevated,
                         child: Icon(
                           Icons.image_not_supported,
@@ -717,7 +717,7 @@ class _ArticleEditorSheetState extends State<_ArticleEditorSheet> {
                                               child: Image.network(
                                                 snap.data!,
                                                 fit: BoxFit.cover,
-                                                errorBuilder: (_, __, ___) =>
+                                                errorBuilder: (_, _, _) =>
                                                     _placeholder(theme),
                                               ),
                                             );
@@ -783,7 +783,7 @@ class _ArticleEditorSheetState extends State<_ArticleEditorSheet> {
 
                           // Category dropdown
                           DropdownButtonFormField<ArticleCategory>(
-                            value: _category,
+                            initialValue: _category,
                             dropdownColor: theme.bgSurface,
                             iconEnabledColor: theme.textSecondary,
                             style: TextStyle(color: theme.textPrimary),
@@ -814,7 +814,7 @@ class _ArticleEditorSheetState extends State<_ArticleEditorSheet> {
 
                           // Kecamatan dropdown
                           DropdownButtonFormField<KecamatanCirebon>(
-                            value: _kecamatan,
+                            initialValue: _kecamatan,
                             dropdownColor: theme.bgSurface,
                             iconEnabledColor: theme.textSecondary,
                             style: TextStyle(color: theme.textPrimary),

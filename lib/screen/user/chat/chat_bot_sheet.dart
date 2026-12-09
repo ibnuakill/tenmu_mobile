@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../../core/lucide_icons.dart';
 import '../../../core/theme_provider.dart';
+import '../../../core/widgets/app_dialog.dart';
 import 'chat_ai_service.dart';
 import 'chat_models.dart';
-import 'widgets/chat_input_bar.dart';
 import 'widgets/chat_history_sheet.dart';
+import 'widgets/chat_input_bar.dart';
 import 'widgets/chat_search_results.dart';
 import 'widgets/message_bubble.dart';
-import '../../../core/lucide_icons.dart';
-import '../../../core/widgets/app_dialog.dart';
 
 /// Chat bottom sheet — state percakapan + komposisi UI.
 class ChatBotSheet extends StatefulWidget {

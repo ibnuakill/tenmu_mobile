@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../core/articles_provider.dart';
-import '../../core/article_models.dart';
+
 import '../../core/article_category.dart';
-import '../../core/theme_provider.dart';
+import '../../core/article_models.dart';
+import '../../core/articles_provider.dart';
 import '../../core/lucide_icons.dart';
+import '../../core/theme_provider.dart';
 import '../user/article_detail_screen.dart';
 
 /// Screen daftar artikel Portal UMKM Cirebon.
@@ -243,7 +244,7 @@ class _ArticleListTile extends StatelessWidget {
                       Image.network(
                         coverUrl,
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => Container(
+                        errorBuilder: (_, _, _) => Container(
                           color: theme.bgElevated,
                           child: Center(
                             child: LucideIcon(

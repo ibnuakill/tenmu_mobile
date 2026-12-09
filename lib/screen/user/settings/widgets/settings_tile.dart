@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme_provider.dart';
+
 import '../../../../core/lucide_icons.dart';
+import '../../../../core/theme_provider.dart';
 
 /// Section header (uppercase tracking).
 class SettingsSectionHeader extends StatelessWidget {

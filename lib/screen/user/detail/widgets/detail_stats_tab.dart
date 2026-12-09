@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme_provider.dart';
+
 import '../../../../core/lucide_icons.dart';
+import '../../../../core/theme_provider.dart';
 
 /// Stats horizontal row (jarak / durasi / rating).
 class DetailStatsRow extends StatelessWidget {

@@ -1,26 +1,27 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:dynamic_color/dynamic_color.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../core/theme_provider.dart';
-import '../../../core/places_provider.dart';
+
+import '../../../core/article_models.dart';
+import '../../../core/articles_provider.dart';
 import '../../../core/notification_center.dart';
+import '../../../core/places_provider.dart';
+import '../../../core/theme_provider.dart';
 import '../../../widgets/notification_popup.dart';
 import '../../owner/manage_place_screen.dart';
-import '../map/route_map_screen.dart';
-import '../user_notification_screen.dart';
-import '../chat/chat_bot_sheet.dart';
-import '../article_list_screen.dart';
 import '../article_detail_screen.dart';
-import '../../../core/articles_provider.dart';
-import '../../../core/article_models.dart';
-import '../widgets/sort_filter_widget.dart';
+import '../article_list_screen.dart';
+import '../chat/chat_bot_sheet.dart';
+import '../map/route_map_screen.dart';
 import '../settings/settings_screen.dart';
+import '../user_notification_screen.dart';
+import '../widgets/sort_filter_widget.dart';
 import 'home_controller.dart';
-import 'widgets/home_widgets.dart';
 import 'widgets/home_articles_strip.dart';
 import 'widgets/home_filter_sheet.dart';
+import 'widgets/home_widgets.dart';
 
 /// Orchestrator: composes header, search, categories, carousel, list, bottom nav.
 class HomeScreen extends StatefulWidget {
@@ -353,7 +354,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         if (!_hasActiveFilter() && _ctrl.searchQuery.isEmpty) ...[
           const SizedBox(height: 16),
           Consumer<ArticlesProvider>(
-            builder: (_, articlesProvider, __) => HomeArticlesStrip(
+            builder: (_, articlesProvider, _) => HomeArticlesStrip(
               theme: theme,
               accent: accent,
               provider: articlesProvider,
