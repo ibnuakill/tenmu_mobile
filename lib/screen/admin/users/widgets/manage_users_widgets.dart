@@ -14,14 +14,6 @@ const kTextMuted    = Color(0xFF9CA3AF);
 const kShadow = BoxShadow(color: Color(0x0A000000), blurRadius: 12, offset: Offset(0, 4));
 
 class UserListTab extends StatelessWidget {
-  final List<Map<String, dynamic>> users;
-  final List<Map<String, dynamic>> reviews;
-  final bool isLoading;
-  final Future<void> Function(String userId) onDeleteAll;
-  final Future<void> Function(String userId, UserRole role) onRoleChanged;
-  final Future<void> Function(String userId, String name, bool isBanned) onToggleBan;
-  final Future<void> Function() onRefresh;
-
   const UserListTab({
     super.key,
     required this.users,
@@ -32,6 +24,14 @@ class UserListTab extends StatelessWidget {
     required this.onToggleBan,
     required this.onRefresh,
   });
+
+  final List<Map<String, dynamic>> users;
+  final List<Map<String, dynamic>> reviews;
+  final bool isLoading;
+  final Future<void> Function(String userId) onDeleteAll;
+  final Future<void> Function(String userId, UserRole role) onRoleChanged;
+  final Future<void> Function(String userId, String name, bool isBanned) onToggleBan;
+  final Future<void> Function() onRefresh;
 
   @override
   Widget build(BuildContext context) {
@@ -80,16 +80,6 @@ class UserListTab extends StatelessWidget {
 }
 
 class UserTile extends StatelessWidget {
-  final String userId;
-  final String name;
-  final UserRole role;
-  final int reviewCount;
-  final List<Map<String, dynamic>> reviews;
-  final bool isBanned;
-  final VoidCallback onDeleteAll;
-  final ValueChanged<UserRole> onRoleChanged;
-  final VoidCallback onToggleBan;
-
   const UserTile({
     super.key,
     required this.userId,
@@ -102,6 +92,16 @@ class UserTile extends StatelessWidget {
     required this.onRoleChanged,
     required this.onToggleBan,
   });
+
+  final String userId;
+  final String name;
+  final UserRole role;
+  final int reviewCount;
+  final List<Map<String, dynamic>> reviews;
+  final bool isBanned;
+  final VoidCallback onDeleteAll;
+  final ValueChanged<UserRole> onRoleChanged;
+  final VoidCallback onToggleBan;
 
   @override
   Widget build(BuildContext context) {

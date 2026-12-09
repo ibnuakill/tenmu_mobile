@@ -16,17 +16,17 @@ class AdminNotifikasiScreen extends StatefulWidget {
 }
 
 class _SentItem {
-  final String title;
-  final String type;
-  final int recipients;
-  final DateTime at;
-
   const _SentItem({
     required this.title,
     required this.type,
     required this.recipients,
     required this.at,
   });
+
+  final String title;
+  final String type;
+  final int recipients;
+  final DateTime at;
 }
 
 class _AdminNotifikasiScreenState extends State<AdminNotifikasiScreen> {

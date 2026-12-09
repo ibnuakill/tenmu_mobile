@@ -210,7 +210,6 @@ class _AdminMapScreenState extends State<AdminMapScreen> {
         bgColor: entry.value,
         iconCode: PoiCategory.getCategoryIcon(cat).codePoint,
         svgAssetPath: svgPath,
-        size: 100,
       );
       try {
         await c.addImage(_pinKey(cat), img);
@@ -223,7 +222,6 @@ class _AdminMapScreenState extends State<AdminMapScreen> {
       bgColor: _kPrimary,
       iconCode: Icons.place_outlined.codePoint,
       svgAssetPath: PoiCategory.getCategorySvgPath(PoiCategory.ritel),
-      size: 100,
     );
     try {
       await c.addImage('pin_ritel', fallbackImg);
@@ -234,7 +232,6 @@ class _AdminMapScreenState extends State<AdminMapScreen> {
     final currentImg = await MapMarkerPainter.buildCircleMarkerImage(
       bgColor: _kPrimary,
       iconCode: Icons.my_location_rounded.codePoint,
-      size: 100,
     );
     try {
       await c.addImage('pin_current', currentImg);
@@ -448,7 +445,6 @@ class _AdminMapScreenState extends State<AdminMapScreen> {
                 zoom: _defaultZoom,
               ),
               minMaxZoomPreference: const mgl.MinMaxZoomPreference(4, 22),
-              myLocationEnabled: false,
               onMapCreated: _onMapCreated,
               onStyleLoadedCallback: _onStyleLoaded,
               onMapClick: (math.Point<double> point, mgl.LatLng latlng) =>
@@ -471,9 +467,6 @@ class _AdminMapScreenState extends State<AdminMapScreen> {
                     initialZoom: _defaultZoom,
                     minZoom: 4,
                     maxZoom: 22,
-                    interactionOptions: const InteractionOptions(
-                      flags: InteractiveFlag.all,
-                    ),
                     onTap: (_, a) => setState(() => _selectedPlace = null),
                   ),
                   children: [

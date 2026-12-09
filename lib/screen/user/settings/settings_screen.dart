@@ -131,7 +131,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
           'Kamu akan keluar dari akun ini. Untuk masuk lagi, gunakan email dan '
           'password yang sama.',
       confirmLabel: 'Keluar',
-      cancelLabel: 'Batal',
       icon: 'log-out',
       destructive: true,
       note: 'Favorit dan riwayat chat di perangkat tetap tersimpan.',

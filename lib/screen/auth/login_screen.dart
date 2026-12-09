@@ -457,17 +457,17 @@ class _LoginScreenState extends State<LoginScreen>
 }
 
 class _CircleAuthButton extends StatelessWidget {
-  final VoidCallback? onPressed;
-  final Widget child;
-  final bool isLoading;
-  final String tooltip;
-
   const _CircleAuthButton({
     required this.onPressed,
     required this.child,
     required this.tooltip,
     this.isLoading = false,
   });
+
+  final VoidCallback? onPressed;
+  final Widget child;
+  final bool isLoading;
+  final String tooltip;
 
   @override
   Widget build(BuildContext context) {

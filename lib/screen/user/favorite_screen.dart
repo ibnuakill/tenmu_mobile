@@ -31,7 +31,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
         // terverifikasi (embed tidak lolos RLS) → jangan di-cast paksa.
         .map((fav) => fav['places'])
         .whereType<Map>()
-        .map((m) => Map<String, dynamic>.from(m))
+        .map(Map<String, dynamic>.from)
         .toList();
   }
 
@@ -123,10 +123,10 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
 }
 
 class _FavoriteCard extends StatelessWidget {
+  const _FavoriteCard({required this.place, required this.onTap});
+
   final Map<String, dynamic> place;
   final VoidCallback onTap;
-
-  const _FavoriteCard({required this.place, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

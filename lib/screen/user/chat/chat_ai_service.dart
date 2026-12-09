@@ -276,7 +276,7 @@ class ChatAIService {
 
     final query = userText.toLowerCase();
     final isPlaceQuery =
-        _placeKeywords.any((k) => query.contains(k)) || query.contains('di ');
+        _placeKeywords.any(query.contains) || query.contains('di ');
 
     if (!isPlaceQuery) {
       return (
@@ -320,11 +320,10 @@ class ChatAIService {
 
 /// Dilempar saat user kena batas anti-spam (bukan error AI).
 class ChatQuotaException implements Exception {
-  final int retryAfterSeconds;
-  final String message;
-
   const ChatQuotaException(this.retryAfterSeconds, [String? msg])
       : message = msg ?? '';
+  final int retryAfterSeconds;
+  final String message;
 
   String get friendlyMessage {
     if (message.isNotEmpty) return message;
@@ -347,8 +346,8 @@ class ChatQuotaException implements Exception {
 
 /// AI / Edge Function bermasalah di sisi server (bukan salah user, bukan limit).
 class ChatUnavailableException implements Exception {
-  final String message;
   const ChatUnavailableException([this.message = '']);
+  final String message;
 
   String get friendlyMessage => message.isNotEmpty
       ? message

@@ -71,7 +71,7 @@ class _AdminMsmeScreenState extends State<AdminMsmeScreen> {
     try {
       final data = await _client
           .from('places')
-          .select('*')
+          .select()
           .order('created_at', ascending: false);
       if (!mounted) return;
       setState(() {

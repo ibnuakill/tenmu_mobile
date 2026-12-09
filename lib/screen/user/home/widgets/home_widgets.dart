@@ -13,13 +13,6 @@ import '../../../../core/lucide_icons.dart';
 
 /// Greeting header (Halo, nama + lokasi + notif).
 class HomeGreetingHeader extends StatelessWidget {
-  final String userName;
-  final String? userLocation;
-  final bool isUpdatingLocation;
-  final int unreadNotifCount;
-  final VoidCallback onTapLocation;
-  final VoidCallback onTapNotification;
-
   const HomeGreetingHeader({
     super.key,
     required this.theme,
@@ -30,6 +23,13 @@ class HomeGreetingHeader extends StatelessWidget {
     required this.onTapLocation,
     required this.onTapNotification,
   });
+
+  final String userName;
+  final String? userLocation;
+  final bool isUpdatingLocation;
+  final int unreadNotifCount;
+  final VoidCallback onTapLocation;
+  final VoidCallback onTapNotification;
 
   final ThemeProvider theme;
 
@@ -43,7 +43,6 @@ class HomeGreetingHeader extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(
               child: Column(
@@ -107,14 +106,15 @@ class HomeGreetingHeader extends StatelessWidget {
 }
 
 class _NotificationBell extends StatelessWidget {
-  final ThemeProvider theme;
-  final int count;
-  final VoidCallback onTap;
   const _NotificationBell({
     required this.theme,
     required this.count,
     required this.onTap,
   });
+
+  final ThemeProvider theme;
+  final int count;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -162,14 +162,6 @@ class _NotificationBell extends StatelessWidget {
 
 /// Search bar (tap-to-open filter sheet) + filter button.
 class HomeSearchBar extends StatelessWidget {
-  final ThemeProvider theme;
-  final Color accent;
-  final String searchQuery;
-  final bool hasActiveFilter;
-  final VoidCallback onTapSearch;
-  final VoidCallback onClearSearch;
-  final VoidCallback onTapFilter;
-
   const HomeSearchBar({
     super.key,
     required this.theme,
@@ -180,6 +172,14 @@ class HomeSearchBar extends StatelessWidget {
     required this.onClearSearch,
     required this.onTapFilter,
   });
+
+  final ThemeProvider theme;
+  final Color accent;
+  final String searchQuery;
+  final bool hasActiveFilter;
+  final VoidCallback onTapSearch;
+  final VoidCallback onClearSearch;
+  final VoidCallback onTapFilter;
 
   @override
   Widget build(BuildContext context) {
@@ -197,7 +197,6 @@ class HomeSearchBar extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                     color: theme.border.withValues(alpha: 0.7),
-                    width: 1,
                   ),
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -245,7 +244,7 @@ class HomeSearchBar extends StatelessWidget {
                     : (theme.isDarkMode ? theme.bgSurface : theme.btnPrimary),
                 borderRadius: BorderRadius.circular(16),
                 border: theme.isDarkMode && !hasActiveFilter
-                    ? Border.all(color: theme.border, width: 1)
+                    ? Border.all(color: theme.border)
                     : null,
               ),
               child: LucideIcon(
@@ -265,9 +264,10 @@ class HomeSearchBar extends StatelessWidget {
 
 /// Section title (Pilih destinasimu).
 class HomeSectionTitle extends StatelessWidget {
+  const HomeSectionTitle({super.key, required this.theme, required this.title});
+
   final ThemeProvider theme;
   final String title;
-  const HomeSectionTitle({super.key, required this.theme, required this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -288,12 +288,6 @@ class HomeSectionTitle extends StatelessWidget {
 
 /// Horizontal category chips (Semua + kategori).
 class HomeCategoryChips extends StatelessWidget {
-  final ThemeProvider theme;
-  final Color accent;
-  final List<String> categories;
-  final String? selectedCategoryTab; // null/'Semua' = Semua
-  final ValueChanged<String?> onChanged;
-
   const HomeCategoryChips({
     super.key,
     required this.theme,
@@ -302,6 +296,12 @@ class HomeCategoryChips extends StatelessWidget {
     required this.selectedCategoryTab,
     required this.onChanged,
   });
+
+  final ThemeProvider theme;
+  final Color accent;
+  final List<String> categories;
+  final String? selectedCategoryTab; // null/'Semua' = Semua
+  final ValueChanged<String?> onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -335,7 +335,6 @@ class HomeCategoryChips extends StatelessWidget {
                         color: theme.isDarkMode
                             ? theme.border.withValues(alpha: 0.5)
                             : theme.border,
-                        width: 1,
                       ),
               ),
               child: Row(
@@ -375,16 +374,6 @@ class HomeCategoryChips extends StatelessWidget {
 
 /// 3D cover-flow featured carousel with dot indicator.
 class HomeFeaturedCarousel extends StatelessWidget {
-  final ThemeProvider theme;
-  final Color accent;
-  final List<Map<String, dynamic>> cards;
-  final PageController controller;
-  final ValueNotifier<double> pageNotifier;
-  final int currentPage;
-  final bool isFallback;
-  final PlacesProvider provider;
-  final double Function(int? placeId) ratingOf;
-
   const HomeFeaturedCarousel({
     super.key,
     required this.theme,
@@ -397,6 +386,16 @@ class HomeFeaturedCarousel extends StatelessWidget {
     required this.provider,
     required this.ratingOf,
   });
+
+  final ThemeProvider theme;
+  final Color accent;
+  final List<Map<String, dynamic>> cards;
+  final PageController controller;
+  final ValueNotifier<double> pageNotifier;
+  final int currentPage;
+  final bool isFallback;
+  final PlacesProvider provider;
+  final double Function(int? placeId) ratingOf;
 
   @override
   Widget build(BuildContext context) {
@@ -511,17 +510,17 @@ class HomeFeaturedCarousel extends StatelessWidget {
 }
 
 class _FeaturedCardItem extends StatelessWidget {
-  final Map<String, dynamic> place;
-  final ThemeProvider theme;
-  final Color accent;
-  final double rating;
-
   const _FeaturedCardItem({
     required this.place,
     required this.theme,
     required this.accent,
     required this.rating,
   });
+
+  final Map<String, dynamic> place;
+  final ThemeProvider theme;
+  final Color accent;
+  final double rating;
 
   @override
   Widget build(BuildContext context) {
@@ -712,9 +711,10 @@ class _FeaturedCardItem extends StatelessWidget {
 }
 
 class _GlassChip extends StatelessWidget {
+  const _GlassChip({required this.icon, required this.label});
+
   final String icon;
   final String label;
-  const _GlassChip({required this.icon, required this.label});
 
   @override
   Widget build(BuildContext context) {
@@ -745,8 +745,9 @@ class _GlassChip extends StatelessWidget {
 }
 
 class _GlassCircle extends StatelessWidget {
-  final Widget child;
   const _GlassCircle({required this.child});
+
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
@@ -765,13 +766,6 @@ class _GlassCircle extends StatelessWidget {
 
 /// 2-column grid product-style card.
 class HomePoiGridCard extends StatelessWidget {
-  final Map<String, dynamic> place;
-  final double rating;
-  final ThemeProvider theme;
-  final Color accent;
-  final int index;
-  final Position? userPosition;
-
   const HomePoiGridCard({
     super.key,
     required this.place,
@@ -781,6 +775,13 @@ class HomePoiGridCard extends StatelessWidget {
     required this.index,
     required this.userPosition,
   });
+
+  final Map<String, dynamic> place;
+  final double rating;
+  final ThemeProvider theme;
+  final Color accent;
+  final int index;
+  final Position? userPosition;
 
   @override
   Widget build(BuildContext context) {
@@ -1024,15 +1025,16 @@ class HomePoiGridCard extends StatelessWidget {
 
 /// Header "Semua Tempat" / "Hasil Pencarian".
 class HomeAllPlacesHeader extends StatelessWidget {
-  final ThemeProvider theme;
-  final int count;
-  final bool hasFilter;
   const HomeAllPlacesHeader({
     super.key,
     required this.theme,
     required this.count,
     required this.hasFilter,
   });
+
+  final ThemeProvider theme;
+  final int count;
+  final bool hasFilter;
 
   @override
   Widget build(BuildContext context) {
@@ -1063,12 +1065,6 @@ class HomeAllPlacesHeader extends StatelessWidget {
 
 /// Empty state.
 class HomeEmptyState extends StatelessWidget {
-  final ThemeProvider theme;
-  final Color accent;
-  final String searchQuery;
-  final bool hasFilter;
-  final VoidCallback onClearFilter;
-
   const HomeEmptyState({
     super.key,
     required this.theme,
@@ -1077,6 +1073,12 @@ class HomeEmptyState extends StatelessWidget {
     required this.hasFilter,
     required this.onClearFilter,
   });
+
+  final ThemeProvider theme;
+  final Color accent;
+  final String searchQuery;
+  final bool hasFilter;
+  final VoidCallback onClearFilter;
 
   @override
   Widget build(BuildContext context) {
@@ -1121,16 +1123,16 @@ class HomeEmptyState extends StatelessWidget {
 
 /// Error state (offline / gagal load).
 class HomeErrorState extends StatelessWidget {
-  final ThemeProvider theme;
-  final Color accent;
-  final VoidCallback onRetry;
-
   const HomeErrorState({
     super.key,
     required this.theme,
     required this.accent,
     required this.onRetry,
   });
+
+  final ThemeProvider theme;
+  final Color accent;
+  final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -1174,15 +1176,6 @@ class HomeErrorState extends StatelessWidget {
 
 /// Pill bottom nav (5 items, owner dapat tombol + di tengah).
 class HomePillBottomNav extends StatelessWidget {
-  final ThemeProvider theme;
-  final Color accent;
-  final int currentIndex;
-  final ValueChanged<int> onTap;
-
-  /// Owner dapat satu tab tambahan "Tempat Saya" (index 2) sebagai pintu
-  /// tunggal ke pengelolaan tempat miliknya. User biasa tidak melihatnya.
-  final bool isOwner;
-
   const HomePillBottomNav({
     super.key,
     required this.theme,
@@ -1191,6 +1184,15 @@ class HomePillBottomNav extends StatelessWidget {
     required this.onTap,
     this.isOwner = false,
   });
+
+  final ThemeProvider theme;
+  final Color accent;
+  final int currentIndex;
+  final ValueChanged<int> onTap;
+
+  /// Owner dapat satu tab tambahan "Tempat Saya" (index 2) sebagai pintu
+  /// tunggal ke pengelolaan tempat miliknya. User biasa tidak melihatnya.
+  final bool isOwner;
 
   @override
   Widget build(BuildContext context) {
@@ -1242,28 +1244,29 @@ class HomePillBottomNav extends StatelessWidget {
 }
 
 class _NavItem {
-  final String icon;
-  final String label;
-  final int index;
   const _NavItem({
     required this.icon,
     required this.label,
     required this.index,
   });
+
+  final String icon;
+  final String label;
+  final int index;
 }
 
 class _NavBarItem extends StatelessWidget {
-  final _NavItem item;
-  final bool isActive;
-  final Color accent;
-  final VoidCallback onTap;
-
   const _NavBarItem({
     required this.item,
     required this.isActive,
     required this.accent,
     required this.onTap,
   });
+
+  final _NavItem item;
+  final bool isActive;
+  final Color accent;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {

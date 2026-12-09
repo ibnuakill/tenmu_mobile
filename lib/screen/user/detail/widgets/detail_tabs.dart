@@ -1,29 +1,31 @@
 import 'package:flutter/material.dart';
-import 'package:cached_network_image/cached_network_image.dart';
-import '../../../../core/poi_facility.dart';
+
+import '../../../../core/lucide_icons.dart';
+import '../../../../core/place_product.dart';
 import '../../../../core/poi_category.dart';
+import '../../../../core/poi_facility.dart';
 import '../../../../core/theme_provider.dart';
 import '../../review/review_section.dart';
-import '../../../../core/lucide_icons.dart';
+import 'detail_products_tab.dart';
 
-/// Tab content (Detail / Ulasan) — memilih tab via TabController.
+/// Tab content (Produk / Detail / Ulasan) — memilih tab via TabController.
 class DetailTabContent extends StatelessWidget {
-  final TabController tabController;
-  final ThemeProvider theme;
-  final Map<String, dynamic> place;
-  final List<String> imageUrls;
-  final void Function(int index) onShowImage;
-  final dynamic placeId;
-
   const DetailTabContent({
     super.key,
     required this.tabController,
     required this.theme,
     required this.place,
-    required this.imageUrls,
-    required this.onShowImage,
+    required this.products,
+    required this.isLoadingProducts,
     required this.placeId,
   });
+
+  final TabController tabController;
+  final ThemeProvider theme;
+  final Map<String, dynamic> place;
+  final List<PlaceProduct> products;
+  final bool isLoadingProducts;
+  final dynamic placeId;
 
   @override
   Widget build(BuildContext context) {
@@ -32,14 +34,18 @@ class DetailTabContent extends StatelessWidget {
       builder: (context, _) {
         switch (tabController.index) {
           case 0:
+            return DetailProductsTab(
+              theme: theme,
+              products: products,
+              isLoading: isLoadingProducts,
+            );
+          case 1:
             return _DetailsTab(
               theme: theme,
               place: place,
-              imageUrls: imageUrls,
-              onShowImage: onShowImage,
               placeId: placeId,
             );
-          case 1:
+          case 2:
             return _ReviewsTab(theme: theme, placeId: placeId);
           default:
             return const SizedBox.shrink();
@@ -50,19 +56,15 @@ class DetailTabContent extends StatelessWidget {
 }
 
 class _DetailsTab extends StatelessWidget {
-  final ThemeProvider theme;
-  final Map<String, dynamic> place;
-  final List<String> imageUrls;
-  final void Function(int) onShowImage;
-  final dynamic placeId;
-
   const _DetailsTab({
     required this.theme,
     required this.place,
-    required this.imageUrls,
-    required this.onShowImage,
     required this.placeId,
   });
+
+  final ThemeProvider theme;
+  final Map<String, dynamic> place;
+  final dynamic placeId;
 
   @override
   Widget build(BuildContext context) {
@@ -80,8 +82,10 @@ class _DetailsTab extends StatelessWidget {
           child: Row(
             children: [
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: theme.bgElevated,
                   borderRadius: BorderRadius.circular(20),
@@ -192,78 +196,16 @@ class _DetailsTab extends StatelessWidget {
             ),
           ),
         ],
-
-        // Gallery
-        if (imageUrls.isNotEmpty) ...[
-          const SizedBox(height: 28),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Galeri',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    color: theme.textPrimary,
-                  ),
-                ),
-                GestureDetector(
-                  onTap: () => onShowImage(0),
-                  child: Text(
-                    'Lihat Semua',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: theme.btnPrimary,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          SizedBox(
-            height: 120,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              itemCount: imageUrls.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 10),
-              itemBuilder: (context, index) => GestureDetector(
-                onTap: () => onShowImage(index),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
-                  child: CachedNetworkImage(
-                    imageUrl: imageUrls[index],
-                    width: 120,
-                    height: 120,
-                    fit: BoxFit.cover,
-                    errorWidget: (_, _, _) => Container(
-                      width: 120,
-                      height: 120,
-                      color: theme.bgSurface,
-                      child: LucideIcon('image-off',
-                        color: theme.textHint,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
       ],
     );
   }
 }
 
 class _ReviewsTab extends StatelessWidget {
+  const _ReviewsTab({required this.theme, required this.placeId});
+
   final ThemeProvider theme;
   final dynamic placeId;
-
-  const _ReviewsTab({required this.theme, required this.placeId});
 
   @override
   Widget build(BuildContext context) {

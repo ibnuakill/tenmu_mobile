@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-
-import '../../core/theme_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/email_validator.dart';
@@ -142,11 +140,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
         showAuthSnack(context, e.message);
       }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         showAuthSnack(
           context,
           'Gagal mendaftar. Periksa koneksi lalu coba lagi.',
         );
+      }
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -218,8 +217,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     errorText: _emailError,
                     enabled: !_isLoading,
                     onChanged: (_) {
-                      if (_emailError != null)
+                      if (_emailError != null) {
                         setState(() => _emailError = null);
+                      }
                     },
                   ),
                   const SizedBox(height: 14),
@@ -233,8 +233,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     errorText: _passwordError,
                     enabled: !_isLoading,
                     onChanged: (_) {
-                      if (_passwordError != null)
+                      if (_passwordError != null) {
                         setState(() => _passwordError = null);
+                      }
                     },
                     suffixIcon: IconButton(
                       icon: Icon(
@@ -259,8 +260,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     errorText: _confirmError,
                     enabled: !_isLoading,
                     onChanged: (_) {
-                      if (_confirmError != null)
+                      if (_confirmError != null) {
                         setState(() => _confirmError = null);
+                      }
                     },
                     onSubmitted: (_) => _register(),
                     suffixIcon: IconButton(

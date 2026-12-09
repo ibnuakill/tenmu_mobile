@@ -7,14 +7,14 @@ import '../../../core/lucide_icons.dart';
 /// CategoryFilterWidget - Menampilkan chip kategori yang bisa di-toggle
 /// User bisa select multiple categories untuk filter
 class CategoryFilterWidget extends StatefulWidget {
-  final Set<String> selectedCategories;
-  final ValueChanged<Set<String>> onCategoriesChanged;
-
   const CategoryFilterWidget({
     super.key,
     required this.selectedCategories,
     required this.onCategoriesChanged,
   });
+
+  final Set<String> selectedCategories;
+  final ValueChanged<Set<String>> onCategoriesChanged;
 
   @override
   State<CategoryFilterWidget> createState() => _CategoryFilterWidgetState();

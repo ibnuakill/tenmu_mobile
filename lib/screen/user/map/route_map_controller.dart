@@ -509,7 +509,6 @@ class RouteMapController extends ChangeNotifier {
     if (dist > 0 || mins > 0) {
       showDialog(
         context: context,
-        barrierDismissible: true,
         builder: (ctx) =>
             _TripSummaryDialog(name: name, distKm: dist, mins: mins),
       );
@@ -726,14 +725,15 @@ class RouteMapController extends ChangeNotifier {
 
 /// Stat kecil di ringkasan perjalanan.
 class _SummaryStat extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final String value;
   const _SummaryStat({
     required this.icon,
     required this.label,
     required this.value,
   });
+
+  final IconData icon;
+  final String label;
+  final String value;
 
   @override
   Widget build(BuildContext context) {
@@ -755,14 +755,15 @@ class _SummaryStat extends StatelessWidget {
 
 /// Dialog ringkasan perjalanan saat selesai (diekstrak dari finishTrip).\n
 class _TripSummaryDialog extends StatelessWidget {
-  final String name;
-  final double distKm;
-  final int mins;
   const _TripSummaryDialog({
     required this.name,
     required this.distKm,
     required this.mins,
   });
+
+  final String name;
+  final double distKm;
+  final int mins;
 
   @override
   Widget build(BuildContext context) {

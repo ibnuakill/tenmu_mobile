@@ -2,16 +2,18 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'widgets/place_form_style.dart';
-import '../../data/places_repository.dart';
+
 import '../../core/poi_category.dart';
 import '../../core/poi_facility.dart';
 import '../../core/poi_image_helper.dart';
+import '../../data/places_repository.dart';
+import 'widgets/place_form_style.dart';
+import 'widgets/product_catalog_section.dart';
 
 class EditPlaceScreen extends StatefulWidget {
-  final Map<String, dynamic> place;
-
   const EditPlaceScreen({super.key, required this.place});
+
+  final Map<String, dynamic> place;
 
   @override
   State<EditPlaceScreen> createState() => _EditPlaceScreenState();
@@ -234,6 +236,10 @@ class _EditPlaceScreenState extends State<EditPlaceScreen> {
                   ),
                   const SizedBox(height: 22),
                   _buildImageSection(theme),
+                  const SizedBox(height: 14),
+                  ProductCatalogSection(
+                    placeId: (widget.place['id'] as num?)?.toInt(),
+                  ),
                   const SizedBox(height: 14),
 
                   PlaceSection(
@@ -520,7 +526,7 @@ class _EditPlaceScreenState extends State<EditPlaceScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 14, 14, 0),
             child: Text(
-              'Galeri UMKM',
+              'Galeri Foto Tempat',
               style: TextStyle(
                 color: theme.textPrimary,
                 fontWeight: FontWeight.w700,
@@ -531,7 +537,7 @@ class _EditPlaceScreenState extends State<EditPlaceScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 6, 14, 0),
             child: Text(
-              'Foto pertama akan dipakai sebagai cover. Admin bisa menambah foto tempat, menu, dan pricelist.',
+              'Foto pertama akan dipakai sebagai cover. Tambahkan foto suasana dan area tempat.',
               style: TextStyle(
                 color: theme.textSecondary,
                 fontSize: 12,
@@ -624,9 +630,7 @@ class _EditPlaceScreenState extends State<EditPlaceScreen> {
                         color: theme.iconColor,
                       ),
                 label: Text(
-                  _isUploadingImage
-                      ? 'Mengunggah...'
-                      : 'Tambah Foto Tempat / Menu / Pricelist',
+                  _isUploadingImage ? 'Mengunggah...' : 'Tambah Foto Tempat',
                   style: TextStyle(
                     color: theme.textSecondary,
                     fontSize: 13,

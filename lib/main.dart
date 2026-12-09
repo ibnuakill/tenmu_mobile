@@ -37,7 +37,7 @@ Future<void> main() async {
   // kegagalannya tetap tercatat dan tidak hilang begitu saja.
   ErrorReporter.install();
 
-  await dotenv.load(fileName: '.env');
+  await dotenv.load();
 
   // Versi aplikasi diambil dari build APK (bukan hardcode), supaya angka di
   // Pengaturan/Tentang selalu ikut versi yang benar-benar terpasang.
@@ -46,7 +46,7 @@ Future<void> main() async {
   await Supabase.initialize(
     url: dotenv.env['SUPABASE_URL']!,
     publishableKey: dotenv.env['SUPABASE_ANON_KEY']!,
-    authOptions: FlutterAuthClientOptions(authFlowType: AuthFlowType.pkce),
+    authOptions: FlutterAuthClientOptions(),
   );
 
   // Supabase siap → error boleh dikirim ke tabel app_errors.
@@ -106,7 +106,7 @@ void _initDeepLinks() {
 
   // Tangkap link saat app sudah di foreground/background
   appLinks.uriLinkStream.listen(
-    (uri) => _handleDeepLink(uri),
+    _handleDeepLink,
     onError: (Object e, StackTrace s) {
       ErrorReporter.reportCaught(e, s, 'deepLink.stream');
     },
@@ -167,7 +167,6 @@ ThemeData _buildLightTheme() {
     colorScheme: const ColorScheme.light(
       primary: AppColorsLight.btnPrimary,
       onPrimary: AppColorsLight.btnLabel,
-      surface: AppColorsLight.bgSurface,
       onSurface: AppColorsLight.textPrimary,
     ),
     textTheme: const TextTheme(

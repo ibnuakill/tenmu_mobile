@@ -5,6 +5,7 @@
 ///
 /// Catatan penamaan: sengaja bukan `AppVersion` — nama itu sudah dipakai
 /// model rilis di `core/app_update_service.dart`.
+library;
 import 'package:package_info_plus/package_info_plus.dart';
 
 class AppInfo {

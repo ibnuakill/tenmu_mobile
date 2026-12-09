@@ -39,7 +39,6 @@ Future<bool> showAppConfirmDialog(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Container(
                   width: 46,

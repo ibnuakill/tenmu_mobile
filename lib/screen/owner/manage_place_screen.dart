@@ -9,9 +9,9 @@ import 'add_place_screen.dart';
 import 'edit_place_screen.dart';
 
 class ManagePlaceScreen extends StatefulWidget {
-  final bool isOwnerView;
-
   const ManagePlaceScreen({super.key, this.isOwnerView = false});
+
+  final bool isOwnerView;
 
   @override
   State<ManagePlaceScreen> createState() => _ManagePlaceScreenState();
@@ -39,9 +39,9 @@ class _ManagePlaceScreenState extends State<ManagePlaceScreen> {
     if (widget.isOwnerView && userId != null) {
       _umkmStream = baseQuery
           .eq('owner_id', userId)
-          .order('created_at', ascending: false);
+          .order('created_at');
     } else {
-      _umkmStream = baseQuery.order('created_at', ascending: false);
+      _umkmStream = baseQuery.order('created_at');
     }
   }
 

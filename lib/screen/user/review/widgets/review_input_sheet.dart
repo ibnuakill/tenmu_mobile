@@ -6,11 +6,6 @@ import '../../../../core/lucide_icons.dart';
 
 /// Bottom sheet input review baru / edit review yang sudah ada.
 class ReviewInputSheet extends StatefulWidget {
-  final int umkmId;
-  final Map<String, dynamic>? existingReview;
-  final bool isEdit;
-  final VoidCallback onSubmitted;
-
   const ReviewInputSheet({
     super.key,
     required this.umkmId,
@@ -18,6 +13,11 @@ class ReviewInputSheet extends StatefulWidget {
     required this.isEdit,
     required this.onSubmitted,
   });
+
+  final int umkmId;
+  final Map<String, dynamic>? existingReview;
+  final bool isEdit;
+  final VoidCallback onSubmitted;
 
   @override
   State<ReviewInputSheet> createState() => _ReviewInputSheetState();

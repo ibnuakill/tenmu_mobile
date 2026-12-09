@@ -9,9 +9,9 @@ import '../../../core/lucide_icons.dart';
 
 /// Section ulasan POI: ringkasan rating + list review + input/edit/hapus.
 class ReviewSection extends StatefulWidget {
-  final int umkmId;
-
   const ReviewSection({super.key, required this.umkmId});
+
+  final int umkmId;
 
   @override
   State<ReviewSection> createState() => _ReviewSectionState();

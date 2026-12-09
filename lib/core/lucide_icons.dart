@@ -12,12 +12,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 /// LucideIcon('star')            // ukuran & warna ikut IconTheme
 /// ```
 class LucideIcon extends StatelessWidget {
-  /// Nama file di `assets/icons/lucide/<name>.svg` (tanpa `.svg`).
-  final String name;
-  final double? size;
-  final Color? color;
-  final String? semanticLabel;
-
   const LucideIcon(
     this.name, {
     super.key,
@@ -25,6 +19,11 @@ class LucideIcon extends StatelessWidget {
     this.color,
     this.semanticLabel,
   });
+  /// Nama file di `assets/icons/lucide/<name>.svg` (tanpa `.svg`).
+  final String name;
+  final double? size;
+  final Color? color;
+  final String? semanticLabel;
 
   /// Path asset untuk [name].
   static String assetPath(String name) => 'assets/icons/lucide/$name.svg';
@@ -64,7 +63,6 @@ class LucideIcon extends StatelessWidget {
         assetPath(name),
         width: resolvedSize,
         height: resolvedSize,
-        fit: BoxFit.contain,
         colorFilter: ColorFilter.mode(resolvedColor, BlendMode.srcIn),
         semanticsLabel: semanticLabel ?? name,
       ),

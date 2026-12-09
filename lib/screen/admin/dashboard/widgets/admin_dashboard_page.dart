@@ -7,28 +7,6 @@ import 'admin_shell.dart';
 import '../../../../core/app_info.dart';
 
 class DashboardPage extends StatelessWidget {
-  final bool isLoading;
-  final String? error;
-  final int totalPlaces;
-  final int totalUsers;
-  final int pendingCount;
-  final int activeCount;
-  final int totalReviews;
-  final int reviewsThisMonth;
-  final Map<String, int> categoryCounts;
-  final List<int> dailySubmissions;
-  final List<Map<String, dynamic>> recentActivities;
-  final List<Map<String, dynamic>> topPlaces;
-  final int todayActivityCount;
-  final VoidCallback onRetry;
-  final VoidCallback onVerify;
-  final VoidCallback onActivity;
-
-  final String dateStr;
-  final DateTimeRange? dateRange;
-  final void Function(DateTimeRange)? onDateRangeChanged;
-  final List<Map<String, dynamic>> placesList;
-
   const DashboardPage({
     super.key,
     required this.isLoading,
@@ -52,6 +30,28 @@ class DashboardPage extends StatelessWidget {
     required this.onVerify,
     required this.onActivity,
   });
+
+  final bool isLoading;
+  final String? error;
+  final int totalPlaces;
+  final int totalUsers;
+  final int pendingCount;
+  final int activeCount;
+  final int totalReviews;
+  final int reviewsThisMonth;
+  final Map<String, int> categoryCounts;
+  final List<int> dailySubmissions;
+  final List<Map<String, dynamic>> recentActivities;
+  final List<Map<String, dynamic>> topPlaces;
+  final int todayActivityCount;
+  final VoidCallback onRetry;
+  final VoidCallback onVerify;
+  final VoidCallback onActivity;
+
+  final String dateStr;
+  final DateTimeRange? dateRange;
+  final void Function(DateTimeRange)? onDateRangeChanged;
+  final List<Map<String, dynamic>> placesList;
 
   @override
   Widget build(BuildContext context) {
@@ -420,13 +420,11 @@ class DashboardPage extends StatelessWidget {
                               children: [
                                 // Left Card (UMKM Summary Card)
                                 Expanded(
-                                  flex: 1,
                                   child: _buildEmeraldCardWidget(),
                                 ),
                                 const SizedBox(width: 16),
                                 // Center Card (UMKM Growth Bar Chart)
                                 Expanded(
-                                  flex: 1,
                                   child: _buildEngagementBarChart(
                                     narrow: cardNarrow,
                                   ),
@@ -434,7 +432,6 @@ class DashboardPage extends StatelessWidget {
                                 const SizedBox(width: 16),
                                 // Right Card (User Summary Line Chart)
                                 Expanded(
-                                  flex: 1,
                                   child: _buildTotalBalanceLineChart(),
                                 ),
                               ],
@@ -470,12 +467,11 @@ class DashboardPage extends StatelessWidget {
                               children: [
                                 // Bottom Left (Recent Activity Table)
                                 Expanded(
-                                  flex: 1,
                                   child: _buildRecentActivityTable(),
                                 ),
                                 const SizedBox(width: 16),
                                 // Bottom Right (Top UMKM)
-                                Expanded(flex: 1, child: _buildTopUmkmWidget()),
+                                Expanded(child: _buildTopUmkmWidget()),
                               ],
                             ),
                           );
@@ -902,7 +898,6 @@ class DashboardPage extends StatelessWidget {
                 maxY: maxY,
                 barTouchData: BarTouchData(enabled: false),
                 titlesData: FlTitlesData(
-                  show: true,
                   bottomTitles: AxisTitles(
                     sideTitles: SideTitles(
                       showTitles: true,
@@ -928,13 +923,13 @@ class DashboardPage extends StatelessWidget {
                     ),
                   ),
                   leftTitles: AxisTitles(
-                    sideTitles: SideTitles(showTitles: false),
+                    sideTitles: SideTitles(),
                   ),
                   topTitles: AxisTitles(
-                    sideTitles: SideTitles(showTitles: false),
+                    sideTitles: SideTitles(),
                   ),
                   rightTitles: AxisTitles(
-                    sideTitles: SideTitles(showTitles: false),
+                    sideTitles: SideTitles(),
                   ),
                 ),
                 gridData: FlGridData(show: false),

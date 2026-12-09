@@ -9,9 +9,9 @@ import '../../core/lucide_icons.dart';
 
 /// Screen detail artikel Portal UMKM.
 class ArticleDetailScreen extends StatefulWidget {
-  final Article article;
-
   const ArticleDetailScreen({super.key, required this.article});
+
+  final Article article;
 
   @override
   State<ArticleDetailScreen> createState() => _ArticleDetailScreenState();
@@ -68,7 +68,6 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
             iconTheme: IconThemeData(color: theme.textPrimary),
             actionsIconTheme: IconThemeData(color: theme.textPrimary),
             flexibleSpace: FlexibleSpaceBar(
-              stretchModes: const [StretchMode.zoomBackground],
               background: coverUrl != null
                   ? Stack(
                       fit: StackFit.expand,
@@ -356,15 +355,15 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
 }
 
 class _MetaChip extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final Color color;
-
   const _MetaChip({
     required this.icon,
     required this.label,
     required this.color,
   });
+
+  final IconData icon;
+  final String label;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -387,10 +386,10 @@ class _MetaChip extends StatelessWidget {
 }
 
 class _RelatedArticles extends StatelessWidget {
+  const _RelatedArticles({required this.theme, required this.accentColor});
+
   final ThemeProvider theme;
   final Color accentColor;
-
-  const _RelatedArticles({required this.theme, required this.accentColor});
 
   @override
   Widget build(BuildContext context) {

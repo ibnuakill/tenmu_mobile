@@ -213,7 +213,6 @@ class NotificationService {
         userIds: adminIds,
         title: 'Pengajuan UMKM baru',
         body: '"$placeName" menunggu verifikasi.',
-        type: 'info',
       );
       debugPrint('[NotificationService] admin notified: $sent baris (id=$placeId)');
       return sent > 0;

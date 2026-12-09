@@ -7,20 +7,6 @@ import '../../../../core/lucide_icons.dart';
 /// Full-bleed hero image block: photo carousel + gradient + back/fav buttons
 /// + featured badge + place name overlay + dot indicators.
 class DetailHero extends StatefulWidget {
-  final ThemeProvider theme;
-  final List<String> imageUrls;
-  final String placeName;
-  final String? address;
-  final bool isFeatured;
-  final bool isFavorite;
-  final bool isLoadingFavorite;
-  final double topPadding;
-  final VoidCallback onBack;
-  final VoidCallback onTapFavorite;
-  final bool hasPhone;
-  final VoidCallback onWhatsApp;
-  final void Function(int index) onShowImagePreview;
-
   const DetailHero({
     super.key,
     required this.theme,
@@ -37,6 +23,20 @@ class DetailHero extends StatefulWidget {
     required this.onWhatsApp,
     required this.onShowImagePreview,
   });
+
+  final ThemeProvider theme;
+  final List<String> imageUrls;
+  final String placeName;
+  final String? address;
+  final bool isFeatured;
+  final bool isFavorite;
+  final bool isLoadingFavorite;
+  final double topPadding;
+  final VoidCallback onBack;
+  final VoidCallback onTapFavorite;
+  final bool hasPhone;
+  final VoidCallback onWhatsApp;
+  final void Function(int index) onShowImagePreview;
 
   @override
   State<DetailHero> createState() => _DetailHeroState();

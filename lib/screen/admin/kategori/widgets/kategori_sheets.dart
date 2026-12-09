@@ -15,10 +15,10 @@ const kShadow = BoxShadow(color: Color(0x0A000000), blurRadius: 12, offset: Offs
 
 // ── Sheet untuk edit kategori ────────────────────────────────
 class EditKategoriSheet extends StatefulWidget {
+  const EditKategoriSheet({super.key, required this.kategori, required this.onUpdated});
+
   final Map<String, dynamic> kategori;
   final VoidCallback onUpdated;
-
-  const EditKategoriSheet({super.key, required this.kategori, required this.onUpdated});
 
   @override
   State<EditKategoriSheet> createState() => EditKategoriSheetState();

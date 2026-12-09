@@ -7,9 +7,9 @@ import 'package:lottie/lottie.dart';
 /// Aset: `assets/lottie/splash_map.json` (dari LottieFiles, spinning globe).
 /// Kalau aset gagal dimuat, otomatis fallback ke ikon aplikasi statis.
 class AnimatedSplashScreen extends StatefulWidget {
-  final Widget nextScreen;
-
   const AnimatedSplashScreen({super.key, required this.nextScreen});
+
+  final Widget nextScreen;
 
   @override
   State<AnimatedSplashScreen> createState() => _AnimatedSplashScreenState();

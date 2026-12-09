@@ -63,7 +63,7 @@ class _ArticleListScreenState extends State<ArticleListScreen> {
         actions: [
           IconButton(
             icon: LucideIcon('search', size: 22, color: theme.textPrimary),
-            onPressed: () => _showSearchSheet(),
+            onPressed: _showSearchSheet,
           ),
           IconButton(
             icon: LucideIcon('filter', size: 22, color: theme.textPrimary),
@@ -197,13 +197,6 @@ class _ArticleListScreenState extends State<ArticleListScreen> {
 
 /// Tile artikel di list.
 class _ArticleListTile extends StatelessWidget {
-  final Article article;
-  final ThemeProvider theme;
-  final Color accent;
-  final VoidCallback onTap;
-  final VoidCallback onBookmarkToggle;
-  final bool isBookmarked;
-
   const _ArticleListTile({
     required this.article,
     required this.theme,
@@ -212,6 +205,13 @@ class _ArticleListTile extends StatelessWidget {
     required this.onBookmarkToggle,
     required this.isBookmarked,
   });
+
+  final Article article;
+  final ThemeProvider theme;
+  final Color accent;
+  final VoidCallback onTap;
+  final VoidCallback onBookmarkToggle;
+  final bool isBookmarked;
 
   @override
   Widget build(BuildContext context) {
@@ -386,15 +386,15 @@ class _ArticleListTile extends StatelessWidget {
 }
 
 class _MetaChip extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final Color color;
-
   const _MetaChip({
     required this.icon,
     required this.label,
     required this.color,
   });
+
+  final IconData icon;
+  final String label;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -418,9 +418,9 @@ class _MetaChip extends StatelessWidget {
 
 /// Filter bottom sheet.
 class _FilterBottomSheet extends StatefulWidget {
-  final ArticlesProvider provider;
-
   const _FilterBottomSheet({required this.provider});
+
+  final ArticlesProvider provider;
 
   @override
   State<_FilterBottomSheet> createState() => _FilterBottomSheetState();
@@ -560,12 +560,6 @@ class _FilterBottomSheetState extends State<_FilterBottomSheet> {
 }
 
 class _FilterChip extends StatelessWidget {
-  final String label;
-  final IconData? icon;
-  final Color? color;
-  final bool selected;
-  final VoidCallback onTap;
-
   const _FilterChip({
     required this.label,
     this.icon,
@@ -573,6 +567,12 @@ class _FilterChip extends StatelessWidget {
     required this.selected,
     required this.onTap,
   });
+
+  final String label;
+  final IconData? icon;
+  final Color? color;
+  final bool selected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -614,15 +614,15 @@ class _FilterChip extends StatelessWidget {
 }
 
 class _ErrorState extends StatelessWidget {
-  final ThemeProvider theme;
-  final String message;
-  final VoidCallback onRetry;
-
   const _ErrorState({
     required this.theme,
     required this.message,
     required this.onRetry,
   });
+
+  final ThemeProvider theme;
+  final String message;
+  final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -662,15 +662,15 @@ class _ErrorState extends StatelessWidget {
 }
 
 class _EmptyState extends StatelessWidget {
-  final ThemeProvider theme;
-  final bool hasFilter;
-  final VoidCallback onClear;
-
   const _EmptyState({
     required this.theme,
     required this.hasFilter,
     required this.onClear,
   });
+
+  final ThemeProvider theme;
+  final bool hasFilter;
+  final VoidCallback onClear;
 
   @override
   Widget build(BuildContext context) {

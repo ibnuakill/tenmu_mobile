@@ -5,11 +5,6 @@ import '../../../../core/lucide_icons.dart';
 
 /// Frosted circle icon button (back/bookmark on hero image).
 class GlassCircleButton extends StatelessWidget {
-  final String icon;
-  final VoidCallback onTap;
-  final Color? iconColor;
-  final double size;
-
   const GlassCircleButton({
     super.key,
     required this.icon,
@@ -17,6 +12,11 @@ class GlassCircleButton extends StatelessWidget {
     this.iconColor,
     this.size = 40,
   });
+
+  final String icon;
+  final VoidCallback onTap;
+  final Color? iconColor;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
@@ -43,13 +43,6 @@ class GlassCircleButton extends StatelessWidget {
 /// Tombol bulat berisi logo SVG (mis. WhatsApp) dengan background solid
 /// supaya tetap jelas di atas foto.
 class SvgCircleButton extends StatelessWidget {
-  final String asset;
-  final VoidCallback onTap;
-  final Color backgroundColor;
-  final Color iconColor;
-  final double size;
-  final String? semanticsLabel;
-
   const SvgCircleButton({
     super.key,
     required this.asset,
@@ -59,6 +52,13 @@ class SvgCircleButton extends StatelessWidget {
     this.size = 40,
     this.semanticsLabel,
   });
+
+  final String asset;
+  final VoidCallback onTap;
+  final Color backgroundColor;
+  final Color iconColor;
+  final double size;
+  final String? semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -94,16 +94,16 @@ class SvgCircleButton extends StatelessWidget {
 
 /// Dot indicator for image carousel — visual only.
 class ImageDotIndicator extends StatelessWidget {
-  final int count;
-  final int currentIndex;
-  final bool compact;
-
   const ImageDotIndicator({
     super.key,
     required this.count,
     required this.currentIndex,
     this.compact = false,
   });
+
+  final int count;
+  final int currentIndex;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {

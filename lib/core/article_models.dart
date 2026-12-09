@@ -3,21 +3,6 @@ import 'article_category.dart';
 
 /// Model untuk artikel Portal UMKM Cirebon.
 class Article {
-  final int id;
-  final String title;
-  final String slug;
-  final String? excerpt;
-  final String content;
-  final String? coverImagePath;
-  final ArticleCategory category;
-  final KecamatanCirebon? kecamatan;
-  final bool isPublished;
-  final DateTime? publishedAt;
-  final String authorId;
-  final int viewCount;
-  final DateTime createdAt;
-  final DateTime updatedAt;
-
   Article({
     required this.id,
     required this.title,
@@ -57,6 +42,21 @@ class Article {
       updatedAt: DateTime.parse(map['updated_at'] as String),
     );
   }
+
+  final int id;
+  final String title;
+  final String slug;
+  final String? excerpt;
+  final String content;
+  final String? coverImagePath;
+  final ArticleCategory category;
+  final KecamatanCirebon? kecamatan;
+  final bool isPublished;
+  final DateTime? publishedAt;
+  final String authorId;
+  final int viewCount;
+  final DateTime createdAt;
+  final DateTime updatedAt;
 
   Map<String, dynamic> toMap() {
     return {
@@ -143,11 +143,6 @@ class Article {
 
 /// Model untuk bookmark artikel.
 class ArticleBookmark {
-  final int id;
-  final int articleId;
-  final String userId;
-  final DateTime createdAt;
-
   ArticleBookmark({
     required this.id,
     required this.articleId,
@@ -163,4 +158,9 @@ class ArticleBookmark {
       createdAt: DateTime.parse(map['created_at'] as String),
     );
   }
+
+  final int id;
+  final int articleId;
+  final String userId;
+  final DateTime createdAt;
 }

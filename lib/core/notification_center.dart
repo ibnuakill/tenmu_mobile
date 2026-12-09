@@ -6,13 +6,6 @@ import '../data/write_helpers.dart';
 
 /// Satu baris notifikasi milik user (tabel `notifications`).
 class AppNotification {
-  final int id;
-  final String title;
-  final String body;
-  final String type;
-  final bool isRead;
-  final DateTime? createdAt;
-
   const AppNotification({
     required this.id,
     required this.title,
@@ -32,6 +25,12 @@ class AppNotification {
       createdAt: DateTime.tryParse((m['created_at'] as String?) ?? '')?.toLocal(),
     );
   }
+  final int id;
+  final String title;
+  final String body;
+  final String type;
+  final bool isRead;
+  final DateTime? createdAt;
 }
 
 /// Sumber tunggal notifikasi user.
@@ -218,7 +217,6 @@ class NotificationCenter extends ChangeNotifier {
       await verifiedDelete(
         _client.from('notifications').delete().eq('user_id', user.id),
         label: 'deleteAll',
-        requireRows: false,
       );
     } catch (e) {
       debugPrint('[NotificationCenter] deleteAll error: $e');

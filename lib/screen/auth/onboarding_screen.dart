@@ -5,9 +5,9 @@ import 'auth_gate.dart';
 /// 3-slide onboarding — muncul sekali setelah splash, sebelum login.
 /// Selesai → tandai di SharedPreferences → kembali ke AuthGate / panggil callback.
 class OnboardingScreen extends StatefulWidget {
-  final VoidCallback? onCompleted;
-
   const OnboardingScreen({super.key, this.onCompleted});
+
+  final VoidCallback? onCompleted;
 
   /// Cek apakah onboarding sudah pernah ditandai selesai.
   static Future<bool> isCompleted() async {

@@ -84,7 +84,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
       final client = Supabase.instance.client;
       final now = DateTime.now();
       final fourteenDaysAgo = now.subtract(const Duration(days: 13));
-      final thisMonthStart = DateTime(now.year, now.month, 1);
+      final thisMonthStart = DateTime(now.year, now.month);
       final todayStart = DateTime(now.year, now.month, now.day);
 
       final results = await Future.wait([
@@ -292,7 +292,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
     return Container(
       decoration: const BoxDecoration(
         color: kCardBg,
-        border: Border(top: BorderSide(color: kBorderColor, width: 1)),
+        border: Border(top: BorderSide(color: kBorderColor)),
         boxShadow: [kShadow],
       ),
       child: SafeArea(

@@ -8,14 +8,14 @@ import '../../../../core/lucide_icons.dart';
 
 /// Daftar hasil pencarian (tappable → detail POI).
 class ChatSearchResults extends StatelessWidget {
-  final List<Map<String, dynamic>> results;
-  final ThemeProvider theme;
-
   const ChatSearchResults({
     super.key,
     required this.results,
     required this.theme,
   });
+
+  final List<Map<String, dynamic>> results;
+  final ThemeProvider theme;
 
   @override
   Widget build(BuildContext context) {
@@ -40,10 +40,10 @@ class ChatSearchResults extends StatelessWidget {
 }
 
 class _ResultRow extends StatelessWidget {
+  const _ResultRow({required this.place, required this.theme});
+
   final Map<String, dynamic> place;
   final ThemeProvider theme;
-
-  const _ResultRow({required this.place, required this.theme});
 
   /// Ambil URL gambar dari payload AI (image_urls / gambar_url), dengan
   /// beberapa nama field alternatif sebagai cadangan.
@@ -204,8 +204,9 @@ class _ResultRow extends StatelessWidget {
 }
 
 class _FallbackThumb extends StatelessWidget {
-  final ThemeProvider theme;
   const _FallbackThumb({required this.theme});
+
+  final ThemeProvider theme;
 
   @override
   Widget build(BuildContext context) {

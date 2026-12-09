@@ -6,11 +6,6 @@ import '../../../../core/lucide_icons.dart';
 
 /// Bottom sheet daftar riwayat chat — user bisa LIHAT & buka lagi sesi lama.
 class ChatHistorySheet extends StatefulWidget {
-  final List<ChatSession> sessions;
-  final VoidCallback onNewChat;
-  final void Function(ChatSession) onOpen;
-  final Future<void> Function(ChatSession) onDelete;
-
   const ChatHistorySheet({
     super.key,
     required this.sessions,
@@ -18,6 +13,11 @@ class ChatHistorySheet extends StatefulWidget {
     required this.onOpen,
     required this.onDelete,
   });
+
+  final List<ChatSession> sessions;
+  final VoidCallback onNewChat;
+  final void Function(ChatSession) onOpen;
+  final Future<void> Function(ChatSession) onDelete;
 
   @override
   State<ChatHistorySheet> createState() => _ChatHistorySheetState();
@@ -128,17 +128,17 @@ class _ChatHistorySheetState extends State<ChatHistorySheet> {
 }
 
 class _SessionTile extends StatelessWidget {
-  final ChatSession session;
-  final ThemeProvider theme;
-  final VoidCallback onTap;
-  final VoidCallback onDelete;
-
   const _SessionTile({
     required this.session,
     required this.theme,
     required this.onTap,
     required this.onDelete,
   });
+
+  final ChatSession session;
+  final ThemeProvider theme;
+  final VoidCallback onTap;
+  final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) {

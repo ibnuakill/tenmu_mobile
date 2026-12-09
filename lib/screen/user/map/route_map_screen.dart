@@ -13,12 +13,6 @@ import '../../../core/lucide_icons.dart';
 import '../../../core/error_reporter.dart';
 
 class RouteMapScreen extends StatefulWidget {
-  final List<Map<String, dynamic>>? placesList;
-  final double? destinationLat;
-  final double? destinationLng;
-  final String? destinationName;
-  final String? destinationCategory;
-
   const RouteMapScreen({
     super.key,
     this.placesList,
@@ -27,6 +21,12 @@ class RouteMapScreen extends StatefulWidget {
     this.destinationName,
     this.destinationCategory,
   });
+
+  final List<Map<String, dynamic>>? placesList;
+  final double? destinationLat;
+  final double? destinationLng;
+  final String? destinationName;
+  final String? destinationCategory;
 
   @override
   State<RouteMapScreen> createState() => _RouteMapScreenState();
@@ -128,7 +128,6 @@ class _RouteMapScreenState extends State<RouteMapScreen> {
                   zoom: 15.0,
                 ),
                 minMaxZoomPreference: const MinMaxZoomPreference(4, 22),
-                myLocationEnabled: false,
                 onMapCreated: _onMapCreated,
                 onStyleLoadedCallback: _onStyleLoaded,
                 onMapClick: _onMapTap,
@@ -222,7 +221,6 @@ class _RouteMapScreenState extends State<RouteMapScreen> {
     // Current position marker (Gmaps style arrow)
     final currentPosImg = await MapMarkerPainter.buildNavArrowImage(
       color: const Color(0xFF4285F4),
-      size: 96,
     );
     await c.addImage('marker_current', currentPosImg);
 
@@ -254,7 +252,6 @@ class _RouteMapScreenState extends State<RouteMapScreen> {
           bgColor: color,
           iconCode: iconCode,
           svgAssetPath: svgPath,
-          size: 100,
         );
         await c.addImage(key, img);
         debugPrint('[MAP] Registered OK: $key');

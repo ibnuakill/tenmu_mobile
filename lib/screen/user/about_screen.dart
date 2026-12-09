@@ -148,7 +148,7 @@ class AboutScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 color: theme.bgElevated,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: theme.border, width: 1),
+                border: Border.all(color: theme.border),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -191,17 +191,17 @@ class AboutScreen extends StatelessWidget {
 }
 
 class _FeatureItem extends StatelessWidget {
-  final String icon;
-  final String title;
-  final String description;
-  final ThemeProvider theme;
-
   const _FeatureItem({
     required this.icon,
     required this.title,
     required this.description,
     required this.theme,
   });
+
+  final String icon;
+  final String title;
+  final String description;
+  final ThemeProvider theme;
 
   @override
   Widget build(BuildContext context) {
@@ -216,7 +216,7 @@ class _FeatureItem extends StatelessWidget {
             decoration: BoxDecoration(
               color: theme.bgElevated,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: theme.border, width: 1),
+              border: Border.all(color: theme.border),
             ),
             child: LucideIcon(icon, color: theme.btnPrimary, size: 24),
           ),
@@ -248,10 +248,10 @@ class _FeatureItem extends StatelessWidget {
 }
 
 class _TechItem extends StatelessWidget {
+  const _TechItem({required this.label, required this.theme});
+
   final String label;
   final ThemeProvider theme;
-
-  const _TechItem({required this.label, required this.theme});
 
   @override
   Widget build(BuildContext context) {
@@ -262,7 +262,7 @@ class _TechItem extends StatelessWidget {
         decoration: BoxDecoration(
           color: theme.bgBase,
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: theme.border, width: 1),
+          border: Border.all(color: theme.border),
         ),
         child: Text(
           label,
@@ -274,15 +274,15 @@ class _TechItem extends StatelessWidget {
 }
 
 class _InfoRow extends StatelessWidget {
-  final String label;
-  final String value;
-  final ThemeProvider theme;
-
   const _InfoRow({
     required this.label,
     required this.value,
     required this.theme,
   });
+
+  final String label;
+  final String value;
+  final ThemeProvider theme;
 
   @override
   Widget build(BuildContext context) {

@@ -16,8 +16,9 @@ import 'widgets/detail_tabs.dart';
 /// Composer: hero image + stats + tabs + bottom action bar.
 /// Business logic (favorite, distance, stats) lives in [PoiDetailController].
 class PoiDetailScreen extends StatefulWidget {
-  final Map<String, dynamic> place;
   const PoiDetailScreen({super.key, required this.place});
+
+  final Map<String, dynamic> place;
 
   @override
   State<PoiDetailScreen> createState() => _PoiDetailScreenState();
@@ -36,7 +37,7 @@ class _PoiDetailScreenState extends State<PoiDetailScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+    _tabController = TabController(length: 3, vsync: this);
     _scrollController = ScrollController();
     _scrollController.addListener(_onScroll);
     _ctrl = PoiDetailController(context: context, place: widget.place);
@@ -95,10 +96,7 @@ class _PoiDetailScreenState extends State<PoiDetailScreen>
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Error: $e'),
-          backgroundColor: theme.snackError,
-        ),
+        SnackBar(content: Text('Error: $e'), backgroundColor: theme.snackError),
       );
     }
   }
@@ -108,8 +106,8 @@ class _PoiDetailScreenState extends State<PoiDetailScreen>
     final lat = _ctrl.lat;
     final lng = _ctrl.lng;
     if (lat == null || lng == null) return;
-    final categoryStr =
-        (widget.place['kategori'] ?? widget.place['category'])?.toString();
+    final categoryStr = (widget.place['kategori'] ?? widget.place['category'])
+        ?.toString();
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -157,8 +155,7 @@ class _PoiDetailScreenState extends State<PoiDetailScreen>
                         onTapFavorite: _ctrl.toggleFavorite,
                         hasPhone: _ctrl.hasPhone,
                         onWhatsApp: () => _launchWhatsApp(theme),
-                        onShowImagePreview: (i) =>
-                            DetailImagePreview.show(
+                        onShowImagePreview: (i) => DetailImagePreview.show(
                           context,
                           imageUrls: imageUrls,
                           initialIndex: i,
@@ -172,8 +169,7 @@ class _PoiDetailScreenState extends State<PoiDetailScreen>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Padding(
-                              padding:
-                                  const EdgeInsets.fromLTRB(16, 20, 16, 0),
+                              padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
                               child: DetailStatsRow(
                                 theme: theme,
                                 durationText: _ctrl.durationText,
@@ -184,12 +180,13 @@ class _PoiDetailScreenState extends State<PoiDetailScreen>
                             ),
                             const SizedBox(height: 20),
                             Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 16),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                              ),
                               child: DetailPillTabBar(
                                 controller: _tabController,
                                 theme: theme,
-                                tabs: const ['Detail', 'Ulasan'],
+                                tabs: const ['Produk', 'Detail', 'Ulasan'],
                               ),
                             ),
                             const SizedBox(height: 24),
@@ -197,13 +194,8 @@ class _PoiDetailScreenState extends State<PoiDetailScreen>
                               tabController: _tabController,
                               theme: theme,
                               place: widget.place,
-                              imageUrls: imageUrls,
-                              onShowImage: (i) =>
-                                  DetailImagePreview.show(
-                                context,
-                                imageUrls: imageUrls,
-                                initialIndex: i,
-                              ),
+                              products: _ctrl.products,
+                              isLoadingProducts: _ctrl.isLoadingProducts,
                               placeId: widget.place['id'],
                             ),
                           ],

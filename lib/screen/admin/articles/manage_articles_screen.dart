@@ -184,7 +184,7 @@ class _ManageArticlesScreenState extends State<ManageArticlesScreen> {
                             ),
                           ),
                           ElevatedButton.icon(
-                            onPressed: () => _openEditor(),
+                            onPressed: _openEditor,
                             icon: const Icon(Icons.add, size: 16),
                             label: const Text(
                               'Tambah Artikel',
@@ -250,17 +250,17 @@ class _ManageArticlesScreenState extends State<ManageArticlesScreen> {
 
 /// Tile artikel di daftar admin.
 class _ArticleAdminTile extends StatelessWidget {
-  final Article article;
-  final ThemeProvider theme;
-  final VoidCallback onEdit;
-  final VoidCallback onDelete;
-
   const _ArticleAdminTile({
     required this.article,
     required this.theme,
     required this.onEdit,
     required this.onDelete,
   });
+
+  final Article article;
+  final ThemeProvider theme;
+  final VoidCallback onEdit;
+  final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -400,17 +400,17 @@ class _ArticleAdminTile extends StatelessWidget {
 
 /// Tombol aksi kecil (Edit/Hapus) supaya tingginya tidak memakan ruang.
 class _MiniAction extends StatelessWidget {
-  final String label;
-  final IconData icon;
-  final Color color;
-  final VoidCallback onTap;
-
   const _MiniAction({
     required this.label,
     required this.icon,
     required this.color,
     required this.onTap,
   });
+
+  final String label;
+  final IconData icon;
+  final Color color;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -440,15 +440,15 @@ class _MiniAction extends StatelessWidget {
 }
 
 class _ChipLabel extends StatelessWidget {
-  final String label;
-  final IconData icon;
-  final Color color;
-
   const _ChipLabel({
     required this.label,
     required this.icon,
     required this.color,
   });
+
+  final String label;
+  final IconData icon;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -480,9 +480,9 @@ class _ChipLabel extends StatelessWidget {
 
 /// Bottom sheet editor untuk create/edit artikel.
 class _ArticleEditorSheet extends StatefulWidget {
-  final Article? article;
-
   const _ArticleEditorSheet({this.article});
+
+  final Article? article;
 
   @override
   State<_ArticleEditorSheet> createState() => _ArticleEditorSheetState();
@@ -824,7 +824,6 @@ class _ArticleEditorSheetState extends State<_ArticleEditorSheet> {
                             ),
                             items: [
                               DropdownMenuItem<KecamatanCirebon>(
-                                value: null,
                                 child: Text(
                                   '— Tanpa kecamatan —',
                                   style: TextStyle(
@@ -989,9 +988,9 @@ class _ArticleEditorSheetState extends State<_ArticleEditorSheet> {
 
 /// Preview markdown sederhana.
 class _MarkdownPreview extends StatefulWidget {
-  final TextEditingController contentCtrl;
-
   const _MarkdownPreview({required this.contentCtrl});
+
+  final TextEditingController contentCtrl;
 
   @override
   State<_MarkdownPreview> createState() => _MarkdownPreviewState();

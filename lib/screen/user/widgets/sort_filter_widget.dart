@@ -6,14 +6,14 @@ import '../../../core/lucide_icons.dart';
 enum SortOption { terbaru, terdekat, rating }
 
 class SortFilterWidget extends StatelessWidget {
-  final SortOption selectedSort;
-  final ValueChanged<SortOption> onSortChanged;
-
   const SortFilterWidget({
     super.key,
     required this.selectedSort,
     required this.onSortChanged,
   });
+
+  final SortOption selectedSort;
+  final ValueChanged<SortOption> onSortChanged;
 
   @override
   Widget build(BuildContext context) {

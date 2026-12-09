@@ -4,12 +4,6 @@ import '../../../../core/lucide_icons.dart';
 
 /// Stats horizontal row (jarak / durasi / rating).
 class DetailStatsRow extends StatelessWidget {
-  final ThemeProvider theme;
-  final String? durationText;
-  final String? distanceText;
-  final double avgRating;
-  final int reviewCount;
-
   const DetailStatsRow({
     super.key,
     required this.theme,
@@ -18,6 +12,12 @@ class DetailStatsRow extends StatelessWidget {
     this.avgRating = 0.0,
     this.reviewCount = 0,
   });
+
+  final ThemeProvider theme;
+  final String? durationText;
+  final String? distanceText;
+  final double avgRating;
+  final int reviewCount;
 
   String _formatCount(int n) {
     if (n >= 1000) return '${(n / 1000).toStringAsFixed(1)}k';
@@ -86,12 +86,6 @@ class DetailStatsRow extends StatelessWidget {
 }
 
 class _StatItem extends StatelessWidget {
-  final String icon;
-  final Color iconColor;
-  final String value;
-  final String label;
-  final ThemeProvider theme;
-
   const _StatItem({
     required this.icon,
     required this.iconColor,
@@ -99,6 +93,12 @@ class _StatItem extends StatelessWidget {
     required this.label,
     required this.theme,
   });
+
+  final String icon;
+  final Color iconColor;
+  final String value;
+  final String label;
+  final ThemeProvider theme;
 
   @override
   Widget build(BuildContext context) {
@@ -135,16 +135,16 @@ class _StatItem extends StatelessWidget {
 
 /// Pill tab bar (Detail / Ulasan).
 class DetailPillTabBar extends StatefulWidget {
-  final TabController controller;
-  final ThemeProvider theme;
-  final List<String> tabs;
-
   const DetailPillTabBar({
     super.key,
     required this.controller,
     required this.theme,
     required this.tabs,
   });
+
+  final TabController controller;
+  final ThemeProvider theme;
+  final List<String> tabs;
 
   @override
   State<DetailPillTabBar> createState() => _DetailPillTabBarState();

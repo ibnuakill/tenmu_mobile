@@ -10,8 +10,9 @@ import '../theme_provider.dart';
 ///
 /// Ketuk untuk berpindah mode. Pilihan disimpan otomatis oleh [ThemeProvider].
 class ThemeModeTile extends StatelessWidget {
-  final ThemeProvider theme;
   const ThemeModeTile({super.key, required this.theme});
+
+  final ThemeProvider theme;
 
   @override
   Widget build(BuildContext context) {

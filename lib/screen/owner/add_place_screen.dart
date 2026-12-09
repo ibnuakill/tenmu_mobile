@@ -1,23 +1,28 @@
+import 'dart:convert';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:http/http.dart' as http;
-import 'package:geolocator/geolocator.dart';
-import 'package:flutter_map/flutter_map.dart';
-import 'package:latlong2/latlong.dart';
-import 'package:image_picker/image_picker.dart';
-import 'dart:convert';
-import '../../data/places_repository.dart';
-import '../../core/theme_provider.dart';
+
+import '../../core/error_reporter.dart';
+import '../../core/geocoding_service.dart';
 import '../../core/location_permission_helper.dart';
 import '../../core/notification_service.dart';
+import '../../core/place_product.dart';
 import '../../core/poi_category.dart';
 import '../../core/poi_facility.dart';
 import '../../core/poi_image_helper.dart';
-import '../../core/geocoding_service.dart';
+import '../../core/theme_provider.dart';
+import '../../data/place_products_repository.dart';
+import '../../data/places_repository.dart';
 import 'widgets/place_form_style.dart';
-import '../../core/error_reporter.dart';
+import 'widgets/product_catalog_section.dart';
 
 class AddPlaceScreen extends StatefulWidget {
   const AddPlaceScreen({super.key});
@@ -46,6 +51,7 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
   bool _isUploadingImage = false;
   final List<String> _imageUrls = [];
   int _selectedImageIndex = 0;
+  List<PlaceProduct> _draftProducts = [];
 
   Future<void> _pickAndUploadImage() async {
     final picker = ImagePicker();
@@ -415,9 +421,6 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
                             });
                             // Pin shown via rebuild with marker
                           },
-                          interactionOptions: const InteractionOptions(
-                            flags: InteractiveFlag.all,
-                          ),
                         ),
                         children: [
                           TileLayer(
@@ -613,6 +616,12 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
         Supabase.instance.client,
       ).insertPlace(_buildPlacePayload());
 
+      if (_draftProducts.isNotEmpty) {
+        await PlaceProductsRepository(
+          Supabase.instance.client,
+        ).insertMany(_draftProducts, placeId: insertedId);
+      }
+
       // Kirim notifikasi ke admin untuk verifikasi
       NotificationService.notifyAdminsNewSubmission(
         placeId: insertedId,
@@ -723,7 +732,7 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Foto pertama jadi cover utama. Tambahkan foto tempat, menu, dan pricelist.',
+          'Foto pertama jadi cover utama. Tambahkan foto suasana dan area tempat.',
           style: TextStyle(
             fontSize: 12,
             color: theme.textSecondary,
@@ -1121,9 +1130,9 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
                   ),
                   const SizedBox(height: 14),
 
-                  // ── Galeri foto ──
+                  // ── Galeri foto tempat ──
                   PlaceSection(
-                    title: 'Galeri Foto',
+                    title: 'Galeri Foto Tempat',
                     icon: Icons.photo_library_outlined,
                     child: Column(
                       children: [
@@ -1132,13 +1141,20 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
                         PlaceSecondaryButton(
                           label: _isUploadingImage
                               ? 'Mengunggah Gambar...'
-                              : 'Upload Foto Tempat / Menu / Pricelist',
+                              : 'Upload Foto Tempat',
                           icon: Icons.photo_library_outlined,
                           loading: _isUploadingImage,
                           onPressed: _pickAndUploadImage,
                         ),
                       ],
                     ),
+                  ),
+                  const SizedBox(height: 14),
+
+                  // ── Katalog produk / menu ──
+                  ProductCatalogSection(
+                    initialDrafts: _draftProducts,
+                    onDraftChanged: (items) => _draftProducts = items,
                   ),
                   const SizedBox(height: 14),
 

@@ -12,8 +12,9 @@ import '../../../../core/error_reporter.dart';
 /// Bottom sheet saat mode navigasi aktif (info card + mode switcher,
 /// atau arrival card saat sudah sampai).
 class MapNavigationSheet extends StatelessWidget {
-  final RouteMapController controller;
   const MapNavigationSheet({super.key, required this.controller});
+
+  final RouteMapController controller;
 
   @override
   Widget build(BuildContext context) {
@@ -52,8 +53,9 @@ class MapNavigationSheet extends StatelessWidget {
 }
 
 class _SheetHandle extends StatelessWidget {
-  final ThemeProvider theme;
   const _SheetHandle({required this.theme});
+
+  final ThemeProvider theme;
 
   @override
   Widget build(BuildContext context) {
@@ -72,8 +74,9 @@ class _SheetHandle extends StatelessWidget {
 }
 
 class _NavInfoCard extends StatelessWidget {
-  final RouteMapController controller;
   const _NavInfoCard({required this.controller});
+
+  final RouteMapController controller;
 
   @override
   Widget build(BuildContext context) {
@@ -111,14 +114,15 @@ class _NavInfoCard extends StatelessWidget {
 }
 
 class _InfoColumn extends StatelessWidget {
-  final String label;
-  final String value;
-  final ThemeProvider theme;
   const _InfoColumn({
     required this.label,
     required this.value,
     required this.theme,
   });
+
+  final String label;
+  final String value;
+  final ThemeProvider theme;
 
   @override
   Widget build(BuildContext context) {
@@ -140,8 +144,9 @@ class _InfoColumn extends StatelessWidget {
 }
 
 class _TravelModeSelector extends StatelessWidget {
-  final RouteMapController controller;
   const _TravelModeSelector({required this.controller});
+
+  final RouteMapController controller;
 
   @override
   Widget build(BuildContext context) {
@@ -193,8 +198,9 @@ class _TravelModeSelector extends StatelessWidget {
 }
 
 class _ArrivalCard extends StatelessWidget {
-  final RouteMapController controller;
   const _ArrivalCard({required this.controller});
+
+  final RouteMapController controller;
 
   @override
   Widget build(BuildContext context) {
@@ -216,7 +222,6 @@ class _ArrivalCard extends StatelessWidget {
           ],
         ),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const LucideIcon('circle-check', color: Colors.white, size: 48),
             const SizedBox(height: 12),
@@ -282,14 +287,15 @@ class _ArrivalCard extends StatelessWidget {
 }
 
 class _ArrivalStat extends StatelessWidget {
-  final String icon;
-  final String value;
-  final String label;
   const _ArrivalStat({
     required this.icon,
     required this.value,
     required this.label,
   });
+
+  final String icon;
+  final String value;
+  final String label;
 
   @override
   Widget build(BuildContext context) {
@@ -358,15 +364,16 @@ class MapBrowseInfo extends StatelessWidget {
 
 /// Bottom card preview POI yang dipilih (sebelum mulai navigasi).
 class MapUmkmPreview extends StatelessWidget {
-  final Map<String, dynamic> place;
-  final VoidCallback onClose;
-  final VoidCallback onStartRoute;
   const MapUmkmPreview({
     super.key,
     required this.place,
     required this.onClose,
     required this.onStartRoute,
   });
+
+  final Map<String, dynamic> place;
+  final VoidCallback onClose;
+  final VoidCallback onStartRoute;
 
   @override
   Widget build(BuildContext context) {
@@ -470,8 +477,9 @@ class MapUmkmPreview extends StatelessWidget {
 }
 
 class _PlaceholderImage extends StatelessWidget {
-  final ThemeProvider theme;
   const _PlaceholderImage({required this.theme});
+
+  final ThemeProvider theme;
 
   @override
   Widget build(BuildContext context) {
@@ -486,9 +494,10 @@ class _PlaceholderImage extends StatelessWidget {
 
 /// Wajib aktifkan lokasi dulu — dipakai saat GPS nonaktif / izin ditolak.
 class LocationRequiredView extends StatefulWidget {
+  const LocationRequiredView({super.key, required this.onRetry, this.message});
+
   final VoidCallback onRetry;
   final String? message;
-  const LocationRequiredView({super.key, required this.onRetry, this.message});
 
   @override
   State<LocationRequiredView> createState() => _LocationRequiredViewState();
@@ -599,8 +608,9 @@ class _LocationRequiredViewState extends State<LocationRequiredView>
 
 /// FAB stack: compass (reset bearing) + recenter.
 class MapFabStack extends StatelessWidget {
-  final RouteMapController controller;
   const MapFabStack({super.key, required this.controller});
+
+  final RouteMapController controller;
 
   @override
   Widget build(BuildContext context) {

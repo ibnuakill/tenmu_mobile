@@ -196,7 +196,6 @@ class _ChatBotSheetState extends State<ChatBotSheet> {
       message:
           'Percakapan "$label" akan dihapus permanen dari perangkat ini.',
       confirmLabel: 'Hapus',
-      cancelLabel: 'Batal',
       icon: 'trash',
       destructive: true,
       note: 'Tindakan ini tidak bisa dibatalkan.',
@@ -291,8 +290,9 @@ class _ChatBotSheetState extends State<ChatBotSheet> {
 }
 
 class _SheetHandle extends StatelessWidget {
-  final ThemeProvider theme;
   const _SheetHandle({required this.theme});
+
+  final ThemeProvider theme;
 
   @override
   Widget build(BuildContext context) {
@@ -311,9 +311,10 @@ class _SheetHandle extends StatelessWidget {
 }
 
 class _ChatHeader extends StatelessWidget {
+  const _ChatHeader({required this.theme, required this.onHistory});
+
   final ThemeProvider theme;
   final VoidCallback onHistory;
-  const _ChatHeader({required this.theme, required this.onHistory});
 
   @override
   Widget build(BuildContext context) {

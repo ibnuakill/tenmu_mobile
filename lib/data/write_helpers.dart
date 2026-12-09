@@ -3,11 +3,12 @@
 /// PostgREST mengembalikan HTTP 200 walau 0 baris terkena (mis. RLS, id tidak
 /// ditemukan, atau kolom dilindungi trigger). Helper ini memaksa caller
 /// memvalidasi hasil write → lempar exception kalau 0 baris.
+library;
 
 /// Error saat PostgREST membalas 200 tapi 0 baris berubah.
 class EmptyWriteException implements Exception {
-  final String label;
   EmptyWriteException(this.label);
+  final String label;
   @override
   String toString() => 'EmptyWriteException: $label (0 rows affected)';
 }
@@ -38,7 +39,6 @@ Future<List<Map<String, dynamic>>> verifiedInsert(
   return verifiedWrite(
     builder.select('id'),
     label: label,
-    requireRows: true,
   );
 }
 
@@ -50,7 +50,6 @@ Future<List<Map<String, dynamic>>> verifiedUpdate(
   return verifiedWrite(
     builder.select('id'),
     label: label,
-    requireRows: true,
   );
 }
 

@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
 class PoiFacility {
+  const PoiFacility(this.id, this.label, this.icon);
   final String id;
   final String label;
   final IconData icon;
-
-  const PoiFacility(this.id, this.label, this.icon);
 
   static const List<PoiFacility> all = [
     PoiFacility('wc', 'WC', Icons.wc_outlined),

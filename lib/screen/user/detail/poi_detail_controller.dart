@@ -1,12 +1,16 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../../../core/haversine.dart';
-import '../../../core/theme_provider.dart';
+
 import '../../../core/error_reporter.dart';
+import '../../../core/haversine.dart';
+import '../../../core/place_product.dart';
+import '../../../core/theme_provider.dart';
+import '../../../data/place_products_repository.dart';
 
 /// State + side-effects untuk PoiDetailScreen — favorite, distance/duration,
 /// rating average, address, hours. UI lihat ini via AnimatedBuilder.
@@ -22,6 +26,8 @@ class PoiDetailController extends ChangeNotifier {
   String? _durationText; // e.g. "15 mnt"
   double _avgRating = 0.0;
   int _reviewCount = 0;
+  List<PlaceProduct> _products = [];
+  bool _isLoadingProducts = true;
 
   bool get isFavorite => _isFavorite;
   bool get isLoadingFavorite => _isLoadingFavorite;
@@ -29,6 +35,8 @@ class PoiDetailController extends ChangeNotifier {
   String? get durationText => _durationText;
   double get avgRating => _avgRating;
   int get reviewCount => _reviewCount;
+  List<PlaceProduct> get products => _products;
+  bool get isLoadingProducts => _isLoadingProducts;
 
   bool get isFeatured => place['is_featured'] == true;
   String? get address => place['alamat']?.toString();
@@ -76,6 +84,7 @@ class PoiDetailController extends ChangeNotifier {
       checkFavoriteStatus(),
       fetchDistance(),
       fetchReviewStats(),
+      fetchProducts(),
     ]);
   }
 
@@ -302,14 +311,37 @@ class PoiDetailController extends ChangeNotifier {
       ErrorReporter.reportCaught(e, s, 'poi_detail_controller:298');
     }
   }
+
+  // ═══════════════════════════════════════
+  // Product catalog
+  // ═══════════════════════════════════════
+
+  Future<void> fetchProducts() async {
+    try {
+      final rawId = place['id'];
+      final placeId = rawId is int ? rawId : int.tryParse('$rawId');
+      if (placeId == null) {
+        _isLoadingProducts = false;
+        notifyListeners();
+        return;
+      }
+      final repo = PlaceProductsRepository(Supabase.instance.client);
+      _products = await repo.fetchByPlace(placeId);
+    } catch (e) {
+      debugPrint('Error fetching place_products: $e');
+    } finally {
+      _isLoadingProducts = false;
+      notifyListeners();
+    }
+  }
 }
 
 /// Hasil jarak/durasi yang di-cache sebentar supaya buka ulang POI instan.
 class _CachedRoute {
+  _CachedRoute(this.distance, this.duration, this.at, {this.fromRoute = false});
+
   final String distance;
   final String duration;
   final DateTime at;
   final bool fromRoute;
-
-  _CachedRoute(this.distance, this.duration, this.at, {this.fromRoute = false});
 }

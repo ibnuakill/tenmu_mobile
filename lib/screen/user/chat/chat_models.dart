@@ -7,25 +7,24 @@ class ChatBotConfig {
 
 /// Satu pesan dalam percakapan chat.
 class ChatMessage {
+  ChatMessage({required this.text, required this.isUser, DateTime? time})
+    : time = time ?? DateTime.now();
   final String text;
   final bool isUser;
   final DateTime time;
-
-  ChatMessage({required this.text, required this.isUser, DateTime? time})
-    : time = time ?? DateTime.now();
 }
 
 /// Satu sesi percakapan chat (riwayat yang bisa dilihat user).
 class ChatSession {
-  final String id;
-  final DateTime updatedAt;
-  final List<ChatMessage> messages;
-
   ChatSession({
     required this.id,
     required this.updatedAt,
     required this.messages,
   });
+
+  final String id;
+  final DateTime updatedAt;
+  final List<ChatMessage> messages;
 
   /// Teks singkat sebagai judul sesi: pesan user pertama yang ada.
   String get preview {

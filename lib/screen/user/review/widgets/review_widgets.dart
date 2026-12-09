@@ -5,10 +5,10 @@ import '../../../../core/lucide_icons.dart';
 
 /// Deretan bintang (display only).
 class ReviewStarRow extends StatelessWidget {
+  const ReviewStarRow({super.key, required this.rating, required this.size});
+
   final int rating;
   final double size;
-
-  const ReviewStarRow({super.key, required this.rating, required this.size});
 
   @override
   Widget build(BuildContext context) {
@@ -28,14 +28,14 @@ class ReviewStarRow extends StatelessWidget {
 
 /// Ringkasan rata-rata bintang + jumlah ulasan.
 class ReviewAverageBadge extends StatelessWidget {
-  final double average;
-  final int totalReviews;
-
   const ReviewAverageBadge({
     super.key,
     required this.average,
     required this.totalReviews,
   });
+
+  final double average;
+  final int totalReviews;
 
   @override
   Widget build(BuildContext context) {
@@ -77,11 +77,6 @@ class ReviewAverageBadge extends StatelessWidget {
 
 /// Satu item review dengan menu edit/hapus (jika milik sendiri).
 class ReviewTile extends StatelessWidget {
-  final Map<String, dynamic> review;
-  final bool isOwn;
-  final VoidCallback? onEdit;
-  final VoidCallback? onDelete;
-
   const ReviewTile({
     super.key,
     required this.review,
@@ -89,6 +84,11 @@ class ReviewTile extends StatelessWidget {
     this.onEdit,
     this.onDelete,
   });
+
+  final Map<String, dynamic> review;
+  final bool isOwn;
+  final VoidCallback? onEdit;
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {

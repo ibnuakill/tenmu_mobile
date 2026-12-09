@@ -2,8 +2,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Error dari `admin-api` yang sudah ramah dibaca user.
 class AdminApiException implements Exception {
-  final String message;
   AdminApiException(this.message);
+  final String message;
 
   @override
   String toString() => message;

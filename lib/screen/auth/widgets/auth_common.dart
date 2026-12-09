@@ -70,23 +70,6 @@ class AuthPalette {
 
 /// Input field bergaya TenMu (dark) — dipakai di semua form auth.
 class AuthTextField extends StatelessWidget {
-  final TextEditingController controller;
-  final String label;
-  final String hint;
-  final IconData icon;
-  final bool obscure;
-  final Widget? suffixIcon;
-  final TextInputType? keyboardType;
-  final String? errorText;
-  final bool enabled;
-  final ValueChanged<String>? onChanged;
-  final TextCapitalization textCapitalization;
-  final TextInputAction textInputAction;
-  final void Function(String)? onSubmitted;
-  final List<String>? autofillHints;
-  final bool autofocus;
-  final int? maxLength;
-
   const AuthTextField({
     super.key,
     required this.controller,
@@ -106,6 +89,23 @@ class AuthTextField extends StatelessWidget {
     this.autofocus = false,
     this.maxLength,
   });
+
+  final TextEditingController controller;
+  final String label;
+  final String hint;
+  final IconData icon;
+  final bool obscure;
+  final Widget? suffixIcon;
+  final TextInputType? keyboardType;
+  final String? errorText;
+  final bool enabled;
+  final ValueChanged<String>? onChanged;
+  final TextCapitalization textCapitalization;
+  final TextInputAction textInputAction;
+  final void Function(String)? onSubmitted;
+  final List<String>? autofillHints;
+  final bool autofocus;
+  final int? maxLength;
 
   OutlineInputBorder _border(Color color, [double width = 1]) =>
       OutlineInputBorder(
@@ -159,14 +159,14 @@ class AuthTextField extends StatelessWidget {
 /// Checkbox syarat & ketentuan.
 /// Teks "Ketentuan Layanan" & "Kebijakan Privasi" bisa DIKLIK → muncul pop-up.
 class AuthTermsCheckbox extends StatefulWidget {
-  final bool value;
-  final ValueChanged<bool?>? onChanged;
-
   const AuthTermsCheckbox({
     super.key,
     required this.value,
     required this.onChanged,
   });
+
+  final bool value;
+  final ValueChanged<bool?>? onChanged;
 
   @override
   State<AuthTermsCheckbox> createState() => _AuthTermsCheckboxState();
@@ -284,15 +284,6 @@ class _AuthTermsCheckboxState extends State<AuthTermsCheckbox> {
 
 /// Tombol utama lebar penuh dengan status loading.
 class AuthPrimaryButton extends StatelessWidget {
-  final String label;
-  final String loadingLabel;
-  final bool isLoading;
-  final VoidCallback? onPressed;
-
-  /// Warna opsional; kalau null ikut palet tema aktif.
-  final Color? background;
-  final Color? foreground;
-
   const AuthPrimaryButton({
     super.key,
     required this.label,
@@ -302,6 +293,15 @@ class AuthPrimaryButton extends StatelessWidget {
     this.background,
     this.foreground,
   });
+
+  final String label;
+  final String loadingLabel;
+  final bool isLoading;
+  final VoidCallback? onPressed;
+
+  /// Warna opsional; kalau null ikut palet tema aktif.
+  final Color? background;
+  final Color? foreground;
 
   @override
   Widget build(BuildContext context) {
@@ -400,15 +400,15 @@ void showAuthSnack(BuildContext context, String msg, {bool isError = true}) {
 }
 
 class _AuthTopBanner extends StatefulWidget {
-  final String message;
-  final bool isError;
-  final VoidCallback onDismissed;
-
   const _AuthTopBanner({
     required this.message,
     required this.isError,
     required this.onDismissed,
   });
+
+  final String message;
+  final bool isError;
+  final VoidCallback onDismissed;
 
   @override
   State<_AuthTopBanner> createState() => _AuthTopBannerState();
@@ -525,7 +525,6 @@ Future<void> showAuthErrorDialog(
 }) {
   return showDialog(
     context: context,
-    barrierDismissible: true,
     builder: (ctx) {
       final p = AuthPalette.of(ctx);
       return Dialog(
@@ -630,17 +629,17 @@ Future<void> showAuthSuccessSheet(
 }
 
 class _SuccessSheet extends StatefulWidget {
-  final String title;
-  final String subtitle;
-  final Duration autoClose;
-  final VoidCallback onContinue;
-
   const _SuccessSheet({
     required this.title,
     required this.subtitle,
     required this.autoClose,
     required this.onContinue,
   });
+
+  final String title;
+  final String subtitle;
+  final Duration autoClose;
+  final VoidCallback onContinue;
 
   @override
   State<_SuccessSheet> createState() => _SuccessSheetState();

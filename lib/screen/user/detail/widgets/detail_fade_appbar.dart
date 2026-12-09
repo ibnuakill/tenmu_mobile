@@ -6,17 +6,6 @@ import '../../../../core/lucide_icons.dart';
 /// Floating appbar yang fade-in saat scroll.
 /// Ditampilkan oleh parent hanya kalau opacity > 0.
 class DetailFadeAppBar extends StatelessWidget {
-  final ThemeProvider theme;
-  final double opacity;
-  final double topPadding;
-  final String title;
-  final bool isFavorite;
-  final bool isLoadingFavorite;
-  final VoidCallback onBack;
-  final VoidCallback onTapFavorite;
-  final bool hasPhone;
-  final VoidCallback onWhatsApp;
-
   const DetailFadeAppBar({
     super.key,
     required this.theme,
@@ -30,6 +19,17 @@ class DetailFadeAppBar extends StatelessWidget {
     required this.hasPhone,
     required this.onWhatsApp,
   });
+
+  final ThemeProvider theme;
+  final double opacity;
+  final double topPadding;
+  final String title;
+  final bool isFavorite;
+  final bool isLoadingFavorite;
+  final VoidCallback onBack;
+  final VoidCallback onTapFavorite;
+  final bool hasPhone;
+  final VoidCallback onWhatsApp;
 
   @override
   Widget build(BuildContext context) {

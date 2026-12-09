@@ -357,15 +357,15 @@ class HelpCenterScreen extends StatelessWidget {
 }
 
 class _FaqTile extends StatelessWidget {
-  final String question;
-  final String answer;
-  final ThemeProvider theme;
-
   const _FaqTile({
     required this.question,
     required this.answer,
     required this.theme,
   });
+
+  final String question;
+  final String answer;
+  final ThemeProvider theme;
 
   @override
   Widget build(BuildContext context) {

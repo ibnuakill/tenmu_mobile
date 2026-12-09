@@ -5,14 +5,14 @@ import '../chat_models.dart';
 
 /// Bubble pesan chat (user kanan / bot kiri dengan avatar).
 class ChatMessageBubble extends StatelessWidget {
-  final ChatMessage message;
-  final ThemeProvider theme;
-
   const ChatMessageBubble({
     super.key,
     required this.message,
     required this.theme,
   });
+
+  final ChatMessage message;
+  final ThemeProvider theme;
 
   @override
   Widget build(BuildContext context) {
@@ -65,9 +65,10 @@ class ChatMessageBubble extends StatelessWidget {
 }
 
 class _Avatar extends StatelessWidget {
+  const _Avatar({required this.emoji, required this.theme});
+
   final String emoji;
   final ThemeProvider theme;
-  const _Avatar({required this.emoji, required this.theme});
 
   @override
   Widget build(BuildContext context) {
@@ -85,8 +86,9 @@ class _Avatar extends StatelessWidget {
 
 /// Indikator "AI sedang mengetik" (3 titik animasi statis).
 class ChatTypingIndicator extends StatelessWidget {
-  final ThemeProvider theme;
   const ChatTypingIndicator({super.key, required this.theme});
+
+  final ThemeProvider theme;
 
   @override
   Widget build(BuildContext context) {

@@ -1,8 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-
-import '../../core/theme_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/auth_rate_limit.dart';
@@ -267,8 +265,9 @@ class _EmailOtpScreenState extends State<EmailOtpScreen> {
                       errorText: _emailError,
                       enabled: !_isSending,
                       onChanged: (_) {
-                        if (_emailError != null)
+                        if (_emailError != null) {
                           setState(() => _emailError = null);
+                        }
                       },
                       onSubmitted: (_) => _sendCode(),
                     ),
@@ -291,8 +290,9 @@ class _EmailOtpScreenState extends State<EmailOtpScreen> {
                       enabled: !_isVerifying,
                       maxLength: 6,
                       onChanged: (_) {
-                        if (_codeError != null)
+                        if (_codeError != null) {
                           setState(() => _codeError = null);
+                        }
                       },
                       onSubmitted: (_) => _verifyCode(),
                     ),

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme_provider.dart';
-
 import 'auth_common.dart';
 
 /// Jenis dokumen legal.

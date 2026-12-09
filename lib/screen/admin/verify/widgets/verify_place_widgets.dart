@@ -20,12 +20,6 @@ const kShadow = BoxShadow(color: Color(0x0A000000), blurRadius: 12, offset: Offs
 
 // ── Tab Pending ──────────────────────────────────────────────
 class PendingTab extends StatelessWidget {
-  final List<Map<String, dynamic>> placesList;
-  final bool isLoading;
-  final Future<void> Function() onRefresh;
-  final Function(Map<String, dynamic>) onApprove;
-  final Function(Map<String, dynamic>, String) onReject;
-
   const PendingTab({
     super.key,
     required this.placesList,
@@ -34,6 +28,12 @@ class PendingTab extends StatelessWidget {
     required this.onApprove,
     required this.onReject,
   });
+
+  final List<Map<String, dynamic>> placesList;
+  final bool isLoading;
+  final Future<void> Function() onRefresh;
+  final Function(Map<String, dynamic>) onApprove;
+  final Function(Map<String, dynamic>, String) onReject;
 
   @override
   Widget build(BuildContext context) {
@@ -139,11 +139,6 @@ class PendingTab extends StatelessWidget {
 
 // ── Tab Verified ─────────────────────────────────────────────
 class VerifiedTab extends StatefulWidget {
-  final List<Map<String, dynamic>> placesList;
-  final bool isLoading;
-  final Future<void> Function() onRefresh;
-  final Future<void> Function(Map<String, dynamic>) onToggleFeatured;
-
   const VerifiedTab({
     super.key,
     required this.placesList,
@@ -151,6 +146,11 @@ class VerifiedTab extends StatefulWidget {
     required this.onRefresh,
     required this.onToggleFeatured,
   });
+
+  final List<Map<String, dynamic>> placesList;
+  final bool isLoading;
+  final Future<void> Function() onRefresh;
+  final Future<void> Function(Map<String, dynamic>) onToggleFeatured;
 
   @override
   State<VerifiedTab> createState() => VerifiedTabState();
@@ -278,16 +278,16 @@ class VerifiedTabState extends State<VerifiedTab> {
 
 // ── Tab Rejected ─────────────────────────────────────────────
 class RejectedTab extends StatelessWidget {
-  final List<Map<String, dynamic>> placesList;
-  final bool isLoading;
-  final Future<void> Function() onRefresh;
-
   const RejectedTab({
     super.key,
     required this.placesList,
     required this.isLoading,
     required this.onRefresh,
   });
+
+  final List<Map<String, dynamic>> placesList;
+  final bool isLoading;
+  final Future<void> Function() onRefresh;
 
   @override
   Widget build(BuildContext context) {
@@ -398,16 +398,16 @@ class RejectedTab extends StatelessWidget {
 
 // ── Place Card untuk Pending Tab ──────────────────────────────
 class PlaceCard extends StatelessWidget {
-  final Map<String, dynamic> place;
-  final VoidCallback onApprove;
-  final VoidCallback onReject;
-
   const PlaceCard({
     super.key,
     required this.place,
     required this.onApprove,
     required this.onReject,
   });
+
+  final Map<String, dynamic> place;
+  final VoidCallback onApprove;
+  final VoidCallback onReject;
 
   @override
   Widget build(BuildContext context) {

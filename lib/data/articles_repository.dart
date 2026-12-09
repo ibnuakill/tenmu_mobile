@@ -3,6 +3,7 @@
 /// Memusatkan semua akses tabel `articles`, `article_bookmarks`, dan bucket
 /// `article_covers` supaya provider/screen tidak menyentuh Supabase langsung.
 /// Write divalidasi lewat [verifiedWrite] → 0 baris berubah = exception.
+library;
 
 import 'dart:typed_data';
 
@@ -11,8 +12,8 @@ import '../core/article_category.dart';
 import 'write_helpers.dart';
 
 class ArticlesRepository {
-  final SupabaseClient _client;
   ArticlesRepository(this._client);
+  final SupabaseClient _client;
 
   /// Semua artikel (published) untuk list publik.
   Future<List<Map<String, dynamic>>> fetchPublished() async {

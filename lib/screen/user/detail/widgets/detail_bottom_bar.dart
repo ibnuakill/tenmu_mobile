@@ -6,11 +6,6 @@ import '../../../../core/lucide_icons.dart';
 
 /// Bottom action bar: slide-to-start thumb untuk membuka rute (atau state "lokasi belum ada").
 class DetailBottomActionBar extends StatefulWidget {
-  final ThemeProvider theme;
-  final double bottomPad;
-  final bool hasLocation;
-  final VoidCallback onRoute;
-
   const DetailBottomActionBar({
     super.key,
     required this.theme,
@@ -18,6 +13,11 @@ class DetailBottomActionBar extends StatefulWidget {
     required this.hasLocation,
     required this.onRoute,
   });
+
+  final ThemeProvider theme;
+  final double bottomPad;
+  final bool hasLocation;
+  final VoidCallback onRoute;
 
   @override
   State<DetailBottomActionBar> createState() => _DetailBottomActionBarState();
@@ -115,14 +115,6 @@ class _DetailBottomActionBarState extends State<DetailBottomActionBar> {
 }
 
 class _SlideToStart extends StatelessWidget {
-  final ThemeProvider theme;
-  final double dragPosition;
-  final bool isTriggered;
-  final bool isDragging;
-  final VoidCallback onDragStart;
-  final ValueChanged<double> onDragUpdate;
-  final ValueChanged<double> onDragEnd;
-
   const _SlideToStart({
     required this.theme,
     required this.dragPosition,
@@ -132,6 +124,14 @@ class _SlideToStart extends StatelessWidget {
     required this.onDragUpdate,
     required this.onDragEnd,
   });
+
+  final ThemeProvider theme;
+  final double dragPosition;
+  final bool isTriggered;
+  final bool isDragging;
+  final VoidCallback onDragStart;
+  final ValueChanged<double> onDragUpdate;
+  final ValueChanged<double> onDragEnd;
 
   static const double _thumbSize = 44.0;
 

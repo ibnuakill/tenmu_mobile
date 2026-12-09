@@ -11,12 +11,6 @@ import '../../../../core/articles_provider.dart';
 /// tidak menampilkan apa pun bila belum ada artikel atau masih memuat,
 /// supaya beranda tidak "melompat" saat data datang.
 class HomeArticlesStrip extends StatelessWidget {
-  final ThemeProvider theme;
-  final Color accent;
-  final ArticlesProvider provider;
-  final VoidCallback onSeeAll;
-  final void Function(Article article) onTapArticle;
-
   const HomeArticlesStrip({
     super.key,
     required this.theme,
@@ -25,6 +19,12 @@ class HomeArticlesStrip extends StatelessWidget {
     required this.onSeeAll,
     required this.onTapArticle,
   });
+
+  final ThemeProvider theme;
+  final Color accent;
+  final ArticlesProvider provider;
+  final VoidCallback onSeeAll;
+  final void Function(Article article) onTapArticle;
 
   static const int _maxCards = 8;
 
@@ -101,17 +101,17 @@ class HomeArticlesStrip extends StatelessWidget {
 }
 
 class _ArticleThumb extends StatelessWidget {
-  final Article article;
-  final ThemeProvider theme;
-  final Color accent;
-  final VoidCallback onTap;
-
   const _ArticleThumb({
     required this.article,
     required this.theme,
     required this.accent,
     required this.onTap,
   });
+
+  final Article article;
+  final ThemeProvider theme;
+  final Color accent;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {

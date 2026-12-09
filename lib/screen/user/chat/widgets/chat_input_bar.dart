@@ -6,12 +6,6 @@ import '../chat_ai_service.dart';
 
 /// Input bar chat: text field + tombol kirim (loading state).
 class ChatInputBar extends StatelessWidget {
-  final ThemeProvider theme;
-  final TextEditingController controller;
-  final bool isLoading;
-  final ValueChanged<String> onSend;
-  final VoidCallback onSendPressed;
-
   const ChatInputBar({
     super.key,
     required this.theme,
@@ -20,6 +14,12 @@ class ChatInputBar extends StatelessWidget {
     required this.onSend,
     required this.onSendPressed,
   });
+
+  final ThemeProvider theme;
+  final TextEditingController controller;
+  final bool isLoading;
+  final ValueChanged<String> onSend;
+  final VoidCallback onSendPressed;
 
   @override
   Widget build(BuildContext context) {

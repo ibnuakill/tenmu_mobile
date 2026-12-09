@@ -3,7 +3,7 @@ import '../../../../core/app_colors_light.dart';
 import '../../../../core/theme_provider.dart';
 
 /// Provider khusus admin — paksa light-mode agar sesuai desain Tenmu.
-final adminThemeProvider = ThemeProvider(forceDarkMode: false);
+final adminThemeProvider = ThemeProvider();
 
 // ── Tenmu Design System — Emerald Green Palette ──────────────────────────
 // Referensi: Gambar UI Tenmu (Light Mode)

@@ -3,6 +3,7 @@
 /// Menggabungkan read & write agar caller (provider, screens) tidak akses
 /// `Supabase.instance.client` langsung. Semua write memakai `verifiedWrite`
 /// → gagal cepat kalau 0 baris berubah.
+library;
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -10,8 +11,8 @@ import 'places_sort.dart';
 import 'write_helpers.dart';
 
 class PlacesRepository {
-  final SupabaseClient _client;
   PlacesRepository(this._client);
+  final SupabaseClient _client;
 
   /// Insert tempat baru (owner). Return id tempat yang dibuat.
   Future<int> insertPlace(Map<String, dynamic> payload) async {

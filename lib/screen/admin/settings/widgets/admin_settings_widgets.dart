@@ -14,8 +14,9 @@ const kShadow = BoxShadow(color: Color(0x0A000000), blurRadius: 12, offset: Offs
 
 // ── Info Card Admin ─────────────────────────────────────────────────────────
 class AdminInfoCard extends StatelessWidget {
-  final String email;
   const AdminInfoCard({super.key, required this.email});
+
+  final String email;
 
   @override
   Widget build(BuildContext context) {
@@ -75,8 +76,9 @@ class AdminInfoCard extends StatelessWidget {
 
 // ── Section label ────────────────────────────────────────────────────────────
 class SectionLabel extends StatelessWidget {
-  final String title;
   const SectionLabel({super.key, required this.title});
+
+  final String title;
 
   @override
   Widget build(BuildContext context) {
@@ -94,8 +96,9 @@ class SectionLabel extends StatelessWidget {
 
 // ── Container Card ───────────────────────────────────────────────────────────
 class SettingsCard extends StatelessWidget {
-  final List<Widget> children;
   const SettingsCard({super.key, required this.children});
+
+  final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
@@ -113,12 +116,6 @@ class SettingsCard extends StatelessWidget {
 
 // ── Nav Tile ─────────────────────────────────────────────────────────────────
 class SettingsNavTile extends StatelessWidget {
-  final IconData icon;
-  final Color iconColor;
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
-
   const SettingsNavTile({
     super.key,
     required this.icon,
@@ -127,6 +124,12 @@ class SettingsNavTile extends StatelessWidget {
     required this.subtitle,
     required this.onTap,
   });
+
+  final IconData icon;
+  final Color iconColor;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -153,13 +156,6 @@ class SettingsNavTile extends StatelessWidget {
 
 // ── Action Tile ──────────────────────────────────────────────────────────────
 class SettingsActionTile extends StatelessWidget {
-  final IconData icon;
-  final Color iconColor;
-  final String title;
-  final String subtitle;
-  final bool isLoading;
-  final VoidCallback onTap;
-
   const SettingsActionTile({
     super.key,
     required this.icon,
@@ -169,6 +165,13 @@ class SettingsActionTile extends StatelessWidget {
     this.isLoading = false,
     required this.onTap,
   });
+
+  final IconData icon;
+  final Color iconColor;
+  final String title;
+  final String subtitle;
+  final bool isLoading;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {

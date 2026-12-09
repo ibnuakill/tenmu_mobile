@@ -49,10 +49,10 @@ Future<void> showNotificationPopup(
 }
 
 class _NotifPopupCard extends StatefulWidget {
+  const _NotifPopupCard({required this.notification, this.onTap});
+
   final AppNotification notification;
   final VoidCallback? onTap;
-
-  const _NotifPopupCard({required this.notification, this.onTap});
 
   @override
   State<_NotifPopupCard> createState() => _NotifPopupCardState();

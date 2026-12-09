@@ -16,14 +16,6 @@ export '../data/places_sort.dart' show SortMode;
 /// per-query berfungsi (query berbeda = list berbeda, tak boleh berbagi cache).
 @immutable
 class PlaceQuery {
-  final String search; // lowercase, sudah di-trim
-  final List<String>
-  categories; // di-normalisasi (PoiCategory.normalizeCategory)
-  final SortMode sort;
-  final double? userLat;
-  final double? userLng;
-  final bool featured;
-
   const PlaceQuery({
     this.search = '',
     this.categories = const [],
@@ -32,6 +24,14 @@ class PlaceQuery {
     this.userLng,
     this.featured = false,
   });
+
+  final String search; // lowercase, sudah di-trim
+  final List<String>
+  categories; // di-normalisasi (PoiCategory.normalizeCategory)
+  final SortMode sort;
+  final double? userLat;
+  final double? userLng;
+  final bool featured;
 
   PlaceQuery copyWith({
     String? search,

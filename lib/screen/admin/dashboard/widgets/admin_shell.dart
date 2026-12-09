@@ -45,14 +45,14 @@ void openAdminProfile(BuildContext context) {
 // ═══════════════════════════════════════════════════════════════════════════════
 
 class IconRailSidebar extends StatelessWidget {
-  final int selectedIndex;
-  final ValueChanged<int> onSelect;
-
   const IconRailSidebar({
     super.key,
     required this.selectedIndex,
     required this.onSelect,
   });
+
+  final int selectedIndex;
+  final ValueChanged<int> onSelect;
 
   static const _navItems = [
     (0, Icons.grid_view_rounded, 'Dashboard'),
@@ -214,11 +214,6 @@ class AccountMenuButton extends StatelessWidget {
 // ═══════════════════════════════════════════════════════════════════════════════
 
 class AdminComingSoonPage extends StatelessWidget {
-  final String title;
-  final String description;
-  final IconData icon;
-  final List<String> items;
-
   const AdminComingSoonPage({
     super.key,
     required this.title,
@@ -241,6 +236,10 @@ class AdminComingSoonPage extends StatelessWidget {
       ],
     );
   }
+  final String title;
+  final String description;
+  final IconData icon;
+  final List<String> items;
 
   @override
   Widget build(BuildContext context) {

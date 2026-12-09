@@ -8,16 +8,6 @@ import '../../../../core/poi_category.dart';
 /// Modal sheet "Cari & Filter" yang dipakai home_screen.
 /// State lokal (query, kategori, sort) → di-push ke parent via callback.
 class HomeFilterSheet extends StatefulWidget {
-  final ThemeProvider theme;
-  final Color accent;
-  final String initialQuery;
-  final SortOption initialSort;
-  final Set<String> initialCategories;
-  final ValueChanged<String> onQueryChanged;
-  final ValueChanged<Set<String>> onCategoriesChanged;
-  final ValueChanged<SortOption> onSortChanged;
-  final VoidCallback onReset;
-
   const HomeFilterSheet({
     super.key,
     required this.theme,
@@ -30,6 +20,16 @@ class HomeFilterSheet extends StatefulWidget {
     required this.onSortChanged,
     required this.onReset,
   });
+
+  final ThemeProvider theme;
+  final Color accent;
+  final String initialQuery;
+  final SortOption initialSort;
+  final Set<String> initialCategories;
+  final ValueChanged<String> onQueryChanged;
+  final ValueChanged<Set<String>> onCategoriesChanged;
+  final ValueChanged<SortOption> onSortChanged;
+  final VoidCallback onReset;
 
   static Future<void> show(
     BuildContext context, {
@@ -208,11 +208,6 @@ class _HomeFilterSheetState extends State<HomeFilterSheet> {
 }
 
 class _SearchField extends StatefulWidget {
-  final ThemeProvider theme;
-  final Color accent;
-  final String initial;
-  final ValueChanged<String> onChanged;
-  final VoidCallback onClear;
   const _SearchField({
     required this.theme,
     required this.accent,
@@ -220,6 +215,12 @@ class _SearchField extends StatefulWidget {
     required this.onChanged,
     required this.onClear,
   });
+
+  final ThemeProvider theme;
+  final Color accent;
+  final String initial;
+  final ValueChanged<String> onChanged;
+  final VoidCallback onClear;
 
   @override
   State<_SearchField> createState() => _SearchFieldState();
@@ -285,7 +286,7 @@ class _SearchFieldState extends State<_SearchField> {
                 : null,
             border: InputBorder.none,
             isDense: true,
-            contentPadding: const EdgeInsets.symmetric(vertical: 0),
+            contentPadding: const EdgeInsets.symmetric(),
           ),
         ),
       ),
@@ -295,17 +296,17 @@ class _SearchFieldState extends State<_SearchField> {
 
 /// Section kategori: daftar 5 sektor (single-select, tanpa sub-kategori).
 class _CategorySection extends StatelessWidget {
-  final ThemeProvider theme;
-  final Color accent;
-  final Set<String> selectedCategories;
-  final ValueChanged<String> onToggleCategory;
-
   const _CategorySection({
     required this.theme,
     required this.accent,
     required this.selectedCategories,
     required this.onToggleCategory,
   });
+
+  final ThemeProvider theme;
+  final Color accent;
+  final Set<String> selectedCategories;
+  final ValueChanged<String> onToggleCategory;
 
   @override
   Widget build(BuildContext context) {

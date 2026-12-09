@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -70,7 +69,8 @@ class ErrorReporter {
       debugPrint('[ErrorReporter] versi app tidak terbaca: $e');
     }
     try {
-      _device = '${Platform.operatingSystem} ${Platform.operatingSystemVersion}';
+      _device =
+          '${Platform.operatingSystem} ${Platform.operatingSystemVersion}';
     } catch (e) {
       debugPrint('[ErrorReporter] info device tidak terbaca: $e');
     }

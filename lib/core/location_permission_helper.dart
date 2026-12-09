@@ -57,7 +57,7 @@ class LocationPermissionHelper {
       body:
           'GPS HP kamu masih nonaktif. Aktifkan lokasi dulu supaya $featureLabel bisa dipakai.',
       actionLabel: 'Aktifkan Sekarang',
-      onAction: () => Geolocator.openLocationSettings(),
+      onAction: Geolocator.openLocationSettings,
     );
   }
 
@@ -72,7 +72,7 @@ class LocationPermissionHelper {
       body:
           'Akses lokasi untuk $featureLabel sedang ditolak permanen. Aktifkan izin lokasi dari pengaturan aplikasi.',
       actionLabel: 'Buka Pengaturan',
-      onAction: () => Geolocator.openAppSettings(),
+      onAction: Geolocator.openAppSettings,
     );
   }
 

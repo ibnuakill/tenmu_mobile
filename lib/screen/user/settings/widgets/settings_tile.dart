@@ -4,13 +4,14 @@ import '../../../../core/lucide_icons.dart';
 
 /// Section header (uppercase tracking).
 class SettingsSectionHeader extends StatelessWidget {
-  final String title;
-  final ThemeProvider theme;
   const SettingsSectionHeader({
     super.key,
     required this.title,
     required this.theme,
   });
+
+  final String title;
+  final ThemeProvider theme;
 
   @override
   Widget build(BuildContext context) {
@@ -28,13 +29,14 @@ class SettingsSectionHeader extends StatelessWidget {
 
 /// Rounded surface card yang membungkus list of tiles.
 class SettingsCard extends StatelessWidget {
-  final ThemeProvider theme;
-  final List<Widget> children;
   const SettingsCard({
     super.key,
     required this.theme,
     required this.children,
   });
+
+  final ThemeProvider theme;
+  final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
@@ -58,9 +60,10 @@ class SettingsCard extends StatelessWidget {
 
 /// Standard leading icon chip (40x40, tinted background).
 class _LeadingIcon extends StatelessWidget {
+  const _LeadingIcon({required this.icon, required this.color});
+
   final String icon;
   final Color color;
-  const _LeadingIcon({required this.icon, required this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -78,14 +81,15 @@ class _LeadingIcon extends StatelessWidget {
 
 /// Reusable 2-line label (title + subtitle) yang dipake di banyak tile.
 class _TwoLineLabel extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final ThemeProvider theme;
   const _TwoLineLabel({
     required this.title,
     required this.subtitle,
     required this.theme,
   });
+
+  final String title;
+  final String subtitle;
+  final ThemeProvider theme;
 
   @override
   Widget build(BuildContext context) {
@@ -112,14 +116,6 @@ class _TwoLineLabel extends StatelessWidget {
 
 /// Switch tile (icon + label + switch.adaptive).
 class SettingsSwitchTile extends StatelessWidget {
-  final String icon;
-  final Color iconColor;
-  final String title;
-  final String subtitle;
-  final bool value;
-  final ValueChanged<bool> onChanged;
-  final ThemeProvider theme;
-
   const SettingsSwitchTile({
     super.key,
     required this.icon,
@@ -130,6 +126,14 @@ class SettingsSwitchTile extends StatelessWidget {
     required this.onChanged,
     required this.theme,
   });
+
+  final String icon;
+  final Color iconColor;
+  final String title;
+  final String subtitle;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+  final ThemeProvider theme;
 
   @override
   Widget build(BuildContext context) {
@@ -160,13 +164,6 @@ class SettingsSwitchTile extends StatelessWidget {
 
 /// Navigation tile (icon + label + chevron).
 class SettingsNavTile extends StatelessWidget {
-  final String icon;
-  final Color iconColor;
-  final String title;
-  final String subtitle;
-  final ThemeProvider theme;
-  final VoidCallback onTap;
-
   const SettingsNavTile({
     super.key,
     required this.icon,
@@ -176,6 +173,13 @@ class SettingsNavTile extends StatelessWidget {
     required this.theme,
     required this.onTap,
   });
+
+  final String icon;
+  final Color iconColor;
+  final String title;
+  final String subtitle;
+  final ThemeProvider theme;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -205,14 +209,6 @@ class SettingsNavTile extends StatelessWidget {
 
 /// Action tile (icon + label, no trailing widget — bisa loading).
 class SettingsActionTile extends StatelessWidget {
-  final String icon;
-  final Color iconColor;
-  final String title;
-  final String subtitle;
-  final bool isLoading;
-  final ThemeProvider theme;
-  final VoidCallback onTap;
-
   const SettingsActionTile({
     super.key,
     required this.icon,
@@ -223,6 +219,14 @@ class SettingsActionTile extends StatelessWidget {
     required this.theme,
     required this.onTap,
   });
+
+  final String icon;
+  final Color iconColor;
+  final String title;
+  final String subtitle;
+  final bool isLoading;
+  final ThemeProvider theme;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -260,13 +264,6 @@ class SettingsActionTile extends StatelessWidget {
 
 /// Dropdown / picker tile (icon + label + expand_more).
 class SettingsDropdownTile extends StatelessWidget {
-  final String icon;
-  final Color iconColor;
-  final String title;
-  final String subtitle;
-  final ThemeProvider theme;
-  final VoidCallback onTap;
-
   const SettingsDropdownTile({
     super.key,
     required this.icon,
@@ -276,6 +273,13 @@ class SettingsDropdownTile extends StatelessWidget {
     required this.theme,
     required this.onTap,
   });
+
+  final String icon;
+  final Color iconColor;
+  final String title;
+  final String subtitle;
+  final ThemeProvider theme;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -305,11 +309,6 @@ class SettingsDropdownTile extends StatelessWidget {
 
 /// Single selectable row di dalam bottom sheet (untuk unit picker dll.).
 class SettingsPickerOption extends StatelessWidget {
-  final String title;
-  final bool isSelected;
-  final ThemeProvider theme;
-  final VoidCallback onTap;
-
   const SettingsPickerOption({
     super.key,
     required this.title,
@@ -317,6 +316,11 @@ class SettingsPickerOption extends StatelessWidget {
     required this.theme,
     required this.onTap,
   });
+
+  final String title;
+  final bool isSelected;
+  final ThemeProvider theme;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -350,15 +354,16 @@ class SettingsPickerOption extends StatelessWidget {
 
 /// Bottom sheet container standar untuk picker (drag handle + title).
 class PickerBottomSheet extends StatelessWidget {
-  final String title;
-  final ThemeProvider theme;
-  final List<Widget> options;
   const PickerBottomSheet({
     super.key,
     required this.title,
     required this.theme,
     required this.options,
   });
+
+  final String title;
+  final ThemeProvider theme;
+  final List<Widget> options;
 
   @override
   Widget build(BuildContext context) {

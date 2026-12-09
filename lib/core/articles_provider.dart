@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../data/articles_repository.dart';
-import '../core/article_models.dart';
 import '../core/article_category.dart';
+import '../core/article_models.dart';
+import '../data/articles_repository.dart';
 
 /// Provider untuk state artikel Portal UMKM Cirebon.
 ///
@@ -10,6 +10,13 @@ import '../core/article_category.dart';
 /// lewat `Supabase.instance.client`. Channel realtime tetap di sini karena
 /// sifatnya infrastruktur, bukan query.
 class ArticlesProvider extends ChangeNotifier {
+
+  /// [repo] bisa di-inject untuk test; default pakai client global.
+  ArticlesProvider({ArticlesRepository? repo})
+      : _repo = repo ?? ArticlesRepository(Supabase.instance.client) {
+    _initRealtime();
+    _loadBookmarks();
+  }
   final ArticlesRepository _repo;
   final SupabaseClient _client = Supabase.instance.client;
 
@@ -41,13 +48,6 @@ class ArticlesProvider extends ChangeNotifier {
       _selectedKecamatan != null ||
       _searchQuery.isNotEmpty;
 
-  /// [repo] bisa di-inject untuk test; default pakai client global.
-  ArticlesProvider({ArticlesRepository? repo})
-      : _repo = repo ?? ArticlesRepository(Supabase.instance.client) {
-    _initRealtime();
-    _loadBookmarks();
-  }
-
   @override
   void dispose() {
     _realtimeChannel?.unsubscribe();
@@ -62,9 +62,7 @@ class ArticlesProvider extends ChangeNotifier {
           event: PostgresChangeEvent.all,
           schema: 'public',
           table: 'articles',
-          callback: (payload) {
-            _handleRealtimeChange(payload);
-          },
+          callback: _handleRealtimeChange,
         )
         .subscribe();
   }

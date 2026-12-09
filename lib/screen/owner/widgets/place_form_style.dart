@@ -8,8 +8,8 @@ import '../../../core/theme_provider.dart';
 /// gelap saat dark mode, terang saat light mode. Jangan tulis `AppColors.*`
 /// langsung di sini — itu mengunci form ke palet gelap.
 class PlaceFormStyle {
-  final ThemeProvider _t;
   const PlaceFormStyle._(this._t);
+  final ThemeProvider _t;
 
   /// Palet sesuai tema aktif (ikut rebuild saat tema di-toggle).
   static PlaceFormStyle of(BuildContext context) =>
@@ -70,14 +70,14 @@ class PlaceFormStyle {
 
 /// Judul besar + subjudul, persis pola header Login/Register.
 class PlaceFormHeader extends StatelessWidget {
-  final String title;
-  final String subtitle;
-
   const PlaceFormHeader({
     super.key,
     required this.title,
     required this.subtitle,
   });
+
+  final String title;
+  final String subtitle;
 
   @override
   Widget build(BuildContext context) {
@@ -110,16 +110,16 @@ class PlaceFormHeader extends StatelessWidget {
 
 /// Kartu pengelompokan field dengan judul kecil di atasnya.
 class PlaceSection extends StatelessWidget {
-  final String title;
-  final IconData icon;
-  final Widget child;
-
   const PlaceSection({
     super.key,
     required this.title,
     required this.icon,
     required this.child,
   });
+
+  final String title;
+  final IconData icon;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
@@ -160,11 +160,6 @@ class PlaceSection extends StatelessWidget {
 
 /// Tombol utama hijau — sama dengan tombol "Masuk"/"Daftar" di halaman auth.
 class PlacePrimaryButton extends StatelessWidget {
-  final String label;
-  final IconData? icon;
-  final bool loading;
-  final VoidCallback? onPressed;
-
   const PlacePrimaryButton({
     super.key,
     required this.label,
@@ -172,6 +167,11 @@ class PlacePrimaryButton extends StatelessWidget {
     this.loading = false,
     required this.onPressed,
   });
+
+  final String label;
+  final IconData? icon;
+  final bool loading;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -225,11 +225,6 @@ class PlacePrimaryButton extends StatelessWidget {
 
 /// Tombol sekunder bergaris (mis. "Peta Manual", "Upload Foto").
 class PlaceSecondaryButton extends StatelessWidget {
-  final String label;
-  final IconData icon;
-  final bool loading;
-  final VoidCallback? onPressed;
-
   const PlaceSecondaryButton({
     super.key,
     required this.label,
@@ -237,6 +232,11 @@ class PlaceSecondaryButton extends StatelessWidget {
     this.loading = false,
     required this.onPressed,
   });
+
+  final String label;
+  final IconData icon;
+  final bool loading;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {

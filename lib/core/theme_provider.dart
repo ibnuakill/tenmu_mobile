@@ -4,9 +4,6 @@ import 'app_colors.dart';
 import 'app_colors_light.dart';
 
 class ThemeProvider extends ChangeNotifier {
-  bool _isDarkMode = false;
-  final bool _forceDark;
-  static const String _themeKey = 'isDarkMode';
 
   /// [forceDarkMode] — jika true, selalu dark mode (abaikan SharedPreferences).
   /// Dipakai untuk admin section yang tidak boleh light mode.
@@ -18,6 +15,9 @@ class ThemeProvider extends ChangeNotifier {
       _loadTheme();
     }
   }
+  bool _isDarkMode = false;
+  final bool _forceDark;
+  static const String _themeKey = 'isDarkMode';
 
   bool get isDarkMode => _forceDark ? true : _isDarkMode;
 
