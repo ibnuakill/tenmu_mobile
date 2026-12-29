@@ -35,6 +35,22 @@ enum TravelMode {
   };
 }
 
+/// Satu opsi rute dari OSRM (rute utama atau rute alternatif).
+class RouteOption {
+  const RouteOption({
+    required this.points,
+    required this.distanceM,
+    required this.durationS,
+  });
+
+  final List<LatLng> points;
+  final double distanceM;
+  final double durationS;
+
+  double get distanceKm => distanceM / 1000;
+  int get durationMins => (durationS / 60).round();
+}
+
 /// Owns all non-widget state: position, route, markers, GPS stream,
 /// compass, arrival, reroute. Notifies on changes that need rebuild.
 class RouteMapController extends ChangeNotifier {
@@ -63,6 +79,9 @@ class RouteMapController extends ChangeNotifier {
   // --- GPS & route ---
   Position? currentPosition;
   List<LatLng> routePoints = [];
+  /// Semua opsi rute dari OSRM (index 0 = tercepat). Kosong = fallback.
+  List<RouteOption> routeOptions = [];
+  int selectedRouteIndex = 0;
   double? distanceInKm;
   int? estimatedTimeInMins;
   double _currentSpeedMs = 0.0;
@@ -213,20 +232,15 @@ class RouteMapController extends ChangeNotifier {
   }
 
   Future<void> _fetchRouteOrFallback(Position position) async {
-    final result = await fetchRoute(position);
-    if (result != null) {
-      final (points, distanceMeters, durationSeconds) = result;
-      routePoints = points;
-      osrmTotalDistance = distanceMeters;
+    final options = await fetchRoutes(position);
+    if (options != null && options.isNotEmpty) {
       originalStraightDistance = Geolocator.distanceBetween(
-        currentPosition!.latitude,
-        currentPosition!.longitude,
+        position.latitude,
+        position.longitude,
         destinationLat!,
         destinationLng!,
       );
-      distanceInKm = distanceMeters / 1000;
-      estimatedTimeInMins = (durationSeconds / 60).round();
-      useFallback = false;
+      _applyRouteOptions(options);
       isLoading = false;
       hasArrived = false;
     } else {
@@ -235,13 +249,57 @@ class RouteMapController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<(List<LatLng> points, double distanceM, double durationS)?> fetchRoute(
+  /// Terapkan daftar opsi rute. Opsi tercepat (index 0) jadi pilihan aktif.
+  void _applyRouteOptions(List<RouteOption> options) {
+    routeOptions = options;
+    selectedRouteIndex = 0;
+    _applyRouteOption(options.first);
+  }
+
+  void _applyRouteOption(RouteOption option) {
+    routePoints = option.points;
+    osrmTotalDistance = option.distanceM;
+    distanceInKm = option.distanceKm;
+    estimatedTimeInMins = option.durationMins;
+    useFallback = false;
+  }
+
+  /// Ganti rute aktif (chip rute di bottom sheet / tap garis rute di peta).
+  /// Jarak, waktu, dan polyline ikut berubah.
+  void selectRoute(int index) {
+    if (index < 0 || index >= routeOptions.length) return;
+    if (index == selectedRouteIndex) return;
+    selectedRouteIndex = index;
+    _applyRouteOption(routeOptions[index]);
+    hasArrived = false;
+    notifyListeners();
+  }
+
+  /// Ambil rute dari OSRM. `alternatives=3` bikin OSRM ikut kirim rute
+  /// alternatif kalau ada. Hasil diurut tercepat dulu (index 0).
+  /// Kalau OSRM cuma punya 1 rute, ya cuma 1 — tidak dikarang rute via.
+  Future<List<RouteOption>?> fetchRoutes(
     Position position, {
     int retry = 1,
   }) async {
     if (destinationLat == null || destinationLng == null) return null;
+    final origin = LatLng(position.latitude, position.longitude);
+    final dest = LatLng(destinationLat!, destinationLng!);
 
+    final options = await _requestRoutes([origin, dest], retry: retry);
+    if (options.isEmpty) return null;
+    return options;
+  }
+
+  /// Satu request OSRM untuk daftar waypoint. Kosong = semua server gagal.
+  Future<List<RouteOption>> _requestRoutes(
+    List<LatLng> waypoints, {
+    int retry = 1,
+  }) async {
     const servers = <String>['https://router.project-osrm.org/route/v1', ''];
+    final coords = waypoints
+        .map((p) => '${p.longitude},${p.latitude}')
+        .join(';');
 
     for (int i = 0; i < servers.length; i++) {
       final baseUrl = i == 1 ? 'https://routing.openstreetmap.de' : servers[i];
@@ -249,35 +307,68 @@ class RouteMapController extends ChangeNotifier {
       for (int attempt = 0; attempt <= retry; attempt++) {
         try {
           final url = Uri.parse(
-            '$profile/'
-            '${position.longitude},${position.latitude};'
-            '$destinationLng,$destinationLat'
-            '?geometries=geojson&overview=full',
+            '$profile/$coords'
+            '?geometries=geojson&overview=full&alternatives=3',
           );
           final response = await http
               .get(url)
               .timeout(const Duration(seconds: 6));
-          if (response.statusCode == 200) {
-            final data = json.decode(response.body);
-            final code = data['code'] as String?;
-            if (code != 'Ok') continue;
-            final routes = data['routes'] as List;
-            if (routes.isEmpty) continue;
-            final route = routes[0] as Map<String, dynamic>;
+          if (response.statusCode != 200) continue;
+          final data = json.decode(response.body);
+          if ((data['code'] as String?) != 'Ok') continue;
+          final rawRoutes = (data['routes'] as List?) ?? const [];
+          final parsed = <RouteOption>[];
+          for (final raw in rawRoutes) {
+            final route = raw as Map<String, dynamic>;
             final geometry = route['geometry']['coordinates'] as List;
-            final points = geometry
-                .map((c) => LatLng(c[1] as double, c[0] as double))
-                .toList();
-            final distance = (route['distance'] as num).toDouble();
-            final duration = (route['duration'] as num).toDouble();
-            return (points, distance, duration);
+            if (geometry.length < 2) continue;
+            parsed.add(
+              RouteOption(
+                points: geometry
+                    .map(
+                      (c) => LatLng(
+                        (c[1] as num).toDouble(),
+                        (c[0] as num).toDouble(),
+                      ),
+                    )
+                    .toList(),
+                distanceM: (route['distance'] as num).toDouble(),
+                durationS: (route['duration'] as num).toDouble(),
+              ),
+            );
           }
+          if (parsed.isEmpty) continue;
+          parsed.sort((a, b) => a.durationS.compareTo(b.durationS));
+          // Buang alternatif yang cuma muter balik / memutar jauh.
+          final best = parsed.first;
+          parsed.removeWhere(
+            (o) =>
+                o.distanceM > best.distanceM * 1.8 ||
+                o.durationS > best.durationS * 2.0,
+          );
+          // OSRM kadang kirim geometri kembar — buang biar chip tidak dobel.
+          final unique = <RouteOption>[];
+          for (final o in parsed) {
+            if (unique.any((u) => _sameGeometry(u.points, o.points))) continue;
+            unique.add(o);
+          }
+          return unique;
         } catch (e, s) {
-          ErrorReporter.reportCaught(e, s, 'route_map_controller:264');
+          ErrorReporter.reportCaught(e, s, 'route_map_controller:_requestRoutes');
         }
       }
     }
-    return null;
+    return const [];
+  }
+
+  /// Geometri dianggap sama kalau jumlah titik sama dan ujung-ujungnya dekat.
+  bool _sameGeometry(List<LatLng> a, List<LatLng> b) {
+    if (a.length != b.length) return false;
+    const eps = 1e-5;
+    return (a.first.latitude - b.first.latitude).abs() < eps &&
+        (a.first.longitude - b.first.longitude).abs() < eps &&
+        (a.last.latitude - b.last.latitude).abs() < eps &&
+        (a.last.longitude - b.last.longitude).abs() < eps;
   }
 
   void applyFallbackRoute(Position position) {
@@ -289,6 +380,8 @@ class RouteMapController extends ChangeNotifier {
       destinationLng!,
     );
     currentPosition = position;
+    routeOptions = [];
+    selectedRouteIndex = 0;
     routePoints = [
       LatLng(position.latitude, position.longitude),
       LatLng(destinationLat!, destinationLng!),
@@ -316,6 +409,7 @@ class RouteMapController extends ChangeNotifier {
         Geolocator.getPositionStream(locationSettings: settings).listen((p) {
           currentPosition = p;
           _currentSpeedMs = p.speed;
+          _syncCurrentMarker();
 
           if (destinationLat == null ||
               destinationLng == null ||
@@ -344,10 +438,19 @@ class RouteMapController extends ChangeNotifier {
               .round();
 
           if (!useFallback && routePoints.length > 1) {
-            final deviation = distanceToRoute(
-              LatLng(p.latitude, p.longitude),
-              routePoints,
-            );
+            final here = LatLng(p.latitude, p.longitude);
+            // Off-route hanya kalau posisi jauh dari SEMUA opsi rute —
+            // kalau user pilih rute alternatif, rute itu juga dihitung.
+            var deviation = distanceToRoute(here, routePoints);
+            if (routeOptions.length > 1) {
+              for (var i = 0; i < routeOptions.length; i++) {
+                if (i == selectedRouteIndex) continue;
+                final pts = routeOptions[i].points;
+                if (pts.length < 2) continue;
+                final d = distanceToRoute(here, pts);
+                if (d < deviation) deviation = d;
+              }
+            }
             final now = DateTime.now();
             if (deviation > _rerouteThresholdM &&
                 now.difference(_lastReroute) > _rerouteCooldown) {
@@ -408,13 +511,15 @@ class RouteMapController extends ChangeNotifier {
   Future<void> _doReroute(Position p) async {
     _isRerouting = true;
     if (!useFallback) {
-      final result = await fetchRoute(p);
-      if (result != null) {
-        final (points, distanceMeters, durationSeconds) = result;
-        routePoints = points;
-        osrmTotalDistance = distanceMeters;
-        distanceInKm = distanceMeters / 1000;
-        estimatedTimeInMins = (durationSeconds / 60).round();
+      final options = await fetchRoutes(p);
+      if (options != null && options.isNotEmpty) {
+        originalStraightDistance = Geolocator.distanceBetween(
+          p.latitude,
+          p.longitude,
+          destinationLat!,
+          destinationLng!,
+        );
+        _applyRouteOptions(options);
         hasArrived = false;
         _isRerouting = false;
         notifyListeners();
@@ -439,21 +544,15 @@ class RouteMapController extends ChangeNotifier {
       notifyListeners();
       return;
     }
-    final result = await fetchRoute(currentPosition!);
-    if (result != null) {
-      final (points, distanceMeters, durationSeconds) = result;
-      routePoints = points;
-      osrmTotalDistance = distanceMeters;
+    final options = await fetchRoutes(currentPosition!);
+    if (options != null && options.isNotEmpty) {
       originalStraightDistance = Geolocator.distanceBetween(
         currentPosition!.latitude,
         currentPosition!.longitude,
         destinationLat!,
         destinationLng!,
       );
-      distanceInKm = distanceMeters / 1000;
-      estimatedTimeInMins = ((distanceMeters / 1000) / travelMode.speedKmh * 60)
-          .round();
-      useFallback = false;
+      _applyRouteOptions(options);
       isLoading = false;
       hasArrived = false;
       notifyListeners();
@@ -495,6 +594,8 @@ class RouteMapController extends ChangeNotifier {
   void closeRoute() {
     isShowingRoute = false;
     routePoints = [];
+    routeOptions = [];
+    selectedRouteIndex = 0;
     hasArrived = false;
     notifyListeners();
   }
@@ -541,8 +642,40 @@ class RouteMapController extends ChangeNotifier {
       if (diff.abs() < 1.0) return;
       compassHeading = (compassHeading + diff * 0.15) % 360;
       if (compassHeading < 0) compassHeading += 360;
-      // Update marker saja, tidak notifyListeners (avoid full rebuild @ 60Hz).
+      // Rotate marker langsung (tanpa notifyListeners → hindari rebuild 60Hz).
+      _syncCurrentMarker();
     });
+  }
+
+  bool _syncingMarker = false;
+  DateTime _lastMarkerSync = DateTime(2000);
+
+  /// Geser + putar panah posisi sekarang mengikuti GPS/kompas.
+  Future<void> _syncCurrentMarker() async {
+    final c = mapController;
+    final symbol = currentPosSymbol;
+    final pos = currentPosition;
+    if (c == null || symbol == null || pos == null || _syncingMarker) return;
+    final now = DateTime.now();
+    if (now.difference(_lastMarkerSync) < const Duration(milliseconds: 80)) {
+      return;
+    }
+    _lastMarkerSync = now;
+    _syncingMarker = true;
+    try {
+      final heading = currentSpeedKmh > 3.0 ? pos.heading : compassHeading;
+      await c.updateSymbol(
+        symbol,
+        SymbolOptions(
+          geometry: LatLng(pos.latitude, pos.longitude),
+          iconRotate: heading,
+        ),
+      );
+    } catch (e, s) {
+      ErrorReporter.reportCaught(e, s, 'route_map_controller:_syncMarker');
+    } finally {
+      _syncingMarker = false;
+    }
   }
 
   // ═══════════════════════════════════════════

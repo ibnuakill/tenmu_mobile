@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/poi_image_helper.dart';
 import '../../../core/theme_provider.dart';
@@ -101,6 +102,51 @@ class _PoiDetailScreenState extends State<PoiDetailScreen>
     }
   }
 
+  Future<void> _sharePlace(ThemeProvider theme) async {
+    final name = _ctrl.placeName;
+    final buffer = StringBuffer(name);
+    final category = _ctrl.category;
+    if (category != null) buffer.write('\nKategori: $category');
+    final address = _ctrl.address;
+    if (address != null && address.isNotEmpty) {
+      buffer.write('\nAlamat: $address');
+    }
+    final id = widget.place['id']?.toString();
+    if (id != null && id.isNotEmpty) {
+      // Halaman redirect di GitHub Pages (link https bisa di-tap di WhatsApp):
+      // coba buka tenmu://place/<id>, kalau app belum terpasang arahkan ke
+      // halaman unduh APK TenMu.
+      buffer.write(
+        '\nBuka di TenMu: https://ibnuakill.github.io/tenmu_lp/place/?id=$id',
+      );
+    }
+    buffer.write('\n\nDibagikan dari aplikasi TenMu');
+
+    // iPad butuh titik jangkar popover share sheet.
+    final box = context.findRenderObject() as RenderBox?;
+    final origin = box != null && box.hasSize
+        ? box.localToGlobal(Offset.zero) & box.size
+        : null;
+
+    try {
+      await SharePlus.instance.share(
+        ShareParams(
+          text: buffer.toString(),
+          subject: name,
+          sharePositionOrigin: origin,
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Gagal membagikan: $e'),
+          backgroundColor: theme.snackError,
+        ),
+      );
+    }
+  }
+
   void _goToRoute() {
     if (!_ctrl.hasLocation) return;
     final lat = _ctrl.lat;
@@ -155,6 +201,7 @@ class _PoiDetailScreenState extends State<PoiDetailScreen>
                         onTapFavorite: _ctrl.toggleFavorite,
                         hasPhone: _ctrl.hasPhone,
                         onWhatsApp: () => _launchWhatsApp(theme),
+                        onShare: () => _sharePlace(theme),
                         onShowImagePreview: (i) => DetailImagePreview.show(
                           context,
                           imageUrls: imageUrls,
@@ -220,6 +267,7 @@ class _PoiDetailScreenState extends State<PoiDetailScreen>
                       onTapFavorite: _ctrl.toggleFavorite,
                       hasPhone: _ctrl.hasPhone,
                       onWhatsApp: () => _launchWhatsApp(theme),
+                      onShare: () => _sharePlace(theme),
                     ),
                   ),
                 Positioned(

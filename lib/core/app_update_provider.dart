@@ -63,14 +63,21 @@ class AppUpdateProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      _downloadedApk = await _service.downloadApk(
-        version,
-        onProgress: (value) {
-          _progress = value;
-          notifyListeners();
-        },
-      );
+      final existing = _downloadedApk;
+      if (existing == null || !await existing.exists()) {
+        _downloadedApk = await _service.downloadApk(
+          version,
+          onProgress: (value) {
+            _progress = value;
+            notifyListeners();
+          },
+        );
+      }
       _status = UpdateStatus.ready;
+      notifyListeners();
+      // Langsung buka installer — tidak perlu tap "Pasang Sekarang" lagi.
+      await installUpdate();
+      return;
     } catch (e) {
       _errorMessage = e.toString();
       _status = UpdateStatus.failed;

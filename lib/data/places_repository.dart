@@ -56,6 +56,18 @@ class PlacesRepository {
     );
   }
 
+  /// Ambil satu tempat untuk deep link share (`tenmu://place/<id>`).
+  /// Pakai view `places_with_ratings` supaya kolom rating ikut seperti list.
+  Future<Map<String, dynamic>?> fetchById(String id) async {
+    final res = await _client
+        .from('places_with_ratings')
+        .select()
+        .eq('id', id)
+        .maybeSingle()
+        .timeout(const Duration(seconds: 15));
+    return res;
+  }
+
   /// Fetch featured (verified + featured) untuk carousel home.
   ///
   /// Filter harus sama dengan yang dipakai provider: `verification_status =

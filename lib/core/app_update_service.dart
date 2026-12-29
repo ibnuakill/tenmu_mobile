@@ -108,25 +108,44 @@ class AppUpdateService {
     final target = File('${dir.path}/tenmu-${version.versionName}.apk');
 
     final request = http.Request('GET', Uri.parse(url));
-    final response = await http.Client().send(request);
+    final client = http.Client();
+    try {
+      final response = await client.send(request);
 
-    if (response.statusCode != 200) {
-      throw Exception('Gagal mengunduh update (HTTP ${response.statusCode}).');
+      if (response.statusCode != 200) {
+        throw Exception('Gagal mengunduh update (HTTP ${response.statusCode}).');
+      }
+
+      final total = response.contentLength ?? version.apkSize;
+      var received = 0;
+
+      final sink = target.openWrite();
+      await for (final chunk in response.stream) {
+        received += chunk.length;
+        sink.add(chunk);
+        if (total > 0) onProgress?.call((received / total).clamp(0.0, 1.0));
+      }
+      await sink.flush();
+      await sink.close();
+
+      // APK terpotong/rusak bikin Android bilang "masalah saat mengurai paket".
+      // Cek header ZIP (PK) dan panjang file sebelum diserahkan ke installer.
+      final head = await target.openRead(0, 2).first;
+      final isZip = head.length == 2 && head[0] == 0x50 && head[1] == 0x4b;
+      if (!isZip || received == 0 || (total > 0 && received != total)) {
+        try {
+          await target.delete();
+        } catch (_) {}
+        throw Exception(
+          'File update rusak (${received ~/ 1024} KB dari ${total ~/ 1024} KB). '
+          'Coba unduh lagi.',
+        );
+      }
+
+      return target;
+    } finally {
+      client.close();
     }
-
-    final total = response.contentLength ?? version.apkSize;
-    var received = 0;
-
-    final sink = target.openWrite();
-    await for (final chunk in response.stream) {
-      received += chunk.length;
-      sink.add(chunk);
-      if (total > 0) onProgress?.call((received / total).clamp(0.0, 1.0));
-    }
-    await sink.flush();
-    await sink.close();
-
-    return target;
   }
 
   /// Membuka installer Android untuk file APK yang sudah diunduh.

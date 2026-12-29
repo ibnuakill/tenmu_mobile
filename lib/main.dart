@@ -18,9 +18,11 @@ import 'package:tenmu/core/notification_service.dart';
 import 'package:tenmu/core/places_provider.dart';
 import 'package:tenmu/core/theme_provider.dart';
 import 'package:tenmu/core/widgets/update_gate.dart';
+import 'package:tenmu/data/places_repository.dart';
 import 'package:tenmu/screen/auth/auth_gate.dart';
 import 'package:tenmu/screen/auth/forgot_password_screen.dart';
 import 'package:tenmu/screen/splash/animated_splash_screen.dart';
+import 'package:tenmu/screen/user/detail/poi_detail_screen.dart';
 
 import 'platform/desktop.dart' if (dart.library.js_interop) 'platform/web.dart';
 
@@ -123,7 +125,49 @@ Future<void> _handleDeepLink(Uri uri) async {
     } catch (e, s) {
       ErrorReporter.reportCaught(e, s, 'deepLink.session');
     }
+    return;
   }
+  // Share tempat: tenmu://place/<id> → buka detail POI.
+  if (uri.scheme == 'tenmu' && uri.host == 'place') {
+    final id = uri.pathSegments.isNotEmpty
+        ? uri.pathSegments.first
+        : uri.queryParameters['id'];
+    if (id != null && id.isNotEmpty) {
+      await _openSharedPlace(id);
+    }
+  }
+}
+
+/// Root navigator — dipakai deep link untuk push halaman detail dari luar
+/// widget tree.
+final GlobalKey<NavigatorState> appNavigatorKey = GlobalKey<NavigatorState>();
+
+Future<void> _openSharedPlace(String id) async {
+  // Tunggu splash selesai; kalau tidak, pushReplacement splash menimpa route
+  // detail yang baru di-push (cold start).
+  await AnimatedSplashScreen.whenDone;
+  final nav = await _waitForNavigator();
+  if (nav == null) return;
+  try {
+    final place = await PlacesRepository(
+      Supabase.instance.client,
+    ).fetchById(id);
+    if (place == null) return;
+    await nav.push(
+      MaterialPageRoute(builder: (_) => PoiDetailScreen(place: place)),
+    );
+  } catch (e, s) {
+    ErrorReporter.reportCaught(e, s, 'deepLink.place');
+  }
+}
+
+Future<NavigatorState?> _waitForNavigator() async {
+  for (var i = 0; i < 75; i++) {
+    final nav = appNavigatorKey.currentState;
+    if (nav != null) return nav;
+    await Future.delayed(const Duration(milliseconds: 200));
+  }
+  return null;
 }
 
 /// Tema gelap TenMu (dipakai saat pengguna memilih mode gelap).
@@ -198,6 +242,7 @@ class TenMuApp extends StatelessWidget {
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'TenMu',
+        navigatorKey: appNavigatorKey,
         theme: _buildLightTheme(),
         darkTheme: _buildDarkTheme(),
         themeMode: isDark ? ThemeMode.dark : ThemeMode.light,

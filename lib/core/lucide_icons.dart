@@ -44,6 +44,7 @@ class LucideIcon extends StatelessWidget {
     'message-square-plus', 'circle-plus', 'chevron-up', 'circle-alert',
     'square-pen', 'list-filter', 'settings', 'log-in', 'rotate-ccw-clock',
     'landmark', 'gift', 'shopping-cart', 'download', 'check', 'alert',
+    'share-2',
   };
 
   @override

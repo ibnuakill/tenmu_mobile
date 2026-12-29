@@ -29,6 +29,8 @@ supabase functions deploy delete-self
 supabase functions deploy chat-bot --no-verify-jwt
 # admin-api: aksi admin pakai service role
 supabase functions deploy admin-api
+# place-link: redirect share tempat ke tenmu:// (publik, tanpa JWT)
+supabase functions deploy place-link --no-verify-jwt
 
 echo
 echo "== 4. Selesai =="

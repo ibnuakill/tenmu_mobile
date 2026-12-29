@@ -22,6 +22,7 @@ class DetailHero extends StatefulWidget {
     required this.onTapFavorite,
     required this.hasPhone,
     required this.onWhatsApp,
+    required this.onShare,
     required this.onShowImagePreview,
   });
 
@@ -37,6 +38,7 @@ class DetailHero extends StatefulWidget {
   final VoidCallback onTapFavorite;
   final bool hasPhone;
   final VoidCallback onWhatsApp;
+  final VoidCallback onShare;
   final void Function(int index) onShowImagePreview;
 
   @override
@@ -159,6 +161,11 @@ class _DetailHeroState extends State<DetailHero> {
                   ),
                   const SizedBox(width: 8),
                 ],
+                GlassCircleButton(
+                  icon: 'share-2',
+                  onTap: widget.onShare,
+                ),
+                const SizedBox(width: 8),
                 if (!widget.isLoadingFavorite)
                   GlassCircleButton(
                     icon: widget.isFavorite

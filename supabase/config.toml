@@ -440,3 +440,8 @@ verify_jwt = false
 [functions.admin-api]
 verify_jwt = false
 # Kunci publishable bukan JWT; fungsi verifikasi token user sendiri via auth.getUser().
+
+# Share tempat: link publik yang di-tap penerima (belum login) → redirect ke
+# tenmu://place/<id>. Wajib tanpa JWT, kalau tidak penerima dapat 401.
+[functions.place-link]
+verify_jwt = false

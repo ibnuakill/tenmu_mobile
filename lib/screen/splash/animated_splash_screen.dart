@@ -11,6 +11,11 @@ class AnimatedSplashScreen extends StatefulWidget {
 
   final Widget nextScreen;
 
+  /// Selesai saat splash sudah pindah ke layar berikutnya. Deep link menunggu
+  /// ini supaya route tujuan tidak tertimpa `pushReplacement` splash.
+  static final Completer<void> _done = Completer<void>();
+  static Future<void> get whenDone => _done.future;
+
   @override
   State<AnimatedSplashScreen> createState() => _AnimatedSplashScreenState();
 }
@@ -65,6 +70,9 @@ class _AnimatedSplashScreenState extends State<AnimatedSplashScreen>
 
   void _goNext() {
     if (!mounted) return;
+    if (!AnimatedSplashScreen._done.isCompleted) {
+      AnimatedSplashScreen._done.complete();
+    }
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
         pageBuilder: (_, _, _) => widget.nextScreen,

@@ -19,6 +19,7 @@ class DetailFadeAppBar extends StatelessWidget {
     required this.onTapFavorite,
     required this.hasPhone,
     required this.onWhatsApp,
+    required this.onShare,
   });
 
   final ThemeProvider theme;
@@ -31,6 +32,7 @@ class DetailFadeAppBar extends StatelessWidget {
   final VoidCallback onTapFavorite;
   final bool hasPhone;
   final VoidCallback onWhatsApp;
+  final VoidCallback onShare;
 
   @override
   Widget build(BuildContext context) {
@@ -91,6 +93,14 @@ class DetailFadeAppBar extends StatelessWidget {
                     ),
                   ),
                 ),
+              IconButton(
+                icon: LucideIcon(
+                  'share-2',
+                  color: theme.textPrimary,
+                  size: 22,
+                ),
+                onPressed: onShare,
+              ),
               if (!isLoadingFavorite)
                 IconButton(
                   icon: LucideIcon(

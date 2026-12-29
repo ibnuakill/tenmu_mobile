@@ -41,6 +41,11 @@ class PoiDetailController extends ChangeNotifier {
   bool get isFeatured => place['is_featured'] == true;
   String? get address => place['alamat']?.toString();
   String get placeName => (place['nama_tempat'] ?? 'Tanpa Nama').toString();
+  String? get category {
+    final raw = place['kategori'] ?? place['category'];
+    final text = raw?.toString().trim();
+    return (text == null || text.isEmpty) ? null : text;
+  }
   String? get phoneNumber => place['nomor_telepon']?.toString();
   bool get hasPhone => phoneNumber != null && phoneNumber!.isNotEmpty;
   String? get jamBuka => place['jam_buka']?.toString();

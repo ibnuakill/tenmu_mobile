@@ -12,43 +12,131 @@ import '../route_map_controller.dart';
 
 /// Bottom sheet saat mode navigasi aktif (info card + mode switcher,
 /// atau arrival card saat sudah sampai).
-class MapNavigationSheet extends StatelessWidget {
+///
+/// Bisa disembunyikan: geser panel ke bawah → fade out, sisa tombol kecil
+/// di bawah untuk memunculkannya lagi (fade in).
+class MapNavigationSheet extends StatefulWidget {
   const MapNavigationSheet({super.key, required this.controller});
 
   final RouteMapController controller;
 
   @override
+  State<MapNavigationSheet> createState() => _MapNavigationSheetState();
+}
+
+class _MapNavigationSheetState extends State<MapNavigationSheet> {
+  bool _expanded = true;
+
+  void _setExpanded(bool value) {
+    if (_expanded == value) return;
+    setState(() => _expanded = value);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = context.watch<ThemeProvider>();
-    return Container(
-      decoration: BoxDecoration(
-        color: theme.bgSurface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        border: Border(top: BorderSide(color: theme.border)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withAlpha(60),
-            blurRadius: 15,
-            offset: const Offset(0, -3),
+    final controller = widget.controller;
+    final bottomPad = MediaQuery.paddingOf(context).bottom;
+
+    return Stack(
+      alignment: Alignment.bottomCenter,
+      children: [
+        IgnorePointer(
+          ignoring: !_expanded,
+          child: AnimatedSlide(
+            offset: _expanded ? Offset.zero : const Offset(0, 1),
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+            child: AnimatedOpacity(
+              opacity: _expanded ? 1 : 0,
+              duration: const Duration(milliseconds: 180),
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onVerticalDragEnd: (d) {
+                  if ((d.primaryVelocity ?? 0) > 250) _setExpanded(false);
+                },
+                child: Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: theme.bgSurface,
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(24),
+                    ),
+                    border: Border(top: BorderSide(color: theme.border)),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withAlpha(60),
+                        blurRadius: 15,
+                        offset: const Offset(0, -3),
+                      ),
+                    ],
+                  ),
+                  child: SafeArea(
+                    top: false,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _SheetHandle(theme: theme),
+                        if (controller.hasArrived)
+                          _ArrivalCard(controller: controller)
+                        else ...[
+                          _NavInfoCard(controller: controller),
+                          Divider(color: theme.border, height: 1),
+                          _TravelModeSelector(controller: controller),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ),
-        ],
-      ),
-      child: SafeArea(
-        top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _SheetHandle(theme: theme),
-            if (controller.hasArrived)
-              _ArrivalCard(controller: controller)
-            else ...[
-              _NavInfoCard(controller: controller),
-              Divider(color: theme.border, height: 1),
-              _TravelModeSelector(controller: controller),
-            ],
-          ],
         ),
-      ),
+        // Tombol kecil untuk memunculkan panel lagi (hanya saat tersembunyi).
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: bottomPad + 16,
+          child: IgnorePointer(
+            ignoring: _expanded,
+            child: AnimatedOpacity(
+              opacity: _expanded ? 0 : 1,
+              duration: const Duration(milliseconds: 180),
+              child: Center(
+                child: GestureDetector(
+                  onTap: () => _setExpanded(true),
+                  onVerticalDragEnd: (d) {
+                    if ((d.primaryVelocity ?? 0) < -250) _setExpanded(true);
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: theme.bgSurface,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: theme.border),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withAlpha(60),
+                          blurRadius: 12,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
+                    ),
+                    child: LucideIcon(
+                      'chevron-up',
+                      size: 20,
+                      color: theme.textPrimary,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

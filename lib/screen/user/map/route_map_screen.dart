@@ -6,7 +6,6 @@ import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/error_reporter.dart';
-import '../../../core/lucide_icons.dart';
 import '../../../core/maptiler_style.dart';
 import '../../../core/poi_category.dart';
 import '../../../core/theme_provider.dart';
@@ -36,6 +35,10 @@ class RouteMapScreen extends StatefulWidget {
 
 class _RouteMapScreenState extends State<RouteMapScreen> {
   late final RouteMapController _ctrl;
+  final List<Line> _altRouteLines = [];
+  int? _routeSig;
+  bool _drawingRoute = false;
+  bool _routeDirty = false;
 
   @override
   void initState() {
@@ -49,12 +52,14 @@ class _RouteMapScreenState extends State<RouteMapScreen> {
       initialDestinationCategory: widget.destinationCategory,
     );
     _ctrl.bootstrap();
+    _ctrl.addListener(_onControllerChanged);
     _ctrl.initLocationAndRoute();
     _ctrl.startCompass();
   }
 
   @override
   void dispose() {
+    _ctrl.removeListener(_onControllerChanged);
     _ctrl.dispose();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     SystemChrome.setSystemUIOverlayStyle(
@@ -63,39 +68,30 @@ class _RouteMapScreenState extends State<RouteMapScreen> {
     super.dispose();
   }
 
+  /// Gambar ulang polyline hanya saat rute/pilihan/mode berubah —
+  /// bukan tiap update GPS (60Hz-an).
+  void _onControllerChanged() {
+    final sig = Object.hash(
+      _ctrl.routePoints,
+      _ctrl.selectedRouteIndex,
+      _ctrl.travelMode.index,
+      _ctrl.isShowingRoute,
+      _ctrl.useFallback,
+    );
+    if (sig == _routeSig) return;
+    _routeSig = sig;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _drawRoute();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = context.watch<ThemeProvider>();
 
     return Scaffold(
       backgroundColor: theme.bgBase,
-      appBar: AppBar(
-        title: Text(
-          _ctrl.isShowingRoute
-              ? 'Rute ke ${_ctrl.destinationName}'
-              : 'Peta Lokasi',
-          style: TextStyle(
-            color: theme.textPrimary,
-            fontWeight: FontWeight.w700,
-            fontSize: 16,
-          ),
-        ),
-        backgroundColor: theme.bgBase,
-        iconTheme: IconThemeData(color: theme.textPrimary),
-        elevation: 0,
-        actions: [
-          if (_ctrl.isShowingRoute && widget.placesList != null)
-            IconButton(
-              icon: const LucideIcon('x'),
-              tooltip: 'Tutup Rute',
-              onPressed: () {
-                _ctrl.closeRoute();
-                _drawAllOverlays();
-                _ctrl.recenterMap();
-              },
-            ),
-        ],
-      ),
       body: AnimatedBuilder(
         animation: _ctrl,
         builder: (context, _) {
@@ -138,7 +134,7 @@ class _RouteMapScreenState extends State<RouteMapScreen> {
               // --- Fallback banner ---
               if (_ctrl.useFallback)
                 Positioned(
-                  top: 12,
+                  top: MediaQuery.paddingOf(context).top + 12,
                   left: 16,
                   right: 16,
                   child: const MapFallbackBanner(),
@@ -192,7 +188,22 @@ class _RouteMapScreenState extends State<RouteMapScreen> {
   }
 
   Future<void> _onMapTap(math.Point<double> point, LatLng latlng) async {
-    // Symbol taps handled via onSymbolTapped
+    if (!_ctrl.isShowingRoute || _ctrl.routeOptions.length < 2) return;
+    // Tap dekat salah satu garis rute → pilih rute itu (toleransi 80 m).
+    var bestIndex = -1;
+    var bestDist = double.infinity;
+    for (var i = 0; i < _ctrl.routeOptions.length; i++) {
+      final pts = _ctrl.routeOptions[i].points;
+      if (pts.length < 2) continue;
+      final d = _ctrl.distanceToRoute(latlng, pts);
+      if (d < bestDist) {
+        bestDist = d;
+        bestIndex = i;
+      }
+    }
+    if (bestIndex >= 0 && bestDist < 80) {
+      _ctrl.selectRoute(bestIndex);
+    }
   }
 
   void _onSymbolTapped(Symbol symbol) {
@@ -295,6 +306,24 @@ class _RouteMapScreenState extends State<RouteMapScreen> {
   }
 
   Future<void> _drawRoute() async {
+    // Serialisasi: kalau user ganti rute cepat-cepat, jangan sampai dua
+    // proses gambar jalan bareng dan nyisain polyline nyangkut.
+    if (_drawingRoute) {
+      _routeDirty = true;
+      return;
+    }
+    _drawingRoute = true;
+    try {
+      do {
+        _routeDirty = false;
+        await _drawRouteNow();
+      } while (_routeDirty);
+    } finally {
+      _drawingRoute = false;
+    }
+  }
+
+  Future<void> _drawRouteNow() async {
     final c = _ctrl.mapController;
     if (c == null || !_ctrl.mapStyleLoaded) return;
 
@@ -307,10 +336,41 @@ class _RouteMapScreenState extends State<RouteMapScreen> {
       _ctrl.routeLine = null;
     }
 
+    for (final line in _altRouteLines) {
+      try {
+        await c.removeLine(line);
+      } catch (e, s) {
+        ErrorReporter.reportCaught(e, s, 'route_map_screen:altRoute');
+      }
+    }
+    _altRouteLines.clear();
+
     if (_ctrl.routePoints.length < 2) return;
 
     final c32 = _ctrl.routeColor.toARGB32();
     final colorHex = '#${c32.toRadixString(16).padLeft(8, '0').substring(2)}';
+
+    // Rute alternatif digambar dulu (di bawah): abu-abu tipis, non-aktif.
+    if (!_ctrl.useFallback && _ctrl.routeOptions.length > 1) {
+      for (var i = 0; i < _ctrl.routeOptions.length; i++) {
+        if (i == _ctrl.selectedRouteIndex) continue;
+        final pts = _ctrl.routeOptions[i].points;
+        if (pts.length < 2) continue;
+        try {
+          final line = await c.addLine(
+            LineOptions(
+              geometry: pts,
+              lineColor: '#C026D3',
+              lineWidth: 4.5,
+              lineOpacity: 0.8,
+            ),
+          );
+          _altRouteLines.add(line);
+        } catch (e, s) {
+          ErrorReporter.reportCaught(e, s, 'route_map_screen:altLine');
+        }
+      }
+    }
 
     try {
       _ctrl.routeLine = await c.addLine(

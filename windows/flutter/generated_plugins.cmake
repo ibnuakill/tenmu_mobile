@@ -10,6 +10,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   geolocator_windows
   passkeys_windows
   screen_retriever_windows
+  share_plus
   url_launcher_windows
   window_manager
 )
